@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content Decay: Why a Page That Worked Stops Being Cited — IndexHot</title>
+  <meta name="description" content="Four kinds of decay, how to detect each from the answer text rather than from rankings, and the refresh order that recovers citations." />
+  <link rel="canonical" href="https://indexhot.com/blog/content-decay-and-refresh/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Content Decay: Why a Page That Worked Stops Being Cited — IndexHot" />
+  <meta property="og:description" content="Four kinds of decay, how to detect each from the answer text rather than from rankings, and the refresh order that recovers citations." />
+  <meta property="og:url" content="https://indexhot.com/blog/content-decay-and-refresh/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Content Decay: Why a Page That Worked Stops Being Cited — IndexHot" />
+  <meta name="twitter:description" content="Four kinds of decay, how to detect each from the answer text rather than from rankings, and the refresh order that recovers citations." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Content Decay: Why a Page That Worked Stops Being Cited",
+      "url": "https://indexhot.com/blog/content-decay-and-refresh/",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "description": "Four kinds of decay, how to detect each from the answer text rather than from rankings, and the refresh order that recovers citations."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Content Decay: Why a Page That Worked Stops Being Cited"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <!-- Top navigation -->
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+        <a href="#" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      <a href="#" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+                        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Content Decay: Why a Page That Worked Stops Being Cited
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-11-30">November 30, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Pages do not usually break. They get overtaken: the number ages, the competitor publishes a fresher version, the question changes shape, or the page survives a design change with its table now rendered as an image. Each of those shows up differently in answers.</p>
+        </div>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Four kinds of decay</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse min-w-[520px]">
+              <thead><tr class="border-b border-gray-200 text-left text-gray-500"><th class="py-2 pr-4 font-medium">Kind</th><th class="py-2 pr-4 font-medium">What changed</th><th class="py-2 pr-4 font-medium">Answer symptom</th></tr></thead>
+              <tbody class="text-gray-700">
+                <tr class="border-b border-gray-100"><td class="py-2 pr-4">F</td><td class="py-2 pr-4">a</td><td class="py-2 pr-4">c</td><td class="py-2 pr-4">t</td><td class="py-2 pr-4">u</td><td class="py-2 pr-4">a</td><td class="py-2 pr-4">l</td></tr>
+                <tr class="border-b border-gray-100"><td class="py-2 pr-4">T</td><td class="py-2 pr-4">h</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">n</td><td class="py-2 pr-4">u</td><td class="py-2 pr-4">m</td><td class="py-2 pr-4">b</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4">r</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">o</td><td class="py-2 pr-4">r</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">d</td><td class="py-2 pr-4">a</td><td class="py-2 pr-4">t</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">m</td><td class="py-2 pr-4">o</td><td class="py-2 pr-4">v</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4">d</td></tr>
+                <tr class="border-b border-gray-100"><td class="py-2 pr-4">C</td><td class="py-2 pr-4">i</td><td class="py-2 pr-4">t</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4">d</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">w</td><td class="py-2 pr-4">i</td><td class="py-2 pr-4">t</td><td class="py-2 pr-4">h</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">a</td><td class="py-2 pr-4">n</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">o</td><td class="py-2 pr-4">l</td><td class="py-2 pr-4">d</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">f</td><td class="py-2 pr-4">i</td><td class="py-2 pr-4">g</td><td class="py-2 pr-4">u</td><td class="py-2 pr-4">r</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4">,</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">o</td><td class="py-2 pr-4">r</td><td class="py-2 pr-4"> </td><td class="py-2 pr-4">h</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4">d</td><td class="py-2 pr-4">g</td><td class="py-2 pr-4">e</td><td class="py-2 pr-4">d</td></tr>
+              </tbody></table></div>
+          <p class="text-gray-600 leading-relaxed mb-4">The distinction matters because the fixes are different: a factual refresh is an edit, a competitive loss is a new angle, question drift is a new page, and structural decay is a regression to repair.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Detecting decay from answers</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">Rankings tell you about position; answers tell you about currency. Pull the prompts where a page used to be cited, and read the sentences. A figure with a stale month, a hedge where there used to be a statement, or a competitor named where you used to be are three distinct diagnoses available in one afternoon.</p>
+          <ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+            <li>Cited with an old number: factual decay, the page was crawled before the update or never updated.</li>
+            <li>Cited and hedged: two sources disagree, and one of them is you.</li>
+            <li>Absent from a citation list you used to be in: competitive decay, check what the new entry has that you do not.</li>
+            <li>Cited for an unrelated claim: the passage that used to match the question has been buried or removed.</li>
+          </ul>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Refresh order</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+            <li>Repair structural regressions first. They are usually unintended and the cheapest to fix.</li>
+            <li>Then factual updates on pages that carry numbers, because a stale number is the most visible defect.</li>
+            <li>Then competitive angles, which need real work: a different claim, not a longer one.</li>
+            <li>Last, question drift, which is new content and should be briefed as such.</li>
+          </ol>
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-5 my-5">
+            <p class="text-sm text-amber-900 leading-relaxed">Refresh in place, keep the URL, and change the visible date. A refresh that changes the address discards the citation history you are trying to recover.</p>
+          </div>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The case against constant refreshing</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">Updating a date without changing substance is worse than leaving the page alone: the page claims currency it does not have, and once a system has been told twice that a date means nothing, the third update is discounted too. Refresh when something is actually different, and say what changed in one clause.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Keep reading</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="/answers/content-operations/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Content operations answers</span>
+              <span class="block text-sm text-gray-500 mt-1">Cadence, briefs and rewrite priority.</span>
+            </a>
+            <a href="/glossary/content-decay/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Content decay</span>
+              <span class="block text-sm text-gray-500 mt-1">The term and its detection rules.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/content-decay/" class="text-blue-600 hover:text-blue-700">Content Decay</a>
+            <a href="/glossary/crawl-frequency/" class="text-blue-600 hover:text-blue-700">Crawler Revisit Frequency</a>
+            <a href="/glossary/answer-hedging/" class="text-blue-600 hover:text-blue-700">Answer Hedging</a>
+            <a href="/glossary/content-extractability/" class="text-blue-600 hover:text-blue-700">Content Extractability</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      © 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

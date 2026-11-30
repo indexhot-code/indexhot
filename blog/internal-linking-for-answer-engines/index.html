@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internal Linking Still Decides What Gets Found — IndexHot</title>
+  <meta name="description" content="Crawl paths, hub pages and the three-link depth rule: why internal links are the cheapest indexing lever left, and how to audit them in an hour." />
+  <link rel="canonical" href="https://indexhot.com/blog/internal-linking-for-answer-engines/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Internal Linking Still Decides What Gets Found — IndexHot" />
+  <meta property="og:description" content="Crawl paths, hub pages and the three-link depth rule: why internal links are the cheapest indexing lever left, and how to audit them in an hour." />
+  <meta property="og:url" content="https://indexhot.com/blog/internal-linking-for-answer-engines/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Internal Linking Still Decides What Gets Found — IndexHot" />
+  <meta name="twitter:description" content="Crawl paths, hub pages and the three-link depth rule: why internal links are the cheapest indexing lever left, and how to audit them in an hour." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Internal Linking Still Decides What Gets Found",
+      "url": "https://indexhot.com/blog/internal-linking-for-answer-engines/",
+      "datePublished": "2026-11-30",
+      "dateModified": "2026-11-30",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "description": "Crawl paths, hub pages and the three-link depth rule: why internal links are the cheapest indexing lever left, and how to audit them in an hour."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Internal Linking Still Decides What Gets Found"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <!-- Top navigation -->
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+        <a href="#" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      <a href="#" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+                        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Internal Linking Still Decides What Gets Found
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-11-30">November 30, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Internal linking is the least fashionable part of this work and the one with the most reliable effect. A page nobody links to from within the site is a page that gets discovered late, crawled rarely, and cited last, if at all.</p>
+        </div>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What internal links do for answers</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">Two mechanisms, often confused. First, discovery: a crawler finds pages by following links, so a page reachable only from the sitemap sits at the back of the queue. Second, context: the anchor text and surrounding paragraph tell a retrieval system what the target page is about, in the words of another page rather than its own.</p>
+          <p class="text-gray-600 leading-relaxed mb-4">The second is why a link from a closely related page is worth more than a link from the homepage. A footer link from every page says the target exists; a contextual link from a page about the same problem says what it answers.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The three-link rule</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">Any page you want cited should be reachable in three clicks from the homepage, with at least one contextual link on the path rather than navigation alone. Most sites pass this test for their top twenty pages and fail it for the next two hundred, which is exactly the set where new content lives.</p>
+          <div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5">
+            <p class="text-sm text-gray-700 leading-relaxed">Audit method: crawl the site, record click depth for every URL, then sort by depth and by whether the page has any contextual inbound link. The pages with depth four and above and no contextual inbound link are the ones that will underperform regardless of quality.</p>
+          </div>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Hub pages are the mechanism</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">A hub is a page whose job is to link to everything on one subject, with a sentence per link explaining what the target answers. It is the single most effective structure for both discovery and context, because it creates one page a crawler revisits and many pages it reaches from there.</p>
+          <ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+            <li>One hub per subject area, linking to every page in it, never only the newest.</li>
+            <li>A sentence per link that states the question the target answers.</li>
+            <li>Links from spoke back to hub, so the structure is a graph rather than a funnel.</li>
+            <li>A visible date on the hub, because a hub that has not changed in a year stops being revisited.</li>
+          </ul>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Anchor text, briefly</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">Use the question the page answers, not the page title. &quot;How often to refresh pricing pages&quot; is a better anchor than &quot;Pricing page maintenance&quot;, because the first carries the query and the second carries the filing system.</p>
+          <p class="text-gray-600 leading-relaxed mb-4">Do not vary anchors for the sake of variety. Repetition is how a target's subject becomes unambiguous; the instinct to diversify comes from link-building practice and works against you here.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What this does not fix</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">Internal linking cannot make a page good. It moves a page from the back of the queue to the front, which is worth a lot when the page answers something and worth nothing when it does not. The order of operations is content, then links, then measurement, and reversing it produces a well-crawled site with nothing worth crawling.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Keep reading</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="/blog/getting-new-pages-indexed/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Getting new pages indexed</span>
+              <span class="block text-sm text-gray-500 mt-1">The other half of discovery.</span>
+            </a>
+            <a href="/templates/technical-readiness-audit/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical readiness audit</span>
+              <span class="block text-sm text-gray-500 mt-1">Where link depth sits among the twelve checks.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/crawl-budget/" class="text-blue-600 hover:text-blue-700">Crawl Budget</a>
+            <a href="/glossary/crawl-frequency/" class="text-blue-600 hover:text-blue-700">Crawler Revisit Frequency</a>
+            <a href="/glossary/entity-home/" class="text-blue-600 hover:text-blue-700">Entity Home</a>
+            <a href="/glossary/content-extractability/" class="text-blue-600 hover:text-blue-700">Content Extractability</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      © 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

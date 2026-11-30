@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is Index Bloat? — IndexHot Glossary</title>
+  <meta name="description" content="Index Bloat: the share of indexed URLs that no buyer question would ever need. Why it matters, how to work with it, and the mistakes that waste the effort." />
+  <link rel="canonical" href="https://indexhot.com/glossary/index-bloat/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What is Index Bloat? — IndexHot Glossary" />
+  <meta property="og:description" content="Index Bloat: the share of indexed URLs that no buyer question would ever need. Why it matters, how to work with it, and the mistakes that waste the effort." />
+  <meta property="og:url" content="https://indexhot.com/glossary/index-bloat/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What is Index Bloat? — IndexHot Glossary" />
+  <meta name="twitter:description" content="Index Bloat: the share of indexed URLs that no buyer question would ever need. Why it matters, how to work with it, and the mistakes that waste the effort." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "name": "Index Bloat",
+      "url": "https://indexhot.com/glossary/index-bloat/",
+      "description": "Index bloat is the proportion of a site's indexed URLs that exist for navigation, filtering, tracking or archival reasons and that no plausible question would ever be answered by. It dilutes crawl attention without adding candidates.",
+      "inDefinedTermSet": {
+        "@type": "DefinedTermSet",
+        "name": "IndexHot AI Search Glossary",
+        "url": "https://indexhot.com/glossary/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Glossary",
+          "item": "https://indexhot.com/glossary/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Index Bloat"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "What is Index Bloat?",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot"
+      },
+      "dateModified": "2026-11-30",
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+        <a href="#" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      <a href="#" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+                <nav aria-label="Breadcrumb" class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <a href="/glossary/" class="hover:text-blue-600 transition-colors">Glossary</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <span class="text-gray-700">Index Bloat</span>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Glossary &middot; Technical foundations</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            What is Index Bloat?
+          </h1>
+        </header>
+
+        <p class="text-xs text-gray-400 mb-6">Last updated November 2026 &middot; Reviewed against the IndexHot GEO Measurement Standard v1.0</p>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>Index bloat is the proportion of a site's indexed URLs that exist for navigation, filtering, tracking or archival reasons and that no plausible question would ever be answered by. It dilutes crawl attention without adding candidates.</p>
+        </div>
+
+        <p class="text-gray-600 leading-relaxed mb-10">
+          In short: the share of indexed URLs that no buyer question would ever need.
+        </p>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why it matters</h2>
+          <p class="text-gray-600 leading-relaxed">Crawl attention is finite. Every parameter variant, tag archive and paginated listing that gets indexed is a URL fetched instead of the page you want cited. The effect is not a penalty; it is a queue.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How to work with it</h2>
+          <p class="text-gray-600 leading-relaxed">Pull the indexed URL list, classify by template, and count how many URLs belong to templates that no prompt could target. Filter parameters, sort orders, internal search results and duplicate archives are the usual four. Then noindex or canonicalise the templates rather than individual URLs.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">In practice</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">A site with four hundred products and eleven filter combinations exposes four thousand indexable URLs. Nine tenths of them can never answer a question, and the pages that could are fetched last.</p>
+          <p class="text-gray-600 leading-relaxed mb-4">The fix is one line in the template: noindex on filtered views, canonical to the unfiltered page. Effort measured in minutes, effect measured in discovery lag.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Common mistakes</h2>
+          <ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+            <li>Counting total indexed pages as a success metric.</li>
+            <li>Noindexing pagination entirely, which can orphan deep items.</li>
+            <li>Blocking filtered URLs in robots.txt instead of noindexing them, which prevents the consolidation signal from being seen.</li>
+          </ul>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where it shows up in the data</h2>
+          <p class="text-gray-600 leading-relaxed">It appears as an inverse relationship between index size and citation rate per page: the site grows, the number of cited pages does not.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related terms</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/crawl-budget/" class="text-blue-600 hover:text-blue-700">Crawl Budget</a>
+            <a href="/glossary/indexability/" class="text-blue-600 hover:text-blue-700">Indexability</a>
+            <a href="/glossary/sitemap-hygiene/" class="text-blue-600 hover:text-blue-700">Sitemap Hygiene</a>
+            <a href="/glossary/category/technical-foundations/" class="text-blue-600 hover:text-blue-700">All technical foundations terms</a>
+            <a href="/glossary/" class="text-blue-600 hover:text-blue-700">Full glossary</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      © 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
