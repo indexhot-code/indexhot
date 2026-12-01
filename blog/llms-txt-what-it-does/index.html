@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>llms.txt: What It Is, and What It Will Not Do — IndexHot</title>
+  <meta name="description" content="A proposed convention for telling models where your key content lives: useful as a summary layer, useless as a substitute for crawlable pages." />
+  <link rel="canonical" href="https://indexhot.com/blog/llms-txt-what-it-does/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="llms.txt: What It Is, and What It Will Not Do — IndexHot" />
+  <meta property="og:description" content="A proposed convention for telling models where your key content lives: useful as a summary layer, useless as a substitute for crawlable pages." />
+  <meta property="og:url" content="https://indexhot.com/blog/llms-txt-what-it-does/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="llms.txt: What It Is, and What It Will Not Do — IndexHot" />
+  <meta name="twitter:description" content="A proposed convention for telling models where your key content lives: useful as a summary layer, useless as a substitute for crawlable pages." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "llms.txt: What It Is, and What It Will Not Do",
+      "url": "https://indexhot.com/blog/llms-txt-what-it-does/",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "description": "A proposed convention for telling models where your key content lives: useful as a summary layer, useless as a substitute for crawlable pages."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "llms.txt: What It Is, and What It Will Not Do"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <!-- Top navigation -->
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+        <a href="#" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      <a href="#" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+                                <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            llms.txt: What It Is, and What It Will Not Do
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-01">December 1, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>llms.txt is a proposal, not a standard, and it is worth having for one reason: it forces you to write down which pages actually matter. It is worth nothing as a substitute for making those pages readable.</p>
+        </div>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What the file is</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">A Markdown file at the site root, structured as a heading, a one-line description, and a list of links with short annotations, optionally split into sections. The idea is a curated map that a model can read quickly instead of inferring structure from navigation.</p>
+          <p class="text-gray-600 leading-relaxed mb-4">It is a convention proposed in the open, adopted unevenly. Some tools read it, most do not, and no vendor guarantees behaviour. That is not a reason to skip it, but it is a reason to not build a strategy on it.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What it genuinely helps with</h2>
+          <ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+            <li>An editorial exercise: writing it forces a decision about which twenty pages carry the argument.</li>
+            <li>A handoff document: a new team member can read it in two minutes and know where things are.</li>
+            <li>A low-cost bet: an hour of work, no downside, and a plausible future in which it is read.</li>
+            <li>A summary layer for a very large site, where a curated map is genuinely more useful than a sitemap of four thousand URLs.</li>
+          </ul>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What it does not do</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+            <li><strong class="text-gray-800">It does not get pages indexed.</strong> Indexing follows links and fetches, not declarations.</li>
+            <li><strong class="text-gray-800">It does not override robots.txt.</strong> Permission still comes from the crawl rules.</li>
+            <li><strong class="text-gray-800">It does not add claims.</strong> A description in the file is not a source a summariser can cite.</li>
+            <li><strong class="text-gray-800">It does not compensate for content that only exists as an image.</strong> Nothing does except publishing the text.</li>
+          </ol>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How to write one that is not noise</h2>
+          <ol class="list-decimal pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+            <li>Twenty to forty entries. A file with every URL is a sitemap with extra steps.</li>
+            <li>One line per entry stating what the page answers, not what it is called.</li>
+            <li>Group by the questions the pages settle, not by the site's navigation.</li>
+            <li>Date it, and update it when the set changes. An undated curated list is a claim about the past.</li>
+          </ol>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where to spend the hour instead</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">If you have one hour and a choice between writing llms.txt and fixing internal links to your ten most important pages, fix the links. Discovery beats declaration every time, and the file can be written in the second hour.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Keep reading</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="/blog/internal-linking-for-answer-engines/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Internal linking</span>
+              <span class="block text-sm text-gray-500 mt-1">The lever with a reliable effect.</span>
+            </a>
+            <a href="/blog/robots-txt-for-ai-crawlers/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">robots.txt for AI crawlers</span>
+              <span class="block text-sm text-gray-500 mt-1">Where permission actually lives.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/crawlability/" class="text-blue-600 hover:text-blue-700">Crawlability</a>
+            <a href="/glossary/sitemap-hygiene/" class="text-blue-600 hover:text-blue-700">Sitemap Hygiene</a>
+            <a href="/glossary/crawl-budget/" class="text-blue-600 hover:text-blue-700">Crawl Budget</a>
+            <a href="/glossary/html-first/" class="text-blue-600 hover:text-blue-700">HTML-First Delivery</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">See where your brand shows up in AI answers</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">A free check across the four standard surfaces, with the coding rules stated so you can reproduce it.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      © 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

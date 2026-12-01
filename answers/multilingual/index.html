@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multilingual AI Visibility: 12 Direct Answers — IndexHot</title>
+  <meta name="description" content="Twelve direct answers on multilingual AI visibility: what to translate, why translated prompt sets mislead, and measuring markets you are absent from." />
+  <link rel="canonical" href="https://indexhot.com/answers/multilingual/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Multilingual AI Visibility: 12 Direct Answers — IndexHot" />
+  <meta property="og:description" content="Twelve direct answers on multilingual AI visibility: what to translate, why translated prompt sets mislead, and measuring markets you are absent from." />
+  <meta property="og:url" content="https://indexhot.com/answers/multilingual/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multilingual AI Visibility: 12 Direct Answers — IndexHot" />
+  <meta name="twitter:description" content="Twelve direct answers on multilingual AI visibility: what to translate, why translated prompt sets mislead, and measuring markets you are absent from." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Measuring AI visibility across languages and markets",
+      "url": "https://indexhot.com/answers/multilingual/",
+      "description": "Twelve direct answers on multilingual AI visibility: what to translate, why translated prompts mislead, and how to measure a market where you have no site.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Answers",
+          "item": "https://indexhot.com/answers/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Multilingual and locale"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do AI answers differ by language for the same question?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, substantially. A question asked in German retrieves German-language sources, and the answer is assembled from them. The model's knowledge is multilingual, but the retrieval layer is not: what gets cited is whatever exists in that language, which is often a translated page, a local aggregator or nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should we translate our English site for each market?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Translate the decision-relevant passages, not the whole site. Prices, regulations, availability, units and process steps must be local; narrative and brand voice often need not be. A fully machine-translated site produces pages that read as translations, and that is a signal a model can use to prefer a domestic source."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do translated prompts measure the wrong thing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because a translated prompt tests your translator. Word-for-word renderings produce phrasings no local buyer types, and the resulting answers describe a question nobody asks. Build each locale's set from local search behaviour, local forums and local sales calls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need separate prompt sets per market, or can one set be translated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Separate sets, built once per market and frozen. The cost is a day per locale; the cost of translating is a permanently misleading chart. If a market matters enough to have local pricing, it matters enough to have local questions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does hreflang actually change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It tells a retrieval system that several URLs are the same page in different languages, so the German version can be served for German queries instead of being treated as a duplicate of the English one. Without it, sites either compete with themselves or hand all credit to the original."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is machine translation good enough for product pages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For specification tables, often yes: units and part numbers translate cleanly. For claims, rarely: an awkward rendering of a sentence is exactly the kind of passage a model will skip in favour of a competitor's fluent one. Translate the claim by hand and the navigation by machine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we measure visibility in a market where we have no site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can measure absence, and it is useful. Run the local prompt set, count how often your brand appears at all, and record which local sources are cited instead. That list is the acquisition target: those are the pages that would have to mention you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do English answers cite English pages for questions asked in other languages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes, particularly for technical topics where the authoritative material only exists in English. This is an opportunity rather than a comfort: an English page that is genuinely authoritative can hold a non-English answer, but it will be summarised in that language, and your English wording is what gets compressed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about regional variants of the same language?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Treat them as separate locales when prices, regulations or spelling differ materially. Spanish for Spain and Spanish for Mexico are one language and two markets; a single variant set will misreport one of them, usually the smaller."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many prompts do we need per locale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twenty to thirty is workable for a secondary market, fifty for a primary one. Below twenty, cluster-level rates are noise. Above fifty, coding time becomes the reason the programme stops."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should brand names be transliterated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if the market already does it. Transliteration invented by a marketing team produces a name that no local source uses, which splits your entity exactly where you need it consolidated. Check what local press and review sites actually write before choosing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do we handle a market where competitors are cited and we are not?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two moves, in order. First, make sure a local-language page exists that states your claim in the local idiom, since a non-existent page cannot be cited. Second, get the claim into the local sources that already are cited, which is usually a distributor, a review platform or a trade publication rather than your own site."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-blue-600">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+        <a href="#" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-blue-600">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      <a href="#" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Sign in</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+                <nav aria-label="Breadcrumb" class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <a href="/answers/" class="hover:text-blue-600 transition-colors">Answers</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <span class="text-gray-700">Reputation</span>
+        </nav>
+
+                <nav aria-label="Breadcrumb" class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <a href="/answers/" class="hover:text-blue-600 transition-colors">Answers</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <span class="text-gray-700">Content operations</span>
+        </nav>
+
+                <nav aria-label="Breadcrumb" class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <a href="/answers/" class="hover:text-blue-600 transition-colors">Answers</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <span class="text-gray-700">Multilingual and locale</span>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Answer library &middot; multilingual and locale</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Measuring AI Visibility Across Languages and Markets
+          </h1>
+          <p class="mt-3 text-sm text-gray-400">12 questions &middot; answered directly</p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Models are multilingual; retrieval is not. A question asked in one language is answered from sources in that language, which is why a strong English position can coexist with complete absence in a market where the same product is sold. These twelve answers cover what to translate, what to measure, and why a translated prompt set measures your translator.</p>
+        </div>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Do AI answers differ by language for the same question?</h2>
+          <p class="text-gray-600 leading-relaxed">Yes, substantially. A question asked in German retrieves German-language sources, and the answer is assembled from them. The model's knowledge is multilingual, but the retrieval layer is not: what gets cited is whatever exists in that language, which is often a translated page, a local aggregator or nothing.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Should we translate our English site for each market?</h2>
+          <p class="text-gray-600 leading-relaxed">Translate the decision-relevant passages, not the whole site. Prices, regulations, availability, units and process steps must be local; narrative and brand voice often need not be. A fully machine-translated site produces pages that read as translations, and that is a signal a model can use to prefer a domestic source.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why do translated prompts measure the wrong thing?</h2>
+          <p class="text-gray-600 leading-relaxed">Because a translated prompt tests your translator. Word-for-word renderings produce phrasings no local buyer types, and the resulting answers describe a question nobody asks. Build each locale's set from local search behaviour, local forums and local sales calls.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Do we need separate prompt sets per market, or can one set be translated?</h2>
+          <p class="text-gray-600 leading-relaxed">Separate sets, built once per market and frozen. The cost is a day per locale; the cost of translating is a permanently misleading chart. If a market matters enough to have local pricing, it matters enough to have local questions.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What does hreflang actually change?</h2>
+          <p class="text-gray-600 leading-relaxed">It tells a retrieval system that several URLs are the same page in different languages, so the German version can be served for German queries instead of being treated as a duplicate of the English one. Without it, sites either compete with themselves or hand all credit to the original.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Is machine translation good enough for product pages?</h2>
+          <p class="text-gray-600 leading-relaxed">For specification tables, often yes: units and part numbers translate cleanly. For claims, rarely: an awkward rendering of a sentence is exactly the kind of passage a model will skip in favour of a competitor's fluent one. Translate the claim by hand and the navigation by machine.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How do we measure visibility in a market where we have no site?</h2>
+          <p class="text-gray-600 leading-relaxed">You can measure absence, and it is useful. Run the local prompt set, count how often your brand appears at all, and record which local sources are cited instead. That list is the acquisition target: those are the pages that would have to mention you.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Do English answers cite English pages for questions asked in other languages?</h2>
+          <p class="text-gray-600 leading-relaxed">Sometimes, particularly for technical topics where the authoritative material only exists in English. This is an opportunity rather than a comfort: an English page that is genuinely authoritative can hold a non-English answer, but it will be summarised in that language, and your English wording is what gets compressed.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What about regional variants of the same language?</h2>
+          <p class="text-gray-600 leading-relaxed">Treat them as separate locales when prices, regulations or spelling differ materially. Spanish for Spain and Spanish for Mexico are one language and two markets; a single variant set will misreport one of them, usually the smaller.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How many prompts do we need per locale?</h2>
+          <p class="text-gray-600 leading-relaxed">Twenty to thirty is workable for a secondary market, fifty for a primary one. Below twenty, cluster-level rates are noise. Above fifty, coding time becomes the reason the programme stops.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Should brand names be transliterated?</h2>
+          <p class="text-gray-600 leading-relaxed">Only if the market already does it. Transliteration invented by a marketing team produces a name that no local source uses, which splits your entity exactly where you need it consolidated. Check what local press and review sites actually write before choosing.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How do we handle a market where competitors are cited and we are not?</h2>
+          <p class="text-gray-600 leading-relaxed">Two moves, in order. First, make sure a local-language page exists that states your claim in the local idiom, since a non-existent page cannot be cited. Second, get the claim into the local sources that already are cited, which is usually a distributor, a review platform or a trade publication rather than your own site.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Keep reading</h2>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <a href="/blog/non-english-prompt-sets/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt sets for non-English markets</span>
+              <span class="block text-sm text-gray-500 mt-1">Why translation is the wrong starting point.</span>
+            </a>
+            <a href="/glossary/locale-variant/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Locale variant</span>
+              <span class="block text-sm text-gray-500 mt-1">The declaration that makes multi-market work.</span>
+            </a>
+            <a href="/glossary/hreflang-pair/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Hreflang pair</span>
+              <span class="block text-sm text-gray-500 mt-1">The technical mechanism, defined.</span>
+            </a>
+            <a href="/answers/technical/" class="block p-5 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical answers</span>
+              <span class="block text-sm text-gray-500 mt-1">Access, rendering and crawl behaviour.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/locale-variant/" class="text-blue-600 hover:text-blue-700">Locale Variant</a>
+            <a href="/glossary/hreflang-pair/" class="text-blue-600 hover:text-blue-700">Hreflang Pair</a>
+            <a href="/glossary/prompt-cluster/" class="text-blue-600 hover:text-blue-700">Prompt Cluster</a>
+            <a href="/glossary/entity-alias/" class="text-blue-600 hover:text-blue-700">Entity Alias</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">See where your brand shows up in AI answers</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">A free check across the four standard surfaces, with the coding rules stated so you can reproduce it.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      © 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
