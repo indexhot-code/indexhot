@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structured Data for AI Search: What Markup Actually Does — IndexHot</title>
+  <meta name="description" content="Which schema types earn their maintenance cost, how to keep an entity graph true, and the six markup mistakes that quietly cost visibility." />
+  <link rel="canonical" href="https://indexhot.com/guides/structured-data-for-ai-search/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Structured Data for AI Search: What Markup Actually Does — IndexHot" />
+  <meta property="og:description" content="Which schema types earn their maintenance cost, how to keep an entity graph true, and the six markup mistakes that quietly cost visibility." />
+  <meta property="og:url" content="https://indexhot.com/guides/structured-data-for-ai-search/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Structured Data for AI Search: What Markup Actually Does — IndexHot" />
+  <meta name="twitter:description" content="Which schema types earn their maintenance cost, how to keep an entity graph true, and the six markup mistakes that quietly cost visibility." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Structured Data for AI Search: What Markup Actually Does",
+      "url": "https://indexhot.com/guides/structured-data-for-ai-search/",
+      "description": "Which schema types earn their maintenance cost, how to keep an entity graph true, and the six markup mistakes that quietly cost visibility.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "technical",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Structured Data for AI Search",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does structured data help with AI search visibility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Indirectly and narrowly. It helps machines read entity facts and question-answer pairs correctly, which reduces misdescription. It does not cause citation, and pages with no markup are cited constantly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should every page have FAQ markup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Only pages that genuinely consist of a question section with direct answers. Duplicated or invented FAQ blocks are one of the most common low-quality signals an auditor will find."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is JSON-LD better than microdata?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For maintenance, yes. It is separate from the markup, so a template change does not corrupt it, and the whole block can be parsed and diffed in one step."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my company has no Wikipedia page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing breaks. sameAs should list profiles you actually control: a company LinkedIn page, a GitHub organisation, a Crunchbase record. Wikipedia is not required, and a paid directory listing is not a substitute."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should markup be re-validated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quarterly, plus after any template change. The two failures that matter, a block that stopped parsing and a field that drifted from the visible page, are both caught by a fifteen-minute check."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class=" text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a><span class="mx-1.5 text-gray-300">/</span><span class="text-gray-700">Structured Data for AI Search</span>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; technical</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Structured Data for AI Search: What Markup Actually Does
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-02">December 2, 2026</time> &middot; 12 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Markup is insurance against being misread, not a ranking lever. This guide covers the four types worth maintaining, the entity fields that decide disambiguation, where FAQ markup stops helping, and a fifteen-minute quarterly check that catches the failures that actually happen.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#what-markup-does-and-does-not-do" class="hover:text-blue-600">What markup does, and does not do</a></li>
+            <li><a href="#the-four-types-worth-maintaining" class="hover:text-blue-600">The four types worth maintaining</a></li>
+            <li><a href="#organization-and-the-entity-home" class="hover:text-blue-600">Organization, and the entity home</a></li>
+            <li><a href="#article-and-the-author-question" class="hover:text-blue-600">Article, and the author question</a></li>
+            <li><a href="#faqpage-and-its-limits" class="hover:text-blue-600">FAQPage, and its limits</a></li>
+            <li><a href="#product-software-and-offer" class="hover:text-blue-600">Product, Software and Offer</a></li>
+            <li><a href="#sameas-and-identity-claims" class="hover:text-blue-600">sameAs, and identity claims</a></li>
+            <li><a href="#one-graph-or-many-blocks" class="hover:text-blue-600">One graph or many blocks</a></li>
+            <li><a href="#validating-without-a-vendor" class="hover:text-blue-600">Validating without a vendor</a></li>
+            <li><a href="#the-mistakes-that-cost-you" class="hover:text-blue-600">The mistakes that cost you</a></li>
+            <li><a href="#what-google-uses-and-what-models-ignore" class="hover:text-blue-600">What Google uses, and what models ignore</a></li>
+            <li><a href="#a-maintenance-schedule" class="hover:text-blue-600">A maintenance schedule</a></li>
+          </ol>
+        </nav>
+
+        <section id="what-markup-does-and-does-not-do" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What markup does, and does not do</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Structured data is a declaration. It says: this page is an article, this is the company behind it, this is the question it answers. It does not make a page rank, and it does not make a model quote you. What it does is remove ambiguity at the moment a crawler decides what a page is about and who published it.</p><p class="text-gray-600 leading-relaxed mb-4">That distinction matters because most of the disappointment around markup comes from expecting the second thing from the first. A page with immaculate JSON-LD and a vague headline will be parsed correctly and ignored. A page with a clear headline and no markup will often be understood anyway, because parsers are now good at reading prose. Markup is insurance against misreading, not a substitute for being readable.</p><p class="text-gray-600 leading-relaxed mb-4">Where the insurance pays: entity disambiguation for companies with common names, article metadata for syndicated or republished content, product facts that must not be paraphrased, and FAQ blocks where the question wording is the thing being matched. Where it does not pay: general thought-leadership pages, category pages, and anything whose meaning lives in nuance rather than fields.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">Useful rule: mark up what you would be annoyed to see a machine get wrong. Skip the rest. Every field you declare is a field you must keep true.</p></div>
+        </section>
+
+        <section id="the-four-types-worth-maintaining" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The four types worth maintaining</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Across the sites we audit, four types carry almost all of the value. Everything else is either decorative or a maintenance liability.</p><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>Organization</strong> on the home page and the about page, describing the company once, properly.</li><li><strong>Article</strong> (or <strong>BlogPosting</strong>) on every editorial page, with a real date and a real publisher.</li><li><strong>BreadcrumbList</strong> on every page inside a section, mirroring the visible breadcrumb exactly.</li><li><strong>FAQPage</strong> on pages that genuinely consist of questions and answers, not on pages where a FAQ was bolted on for the schema.</li></ul><p class="text-gray-600 leading-relaxed mb-4">Product, SoftwareApplication, HowTo and Event are worth adding where they apply, but they are conditional. A pricing page is not automatically a Product; a tutorial is not automatically a HowTo with steps, and pretending otherwise produces markup that fails validation and teaches you nothing.</p><p class="text-gray-600 leading-relaxed mb-4">The test for any additional type: does a machine reading only the markup learn something true that the visible page also states? If the answer is no, the markup is either redundant or dishonest.</p>
+        </section>
+
+        <section id="organization-and-the-entity-home" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Organization, and the entity home</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The Organization block is the one most often written once and never touched, which is why it is also the one most often wrong two years later. It should carry the legal name, any trading names, the URL, a logo that resolves, a description in one sentence, and a sameAs list pointing at the profiles you actually control.</p><p class="text-gray-600 leading-relaxed mb-4">Keep the description boring and factual. Not the tagline, not the positioning statement, but a sentence a competitor would accept as accurate: what the company does, for whom, since when. Models paraphrase this block when they need a one-line description, and a paraphrase of a slogan is worse than no description at all.</p><p class="text-gray-600 leading-relaxed mb-4">The sameAs list is where identity gets decided. Include the profiles that are verifiably yours: the LinkedIn company page, the GitHub organisation, the Crunchbase record, the Wikipedia article if one exists. Do not include directories you paid to be listed in, and do not include profiles you have abandoned. A stale profile in sameAs is a claim that you are still active there.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">Two fields do more work than the rest: the description sentence and the sameAs cluster. If you fix only those, you have fixed most entity misresolution.</p></div>
+        </section>
+
+        <section id="article-and-the-author-question" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Article, and the author question</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Article markup wants a headline, a description, a publication date, a modification date, and a publisher. All five are checkable, and all five are frequently wrong. Dates that update on every deploy make the modification date meaningless; headlines that differ from the h1 create a second, competing version of the page's title.</p><p class="text-gray-600 leading-relaxed mb-4">The author field is where teams either overreach or under-deliver. Overreach is inventing a persona with a stock photograph and a fabricated bio: it is detectable, and it is the kind of thing that damages trust when found. Under-delivery is leaving the author as the organisation when the page is clearly signed by a person who exists.</p><p class="text-gray-600 leading-relaxed mb-4">The honest options are two. If content is genuinely organisational, use the organisation as author and say so on the page. If it is signed by a named person, mark up that person with a URL that resolves to a bio page, and make the bio page carry the same name and role. What does not work is a middle state: a name with no page, or a page with no person.</p><p class="text-gray-600 leading-relaxed mb-4">We use the organisation as author on this site, and the pages say so, for the simple reason that the alternative would require inventing people. That is a legitimate choice. What is not legitimate is implying named expertise that does not exist.</p>
+        </section>
+
+        <section id="faqpage-and-its-limits" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">FAQPage, and its limits</h2>
+<p class="text-gray-600 leading-relaxed mb-4">FAQ markup is the most abused type on the web. It is also, used honestly, one of the more useful ones, because a question-answer pair is exactly the unit retrieval systems work in.</p><p class="text-gray-600 leading-relaxed mb-4">The honest use: the page contains a section of real questions, each with a direct answer of two to four sentences, and the markup mirrors those pairs word for word. The dishonest use: a page about something else with six invented questions at the bottom and the same six questions across forty pages. Duplicated FAQ blocks across a site are a signal of low effort, and they are the first thing an auditor notices.</p><p class="text-gray-600 leading-relaxed mb-4">Two constraints worth respecting. First, answers in markup should not be longer than the visible answer; truncation creates a mismatch. Second, do not mark up a question you answer only in a linked page. If the answer is not on the page, the markup is describing a different page than the one a crawler has.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A useful discipline: write the FAQ first, decide afterwards whether it deserves markup. When the markup comes first, the questions get written to fit the format, and they read like it.</p></div>
+        </section>
+
+        <section id="product-software-and-offer" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Product, Software and Offer</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Commercial pages are where structured data earns its keep, because price, availability and plan structure are exactly the facts that get paraphrased badly. If your pricing page says four plans and an answer says three, the loss is not cosmetic.</p><p class="text-gray-600 leading-relaxed mb-4">For software, SoftwareApplication with name, applicationCategory, operatingSystem and an offers block covering the entry price is usually enough. Avoid listing every tier as a separate Product unless the tiers are separately purchasable and separately described; a graph with fourteen near-identical products makes comparison harder, not easier.</p><p class="text-gray-600 leading-relaxed mb-4">Two rules keep commerce markup honest. First, the price in markup must equal the price a buyer sees without logging in. Second, if pricing is quote-based, do not invent a number to satisfy the field. Omit the offer and say on the page that pricing is quoted; a missing field is a smaller problem than a wrong one.</p>
+        </section>
+
+        <section id="sameas-and-identity-claims" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">sameAs, and identity claims</h2>
+<p class="text-gray-600 leading-relaxed mb-4">sameAs is a claim of equivalence: this thing and that thing are the same entity. It is not a link list, and it is not a place for social proof. Every URL in it is a statement that you control or are represented by that page.</p><p class="text-gray-600 leading-relaxed mb-4">Practical tests before adding a URL: does the page name the company exactly, or with a documented alias? Is the page maintained? Does it link back, or at least not contradict you? A sameAs pointing at a page that has been renamed, absorbed, or taken over is worse than no sameAs, because it asserts a relationship that no longer holds.</p><p class="text-gray-600 leading-relaxed mb-4">For people, sameAs works the same way and is subject to the same rule. A personal site, a professional profile and a publications page are legitimate. A tag on a directory, a conference speaker list from 2019, and a scraped aggregator are not, even if they mention the person.</p><p class="text-gray-600 leading-relaxed mb-4">The payoff is narrow but real: disambiguation. When two companies share a name, or a company name is also a common noun, the sameAs cluster is often the difference between being described correctly and being described as something else entirely.</p>
+        </section>
+
+        <section id="one-graph-or-many-blocks" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">One graph or many blocks</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Both work. A single @graph with cross-references is easier to keep consistent and easier to read; separate blocks are easier to generate per component. What does not work is a mixture that describes the same entity twice with different values.</p><p class="text-gray-600 leading-relaxed mb-4">If you use one graph, give each node an @id and reference it rather than repeating it. The organisation node appears once, and the article points at it by id. This makes contradictions visible: two organisation nodes with different names in the same graph is a bug you can see.</p><p class="text-gray-600 leading-relaxed mb-4">If you use separate blocks, keep a single source of truth in your build: one file that defines the organisation, one function that emits article markup, and no page-level overrides. The failure mode here is drift, where the about page and the blog posts describe the company slightly differently for two years and nobody notices.</p><p class="text-gray-600 leading-relaxed mb-4">Either way, validate the rendered output rather than the template. The bug is almost always in the assembled page, not in the partial you edited.</p>
+        </section>
+
+        <section id="validating-without-a-vendor" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Validating without a vendor</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Three checks catch nearly everything. First, parse: run every JSON-LD block through a JSON parser. A trailing comma or an unescaped quote kills the whole block, and the page silently loses all of it.</p><p class="text-gray-600 leading-relaxed mb-4">Second, cross-check: for each field you declared, find the same fact visible on the page. Names, dates, prices, questions and answers. Any field with no visible counterpart is either unnecessary or a mismatch waiting to be reported.</p><p class="text-gray-600 leading-relaxed mb-4">Third, walk one hop: follow every URL in sameAs and every @id reference, and confirm it resolves to the thing you meant. Broken sameAs links are common, and they are the cheapest entity problem to fix.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A ten-minute quarterly check with those three steps beats a monthly vendor report, because it catches the failures that matter: blocks that stopped parsing, fields that drifted, and identities that broke.</p></div>
+        </section>
+
+        <section id="the-mistakes-that-cost-you" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The mistakes that cost you</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The expensive mistakes are boring ones, repeated at scale.</p><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>Duplicate entities.</strong> The organisation declared on the home page, the about page and every article, with three different descriptions and two different logos.</li><li><strong>Dates that lie.</strong> dateModified set to build time, so every page claims to have changed last Tuesday.</li><li><strong>FAQ inflation.</strong> The same six questions on forty pages, and a seventh question invented to fit a template.</li><li><strong>Orphan markup.</strong> Product markup on a page with no product, HowTo markup on a page with no steps.</li><li><strong>Mismatched headline.</strong> A title tag, an h1 and a headline field, all different, none of them the actual title.</li><li><strong>Silent breakage.</strong> A template change that introduced an unescaped quote, killing the graph on every page in a section.</li></ul><p class="text-gray-600 leading-relaxed mb-4">None of these require new tooling. They require someone to look at the rendered page rather than the template, once a quarter.</p>
+        </section>
+
+        <section id="what-google-uses-and-what-models-ignore" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What Google uses, and what models ignore</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Google's own documentation is specific about which types unlock which enhancements, and it is worth reading rather than guessing. Rich results are a bounded set: articles, products, recipes, events, FAQs in some contexts, breadcrumbs, sitelinks search boxes. Markup outside those sets is still parsed, but it does not produce a visible enhancement.</p><p class="text-gray-600 leading-relaxed mb-4">Language models are a different audience. They do not consume schema.org the way a search engine does; they read text, and they read markup as text when it is in the page. A well-formed graph helps when it disambiguates a fact, and does nothing when it merely restates prose.</p><p class="text-gray-600 leading-relaxed mb-4">This is why the same page can be perfectly marked up and invisible to an assistant: the markup answered questions the model was not asking. The model wanted to know what the page claims and whether the claim is checkable. The markup said the page is an Article published by an Organization, which the model had already inferred.</p><p class="text-gray-600 leading-relaxed mb-4">Practical consequence: spend markup effort on entity clarity and factual precision, not on volume. A page with four accurate nodes outperforms a page with fourteen decorative ones, and it is far cheaper to maintain.</p>
+        </section>
+
+        <section id="a-maintenance-schedule" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">A maintenance schedule</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Markup rots. Companies rename, products retire, authors leave, prices change. A schedule is the only thing that keeps a graph true.</p><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>Quarterly:</strong> parse every block, cross-check fields against the visible page, follow every sameAs.</li><li><strong>On rebrand:</strong> update the organisation node, add the former name as an alternate, and check that sameAs still points at pages that use the new name.</li><li><strong>On template change:</strong> re-validate one page per section, not one page total.</li><li><strong>Annually:</strong> delete types you added and never used. Dead markup is a liability with no upside.</li></ul><p class="text-gray-600 leading-relaxed mb-4">The schedule is deliberately light, because a heavy one gets skipped. Fifteen minutes a quarter, one page per section, and a rule that nothing ships with an unparsed block.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Does structured data help with AI search visibility?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Indirectly and narrowly. It helps machines read entity facts and question-answer pairs correctly, which reduces misdescription. It does not cause citation, and pages with no markup are cited constantly.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should every page have FAQ markup?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. Only pages that genuinely consist of a question section with direct answers. Duplicated or invented FAQ blocks are one of the most common low-quality signals an auditor will find.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Is JSON-LD better than microdata?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">For maintenance, yes. It is separate from the markup, so a template change does not corrupt it, and the whole block can be parsed and diffed in one step.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What if my company has no Wikipedia page?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Nothing breaks. sameAs should list profiles you actually control: a company LinkedIn page, a GitHub organisation, a Crunchbase record. Wikipedia is not required, and a paid directory listing is not a substitute.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How often should markup be re-validated?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Quarterly, plus after any template change. The two failures that matter, a block that stopped parsing and a field that drifted from the visible page, are both caught by a fifteen-minute check.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/entity-building-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">The Entity Playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Identity, aliases and rebrand repair.</span>
+            </a>
+            <a href="/guides/technical-readiness-for-ai-search/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical readiness</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Crawlers, rendering and access.</span>
+            </a>
+            <a href="/tools/prompt-set-sizer/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt Set Sizer</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">How many prompts a rate needs.</span>
+            </a>
+            <a href="/glossary/category/technical-foundations/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical glossary</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Crawl, render and index terms.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/schema-mismatch/" class="text-blue-600 hover:text-blue-700">Schema Mismatch</a>
+            <a href="/glossary/entity-ambiguity/" class="text-blue-600 hover:text-blue-700">Entity Ambiguity</a>
+            <a href="/glossary/canonical-conflict/" class="text-blue-600 hover:text-blue-700">Canonical Conflict</a>
+            <a href="/glossary/retrieval-allowlist/" class="text-blue-600 hover:text-blue-700">Retrieval Allowlist</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

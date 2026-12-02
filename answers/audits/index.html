@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auditing AI Visibility: 12 Direct Answers — IndexHot</title>
+  <meta name="description" content="Twelve direct answers on auditing AI visibility: what to check and in what order, what a report contains, and how to audit a competitor from outside." />
+  <link rel="canonical" href="https://indexhot.com/answers/audits/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Auditing AI Visibility: 12 Direct Answers — IndexHot" />
+  <meta property="og:description" content="Twelve direct answers on auditing AI visibility: what to check and in what order, what a report contains, and how to audit a competitor from outside." />
+  <meta property="og:url" content="https://indexhot.com/answers/audits/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Auditing AI Visibility: 12 Direct Answers — IndexHot" />
+  <meta name="twitter:description" content="Twelve direct answers on auditing AI visibility: what to check and in what order, what a report contains, and how to audit a competitor from outside." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Auditing AI Visibility: Direct Answers",
+      "url": "https://indexhot.com/answers/audits/",
+      "description": "Twelve direct answers on auditing AI visibility: what to check, in what order, what to report and how to audit a competitor from outside.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Answers",
+          "item": "https://indexhot.com/answers/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Auditing AI Visibility",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does an AI visibility audit actually check?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four things, in order: whether retrieval crawlers can reach and render the pages at all, whether each page has one canonical URL and a unique title, whether the brand is described consistently across the site and its profiles, and whether answers in the category name the brand. The first three are pass or fail; the fourth is a measured rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should a first audit take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One day if the site is under a few hundred pages. Most of it goes to crawl access and duplication checks, which are mechanical. The answer-side audit is one prompt run and an hour of coding, and it is the part teams most often skip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I audit before or after I have a prompt set?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Before. The audit tells you whether measurement is even possible: if pages are blocked, duplicated or unreachable, the prompt run measures an absence that has nothing to do with content. Audit, fix, then measure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the single most common finding?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conflicting canonicals on paginated or faceted URLs, followed by titles that repeat the site name on every page. Both are old problems that predate AI search, and both still suppress inclusion in answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I audit a competitor without their analytics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From outside. Check what their pages say, whether their crawler access is open, whether their entity is described consistently across their site and public profiles, and how answers in the category treat them. You cannot see their prompts or their coding, and you do not need to."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should an audit be repeated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quarterly for a full pass, and after any template, domain or rebrand change. The failures that matter, broken canonicals and inconsistent entity facts, are introduced by deploys, not by time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a tool to run an audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A crawler is useful for reachability, but a spreadsheet, a browser and the rendered page will surface everything that matters at the scale most sites operate. Tools become worth it above roughly a thousand pages or when you need scheduled monitoring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should an audit report contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A page count, a list of blocked or duplicated URLs with the fix, an entity consistency table comparing the site with the profiles, and one measured rate with its prompt count. Anything else is commentary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a technical audit enough on its own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, and this is the most common misunderstanding. A clean audit means nothing is preventing visibility; it does not create it. Pages that pass every check and claim nothing remain uncited."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I audit whether answers cite my pages correctly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Take ten cited answers, follow the citations, and check one thing: does the sentence attributed to your page appear on that page, and does it still say what it said when it was published? Drift here is quiet and common."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the audit finds nothing wrong?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then the constraint is on the content side: claims that cannot be lifted, vocabulary that does not match the question, or no comparison asset for decision questions. That is a different audit, and it starts from the answers rather than the site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a small site pass an audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and often more easily than a large one. Fewer templates means fewer places for duplication and canonical conflicts, and a smaller entity surface means consistency is cheaper to maintain."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class=" text-sm font-medium text-blue-600">Answers</a>
+        <a href="/tools/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-blue-600">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/answers/" class="hover:text-blue-600">Answers</a>
+        </nav>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Auditing AI Visibility: Direct Answers
+          </h1>
+          <p class="mt-3 text-sm text-gray-400">12 questions &middot; answered directly</p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>An audit answers one question: is anything preventing the brand from being visible? It is a pass-or-fail check on access, duplication and identity, followed by one measured rate. It is not a content review, and a clean audit does not create visibility.</p>
+        </div>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What does an AI visibility audit actually check?</h2>
+          <p class="text-gray-600 leading-relaxed">Four things, in order: whether retrieval crawlers can reach and render the pages at all, whether each page has one canonical URL and a unique title, whether the brand is described consistently across the site and its profiles, and whether answers in the category name the brand. The first three are pass or fail; the fourth is a measured rate.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How long should a first audit take?</h2>
+          <p class="text-gray-600 leading-relaxed">One day if the site is under a few hundred pages. Most of it goes to crawl access and duplication checks, which are mechanical. The answer-side audit is one prompt run and an hour of coding, and it is the part teams most often skip.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Should I audit before or after I have a prompt set?</h2>
+          <p class="text-gray-600 leading-relaxed">Before. The audit tells you whether measurement is even possible: if pages are blocked, duplicated or unreachable, the prompt run measures an absence that has nothing to do with content. Audit, fix, then measure.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What is the single most common finding?</h2>
+          <p class="text-gray-600 leading-relaxed">Conflicting canonicals on paginated or faceted URLs, followed by titles that repeat the site name on every page. Both are old problems that predate AI search, and both still suppress inclusion in answers.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How do I audit a competitor without their analytics?</h2>
+          <p class="text-gray-600 leading-relaxed">From outside. Check what their pages say, whether their crawler access is open, whether their entity is described consistently across their site and public profiles, and how answers in the category treat them. You cannot see their prompts or their coding, and you do not need to.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How often should an audit be repeated?</h2>
+          <p class="text-gray-600 leading-relaxed">Quarterly for a full pass, and after any template, domain or rebrand change. The failures that matter, broken canonicals and inconsistent entity facts, are introduced by deploys, not by time.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Do I need a tool to run an audit?</h2>
+          <p class="text-gray-600 leading-relaxed">No. A crawler is useful for reachability, but a spreadsheet, a browser and the rendered page will surface everything that matters at the scale most sites operate. Tools become worth it above roughly a thousand pages or when you need scheduled monitoring.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What should an audit report contain?</h2>
+          <p class="text-gray-600 leading-relaxed">A page count, a list of blocked or duplicated URLs with the fix, an entity consistency table comparing the site with the profiles, and one measured rate with its prompt count. Anything else is commentary.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Is a technical audit enough on its own?</h2>
+          <p class="text-gray-600 leading-relaxed">No, and this is the most common misunderstanding. A clean audit means nothing is preventing visibility; it does not create it. Pages that pass every check and claim nothing remain uncited.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How do I audit whether answers cite my pages correctly?</h2>
+          <p class="text-gray-600 leading-relaxed">Take ten cited answers, follow the citations, and check one thing: does the sentence attributed to your page appear on that page, and does it still say what it said when it was published? Drift here is quiet and common.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What if the audit finds nothing wrong?</h2>
+          <p class="text-gray-600 leading-relaxed">Then the constraint is on the content side: claims that cannot be lifted, vocabulary that does not match the question, or no comparison asset for decision questions. That is a different audit, and it starts from the answers rather than the site.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Can a small site pass an audit?</h2>
+          <p class="text-gray-600 leading-relaxed">Yes, and often more easily than a large one. Fewer templates means fewer places for duplication and canonical conflicts, and a smaller entity surface means consistency is cheaper to maintain.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/first-ninety-days/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">The First Ninety Days</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Where the audit sits in a quarter.</span>
+            </a>
+            <a href="/guides/technical-readiness-for-ai-search/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical readiness</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Crawlers, rendering and access.</span>
+            </a>
+            <a href="/answers/technical/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Robots, rendering, structured data.</span>
+            </a>
+            <a href="/templates/technical-readiness-audit/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical readiness audit template</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The table to fill in.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

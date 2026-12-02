@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The First Ninety Days: Sequencing a GEO Programme — IndexHot</title>
+  <meta name="description" content="A week-by-week sequence for the first quarter of an AI visibility programme, from choosing the question to the day-ninety decision." />
+  <link rel="canonical" href="https://indexhot.com/guides/first-ninety-days/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The First Ninety Days: Sequencing a GEO Programme — IndexHot" />
+  <meta property="og:description" content="A week-by-week sequence for the first quarter of an AI visibility programme, from choosing the question to the day-ninety decision." />
+  <meta property="og:url" content="https://indexhot.com/guides/first-ninety-days/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The First Ninety Days: Sequencing a GEO Programme — IndexHot" />
+  <meta name="twitter:description" content="A week-by-week sequence for the first quarter of an AI visibility programme, from choosing the question to the day-ninety decision." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The First Ninety Days: Sequencing a GEO Programme",
+      "url": "https://indexhot.com/guides/first-ninety-days/",
+      "description": "A week-by-week sequence for the first quarter of an AI visibility programme, from choosing the question to the day-ninety decision.",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "practice",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The First Ninety Days",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is ninety days enough to see AI visibility improve?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sometimes for mention rate, rarely for citation. Citation lags because it depends on other sites and on crawl cycles. The ninety-day window is sized to produce a defensible baseline and one measurable intervention, not a transformation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should the first hire or first hour go to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The instrument. A frozen prompt set and written coding rules cost a day and make every later decision cheaper. Without them, the rest of the programme is unmeasurable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we skip the baseline if we already track rankings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Search rankings and answer mentions are different measurements with different failure modes. A strong ranking position tells you nothing about whether an assistant names you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many clusters should a first programme cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four if you have capacity, one if you do not. Each cluster needs enough prompts to produce a rate that is not noise, so breadth and precision trade directly against each other."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the most common reason a ninety-day programme fails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It runs content and measurement but skips the fix list, so the pages it improves were never fully readable to a retrieval crawler in the first place."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class=" text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class=" text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a><span class="mx-1.5 text-gray-300">/</span><span class="text-gray-700">The First Ninety Days</span>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; practice</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            The First Ninety Days: Sequencing a GEO Programme
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-02">December 2, 2026</time> &middot; 10 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Most programmes fail in the sequencing, not the tactics: measurement without a baseline, content without crawl access, citation without anything worth citing. This guide lays out twelve weeks in the order that makes each week’s output usable by the next.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#week-one-decide-the-question" class="hover:text-blue-600">Week one: decide the question</a></li>
+            <li><a href="#weeks-two-to-four-baseline" class="hover:text-blue-600">Weeks two to four: build the baseline</a></li>
+            <li><a href="#the-fix-list" class="hover:text-blue-600">Weeks three to five: the fix list</a></li>
+            <li><a href="#weeks-five-to-eight-content" class="hover:text-blue-600">Weeks five to eight: content that can be quoted</a></li>
+            <li><a href="#weeks-nine-to-twelve-citation" class="hover:text-blue-600">Weeks nine to twelve: citation and re-measurement</a></li>
+            <li><a href="#what-not-to-do-in-ninety-days" class="hover:text-blue-600">What not to do in ninety days</a></li>
+            <li><a href="#the-decision-point" class="hover:text-blue-600">The decision point</a></li>
+            <li><a href="#reporting-at-ninety-days" class="hover:text-blue-600">Reporting at ninety days</a></li>
+            <li><a href="#staffing-it" class="hover:text-blue-600">Staffing it</a></li>
+            <li><a href="#a-compressed-version-for-small-teams" class="hover:text-blue-600">A compressed version for small teams</a></li>
+          </ol>
+        </nav>
+
+        <section id="week-one-decide-the-question" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Week one: decide the question</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Ninety days is enough to answer one question well and not enough to answer four badly. The first week is therefore spent choosing, in writing, what the programme is for: discovery of the brand by people who do not know it, defence of a position against a named competitor, support for a product launch, or measurement capability for a team that has none.</p><p class="text-gray-600 leading-relaxed mb-4">Each choice implies a different prompt library, a different surface set and a different success metric. Discovery needs unbranded prompts across many clusters and a mention rate. Defence needs comparative prompts and a share of recommendations. Launch support needs product-specific prompts with a short window. Capability building needs repeatability and a baseline more than it needs movement.</p><p class="text-gray-600 leading-relaxed mb-4">Write the question as a sentence with a number and a date: by 1 March, unbranded mention rate across four clusters rises from 12 to 20 percent. If the sentence cannot be written, the programme is not ready, and ninety days of activity will produce a deck nobody can act on.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">The most common week-one failure is choosing a question that the business already answers. If sales already knows the brand is unknown in a segment, measuring that is not a discovery, it is a formality.</p></div>
+        </section>
+
+        <section id="weeks-two-to-four-baseline" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Weeks two to four: build the baseline</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The baseline is the only artifact that makes the next eighty days interpretable. It has three parts: a frozen prompt set, a surface set, and a coding scheme.</p><p class="text-gray-600 leading-relaxed mb-4">Freeze fifty prompts across four clusters, with the wording fixed in a file and a note on why each cluster exists. Run them on two surfaces for the first pass, four if the team has the capacity, and record the raw answers, not just the codes. Raw answers are what let you re-code later when the scheme changes, which it will.</p><p class="text-gray-600 leading-relaxed mb-4">Code each answer on three dimensions: whether the brand is mentioned, whether a source you own is cited, and whether a specific claim of yours is repeated. Those three map to mention, citation and absorption, and they are cheap to code consistently if the rules are written before the first answer is read.</p><p class="text-gray-600 leading-relaxed mb-4">Two disciplines make the baseline worth having. Store the run date and model version with every answer, because surfaces change. And do not adjust the prompt set mid-baseline; if a prompt is wrong, note it and replace it at the next freeze, not during the run.</p>
+        </section>
+
+        <section id="the-fix-list" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Weeks three to five: the fix list</h2>
+<p class="text-gray-600 leading-relaxed mb-4">While the baseline runs, audit the site against the failures that make visibility impossible regardless of content quality. This list is finite and unglamorous.</p><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Can retrieval crawlers reach the pages at all, and is rendering finished before they leave?</li><li>Is there one canonical URL per page, with no conflicting signals?</li><li>Does every important page have a unique title, a one-sentence description and a single h1?</li><li>Is the entity described consistently across the site, the profiles and the markup?</li><li>Are the pages that already get cited still accurate, or have they drifted?</li></ul><p class="text-gray-600 leading-relaxed mb-4">Fix in that order. Content work on a page that cannot be crawled is wasted, and entity ambiguity undermines everything downstream. Most sites can clear this list in two weeks with one engineer and one writer.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A useful constraint: nothing on the fix list should take more than a day. If an item needs a quarter, it belongs in a different plan, not in a ninety-day programme.</p></div>
+        </section>
+
+        <section id="weeks-five-to-eight-content" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Weeks five to eight: content that can be quoted</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Content work in a ninety-day window should be narrow and surgical: rewrite the pages that are already cited but contribute nothing, and add the missing page for the one cluster in which you are absent and your competitors are not.</p><p class="text-gray-600 leading-relaxed mb-4">Rewriting means making claims checkable. A paragraph that says the category is changing becomes a sentence that says what changed, by how much, according to whom, and on what date. That is the entire technique, and it is harder than it sounds because most marketing prose is written to be agreeable rather than checkable.</p><p class="text-gray-600 leading-relaxed mb-4">The new page should answer the cluster's questions in the order they get asked, with the direct answer first and the context after. Not a pillar page, not a hub: a page that a retrieval system can lift two sentences from.</p><p class="text-gray-600 leading-relaxed mb-4">Resist the temptation to publish volume. Ten pages with one verifiable datum each outperform forty pages of synthesis, and they are measurable within the window.</p>
+        </section>
+
+        <section id="weeks-nine-to-twelve-citation" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Weeks nine to twelve: citation and re-measurement</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Citation work is the part teams skip because it does not feel like marketing. It is also the part with the longest lag, which is why it belongs at week nine rather than week twelve.</p><p class="text-gray-600 leading-relaxed mb-4">Three moves, in order of return. Publish one dataset or reference page that others in the category would need to cite: a comparison table with dates, a survey with a method, a glossary with definitions stable enough to be quoted. Then make sure the pages that already mention you describe you accurately, and correct the ones that do not. Then pitch the specific pages, to the specific people, with the specific datum they would use.</p><p class="text-gray-600 leading-relaxed mb-4">Re-measure at week twelve with the same frozen set and the same coding rules. Report three numbers: the rate, the change, and whether the change clears the noise floor for that set size. A four-point move on fifty prompts is inside the noise; saying so is more credible than claiming a trend.</p><p class="text-gray-600 leading-relaxed mb-4">Then decide: continue with the same question, change the question, or stop. All three are legitimate. What is not legitimate is continuing without deciding, which is how programmes become subscriptions.</p>
+        </section>
+
+        <section id="what-not-to-do-in-ninety-days" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What not to do in ninety days</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Do not build a dashboard before you have a baseline. A dashboard of a number you cannot defend is a liability.</li><li>Do not change the prompt set to make the trend look better. The set is the instrument; adjusting it mid-programme is adjusting the ruler.</li><li>Do not chase a competitor's exact prompt list. Their prompts answer their question, which is probably not yours.</li><li>Do not start with link building at scale. Citation in answers follows being citable, not being linked.</li><li>Do not report a single platform as if it were the market. One surface is one surface.</li></ul><p class="text-gray-600 leading-relaxed mb-4">Each of these is a way of spending the ninety days without producing an answer. The programme is short enough that one detour consumes it.</p>
+        </section>
+
+        <section id="the-decision-point" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The decision point</h2>
+<p class="text-gray-600 leading-relaxed mb-4">At day ninety there are four possible states, and each has a different next step.</p><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>Rate moved, and the move clears noise.</strong> Continue, expand to two more clusters, and start the citation work that compounds.</li><li><strong>Rate moved, but inside noise.</strong> The intervention may be working; the instrument is too small. Increase the set before concluding anything.</li><li><strong>No movement, fixes done.</strong> The bottleneck is upstream: entity, crawl access, or the page's claim being unquotable. Diagnose before adding content.</li><li><strong>No movement, fixes not done.</strong> The programme was activity, not work. Restart the fix list.</li></ul><p class="text-gray-600 leading-relaxed mb-4">Writing these four states down before the programme starts is the cheapest way to make the day-ninety meeting honest, because the interpretation is decided before anyone has a stake in it.</p>
+        </section>
+
+        <section id="reporting-at-ninety-days" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Reporting at ninety days</h2>
+<p class="text-gray-600 leading-relaxed mb-4">One page, four sections: the question, the baseline and the re-measurement with set sizes, what was changed, and what happens next. No screenshots of chat windows, no anecdote about a prospect who mentioned ChatGPT.</p><p class="text-gray-600 leading-relaxed mb-4">Include the negative results. The cluster that did not move is the most informative part of the report, and omitting it is how programmes lose credibility in year two when someone asks why the same three clusters are always the ones quoted.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">If the report cannot be read in four minutes by someone who was not involved, it is not a report, it is an archive.</p></div>
+        </section>
+
+        <section id="staffing-it" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Staffing it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Ninety days needs roughly one person at half time, with three skills available somewhere: someone who can change templates, someone who can write a checkable sentence, and someone who will run the same fifty prompts twelve weeks apart without improvising.</p><p class="text-gray-600 leading-relaxed mb-4">Those are rarely one person. The failure mode is assigning the programme to whoever is most enthusiastic about AI, which usually means the measurement gets improvised and the content does not get rewritten.</p><p class="text-gray-600 leading-relaxed mb-4">The cheapest staffing fix is to separate the roles explicitly in the plan: an owner for the instrument, an owner for the fix list, an owner for the content. Three names on one page prevents the most common outcome, which is a programme with a dashboard and no changes.</p>
+        </section>
+
+        <section id="a-compressed-version-for-small-teams" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">A compressed version for small teams</h2>
+<p class="text-gray-600 leading-relaxed mb-4">With four hours a week, the ninety days compress but do not change shape: twenty prompts instead of fifty, two surfaces instead of four, one cluster instead of four, and a fix list limited to crawl access, canonicals and titles.</p><p class="text-gray-600 leading-relaxed mb-4">The trade is precision for coverage. A twenty-prompt set cannot detect a five-point move, so the report should claim direction only, and the decision point should be set at a larger threshold. That is a legitimate programme, and it is far better than a fifty-prompt programme that runs twice and stops.</p><p class="text-gray-600 leading-relaxed mb-4">What must not compress is the freeze. A small team that changes its prompts between runs has no measurement at all, only opinions with dates attached.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Is ninety days enough to see AI visibility improve?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Sometimes for mention rate, rarely for citation. Citation lags because it depends on other sites and on crawl cycles. The ninety-day window is sized to produce a defensible baseline and one measurable intervention, not a transformation.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What should the first hire or first hour go to?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">The instrument. A frozen prompt set and written coding rules cost a day and make every later decision cheaper. Without them, the rest of the programme is unmeasurable.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can we skip the baseline if we already track rankings?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. Search rankings and answer mentions are different measurements with different failure modes. A strong ranking position tells you nothing about whether an assistant names you.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many clusters should a first programme cover?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Four if you have capacity, one if you do not. Each cluster needs enough prompts to produce a rate that is not noise, so breadth and precision trade directly against each other.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What is the most common reason a ninety-day programme fails?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">It runs content and measurement but skips the fix list, so the pages it improves were never fully readable to a retrieval crawler in the first place.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/geo-measurement-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The five-step protocol.</span>
+            </a>
+            <a href="/guides/citation-building-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Citation playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve weeks of citation work.</span>
+            </a>
+            <a href="/templates/measurement-run-log/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement run log</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The table to keep from week two.</span>
+            </a>
+            <a href="/answers/measurement/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Baselines, sample sizes, reporting.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/baseline-freeze/" class="text-blue-600 hover:text-blue-700">Baseline Freeze</a>
+            <a href="/glossary/prompt-cluster/" class="text-blue-600 hover:text-blue-700">Prompt Cluster</a>
+            <a href="/glossary/mention-rate/" class="text-blue-600 hover:text-blue-700">Mention Rate</a>
+            <a href="/glossary/index-lag/" class="text-blue-600 hover:text-blue-700">Index Lag</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
