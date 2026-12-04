@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Overviews: What Changes When the Answer Sits Above the Results — IndexHot</title>
+  <meta name="description" content="How AI Overviews select and compress sources, why presence is high and influence low, and what content survives being summarised." />
+  <link rel="canonical" href="https://indexhot.com/guides/ai-overviews/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AI Overviews: What Changes When the Answer Sits Above the Results — IndexHot" />
+  <meta property="og:description" content="How AI Overviews select and compress sources, why presence is high and influence low, and what content survives being summarised." />
+  <meta property="og:url" content="https://indexhot.com/guides/ai-overviews/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Overviews: What Changes When the Answer Sits Above the Results — IndexHot" />
+  <meta name="twitter:description" content="How AI Overviews select and compress sources, why presence is high and influence low, and what content survives being summarised." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "AI Overviews: What Changes When the Answer Sits Above the Results",
+      "url": "https://indexhot.com/guides/ai-overviews/",
+      "description": "How AI Overviews select and compress sources, why presence is high and influence low, and what content survives being summarised.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "platforms",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Overviews",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do AI Overviews cite sources?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, inline, usually several per paragraph. The mapping between a sentence and its source is loose, so a citation in an overview is weaker evidence of influence than an explicit quote in a chat answer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get into AI Overviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "By being selectable and summarisable: answer the question in a standalone sentence near the top, carry one concrete fact, and describe your entity unambiguously. There is no submission or markup route."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do overviews reduce clicks?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For queries they fully answer, usually yes. Pages that offer an artefact a summary cannot reproduce, such as a tool, dataset or procedure, retain a reason to visit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should overviews be in my measurement panel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as a distinct surface with presence and absorption coded separately. Expect high presence and low absorption, and record whether an overview appeared at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does FAQ markup help with overviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is not a route into them, and duplicated FAQ blocks across a site are a credibility cost with no offsetting benefit."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; platforms</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            AI Overviews: What Changes When the Answer Sits Above the Results
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-04">December 4, 2026</time> &middot; 11 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>An overview is a summary assembled from retrieved pages, so the unit that matters is the sentence rather than the page. This guide covers selection, compression, citation behaviour, the missing click, and a thirty-day plan for the pages that already appear.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#what-an-overview-is" class="hover:text-blue-600">What an overview actually is</a></li>
+            <li><a href="#when-it-appears" class="hover:text-blue-600">When it appears, and when it does not</a></li>
+            <li><a href="#how-sources-are-chosen" class="hover:text-blue-600">How sources get chosen</a></li>
+            <li><a href="#what-compression-does-to-claims" class="hover:text-blue-600">What compression does to claims</a></li>
+            <li><a href="#citation-behaviour-in-overviews" class="hover:text-blue-600">Citation behaviour</a></li>
+            <li><a href="#the-click-that-does-not-happen" class="hover:text-blue-600">The click that does not happen</a></li>
+            <li><a href="#content-that-survives-compression" class="hover:text-blue-600">Content that survives compression</a></li>
+            <li><a href="#measurement-against-overviews" class="hover:text-blue-600">Measuring against overviews</a></li>
+            <li><a href="#what-does-not-work" class="hover:text-blue-600">What does not work</a></li>
+            <li><a href="#a-thirty-day-plan" class="hover:text-blue-600">A thirty-day plan</a></li>
+            <li><a href="#where-overviews-fit-in-the-panel" class="hover:text-blue-600">Where overviews fit in the panel</a></li>
+          </ol>
+        </nav>
+
+        <section id="what-an-overview-is" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What an overview actually is</h2>
+<p class="text-gray-600 leading-relaxed mb-4">An AI Overview is a generated summary placed above the ordinary results. It is composed at query time from pages the system retrieved, then compressed into a few sentences with inline source links. It is not a knowledge panel, not a featured snippet, and not a chat conversation: it is a summary of sources, written for someone who has not clicked any of them.</p><p class="text-gray-600 leading-relaxed mb-4">That definition does the analytical work. Because it is a summary, its unit is the sentence rather than the page. Because it is placed above results, it competes with the click that used to follow a snippet. Because it cites inline, a page can appear in it while contributing one clause, which is citation without influence.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">The useful reframe: an overview is not a ranking position you can occupy. It is an output assembled from whatever the retrieval step selected, and your leverage is over what is selectable and what is liftable.</p></div>
+        </section>
+
+        <section id="when-it-appears" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">When it appears, and when it does not</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Overviews appear for informational and mixed-intent queries where several sources can be summarised: how something works, what something costs in general, how two approaches differ, whether a claim is true. They appear less for navigational queries, for local intent tied to a specific business, and for queries where the system judges that a direct answer would be unsafe or contested.</p><p class="text-gray-600 leading-relaxed mb-4">The practical consequence for planning is that the query set which produces overviews overlaps only partly with the set that produces chat answers. A programme measuring only a chat surface will misjudge the informational middle of the funnel, which is where overviews concentrate.</p><p class="text-gray-600 leading-relaxed mb-4">Two behaviours are worth watching without over-reading them. Coverage varies by locale and by query phrasing, and it changes. A prompt that produced no overview last quarter may produce one now, which is a change in presentation rather than in your visibility, and it should be logged as such rather than counted as a gain or a loss.</p>
+        </section>
+
+        <section id="how-sources-are-chosen" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How sources get chosen</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The selection step looks like ordinary retrieval with an extra constraint: the system needs pages whose content can be summarised together without contradiction. Pages that answer plainly and agree with the emerging consensus are cheaper to include than pages that qualify every claim. That is not a preference for blandness; it is a preference for summarisability.</p><p class="text-gray-600 leading-relaxed mb-4">Three properties recur among the pages that get selected. They state the answer early, in a sentence that can stand alone. They carry at least one concrete fact, because a summary needs something specific to say. And they are unambiguous about what entity they describe, which matters most for brands whose names are common words.</p><p class="text-gray-600 leading-relaxed mb-4">What does not appear to matter much: domain size, exact keyword placement, and the presence of a FAQ block. What does appear to matter: whether the page has been retrieved before for similar questions, which is a function of structure and internal linking as much as of authority.</p>
+        </section>
+
+        <section id="what-compression-does-to-claims" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What compression does to claims</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Compression is where most content loses. A page argues in paragraphs; an overview keeps clauses. If your claim depends on its qualifications, the qualifications are the first thing removed, and what remains may be a weaker or stranger version of what you wrote.</p><p class="text-gray-600 leading-relaxed mb-4">This produces a specific failure that looks like being misquoted: the overview states something adjacent to your point, attributes it to you, and a reader who checks finds a page that says something more careful. The page is not wrong and the summary is not lying; the claim was not compressible.</p><p class="text-gray-600 leading-relaxed mb-4">The fix is a writing discipline rather than a technical one. Put the load-bearing fact in a sentence that survives having its neighbours deleted. Keep the number, the unit, the date and the subject in the same sentence. Avoid claims whose meaning lives in an adversative clause, because the clause is what gets cut.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">Test: delete every sentence around your key claim. If what remains is still true and still useful, it is compressible. If it becomes ambiguous, the overview will make it ambiguous for you.</p></div>
+        </section>
+
+        <section id="citation-behaviour-in-overviews" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Citation behaviour</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Overviews attach sources inline, often several per paragraph, and the mapping between a sentence and its source is loose. A page can be listed for a sentence it inspired, a sentence it supports, or a sentence assembled from two pages it partially supports. Attribution in an overview is therefore weaker evidence of influence than an explicit quote in a chat answer.</p><p class="text-gray-600 leading-relaxed mb-4">For measurement this means citation counts in overviews should be read as presence, not as contribution. The stronger signal is whether a distinctive phrase or number of yours appears in the summary, which is the same absorption test used elsewhere, applied at sentence granularity.</p><p class="text-gray-600 leading-relaxed mb-4">There is also a volume effect: because overviews cite several sources per claim, being one of five is common and being the only one is rare. A citation rate computed across overviews will look better than the equivalent rate in chat, which is a property of the format rather than of your content.</p>
+        </section>
+
+        <section id="the-click-that-does-not-happen" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The click that does not happen</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The honest strategic question about overviews is not how to appear in them but what appearing is worth. If the summary answers the question, a share of readers stop there. Appearing in a summary that satisfies the query can reduce visits while increasing familiarity, and which of those dominates depends on what the page offers beyond the answer.</p><p class="text-gray-600 leading-relaxed mb-4">Pages that hold up under this pressure tend to offer something a summary cannot: a tool, a dataset, a procedure with parameters, a calculator, a template. The summary can say that onboarding takes six weeks; only the page can show the checklist that makes six weeks achievable.</p><p class="text-gray-600 leading-relaxed mb-4">This is the practical argument for the tools and templates on a site like this one. They are not linkbait; they are the part of the offer that compression cannot remove.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A page whose entire value is a paragraph will be replaced by the paragraph. A page whose value is an artefact will be visited by the minority who need the artefact, which is usually the minority that converts.</p></div>
+        </section>
+
+        <section id="content-that-survives-compression" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Content that survives compression</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Answer first, in one sentence, at the top of the section rather than the bottom.</li><li>One fact per sentence, with number, unit, date and subject together.</li><li>Definitions that use the market's term and your internal term in the same sentence.</li><li>Tables with aligned units, because a table compresses into a comparison without losing structure.</li><li>Ordered procedures, because a list of steps survives summarisation better than prose about steps.</li></ul><p class="text-gray-600 leading-relaxed mb-4">The converse list is shorter and more useful. Content that disappears: claims buried in the third paragraph, arguments that depend on a concession, and paragraphs whose subject is implied rather than named. Each of those is a sentence a summariser cannot lift without changing its meaning, so it gets paraphrased or dropped.</p>
+        </section>
+
+        <section id="measurement-against-overviews" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Measuring against overviews</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Add overviews to the surface panel as a fourth or fifth surface, with two adjustments. First, code presence and absorption separately, and expect presence to run high and absorption low. Second, record whether an overview appeared at all, because its absence is a property of the query and not a failure of the page.</p><p class="text-gray-600 leading-relaxed mb-4">Report overview results per cluster rather than blended. Informational clusters will show high presence and low absorption; decision clusters often show the opposite, because a comparison question with an overview tends to cite the pages with the clearest table, and a brand with a good table can be one of two or three sources named.</p><p class="text-gray-600 leading-relaxed mb-4">One caution on trend reading: overview layout and citation density change. A jump in citation rate with no content change usually means the format changed how many sources it cites, which the run log should capture as a surface version note rather than as performance.</p>
+        </section>
+
+        <section id="what-does-not-work" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What does not work</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Writing a page specifically to be summarised, with no artefact behind it. It will be summarised, and it will not be visited.</li><li>Chasing every query that shows an overview. Most of them are informational and most of the value is downstream.</li><li>Assuming a high overview presence means the funnel is healthy. Presence above the results is not the same as being chosen below them.</li><li>Adding FAQ markup to influence overviews. It does not do that, and duplicated FAQ blocks cost credibility elsewhere.</li></ul><p class="text-gray-600 leading-relaxed mb-4">The general failure is treating the overview as a ranking slot to be won. It is an assembly step, and the levers are the ones that make a page easy to assemble from: plain answers, concrete facts, unambiguous entities.</p>
+        </section>
+
+        <section id="a-thirty-day-plan" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">A thirty-day plan</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Week one: pick ten informational prompts in your category that currently produce an overview, and record which pages are cited and which sentences they contribute. This is a reading exercise, not a tooling project.</p><p class="text-gray-600 leading-relaxed mb-4">Week two: for each cited page, note whether the sentence attributed to it appears on the page verbatim, in substance, or not at all. The third case is the interesting one, because it usually means the page contains the fact but not in a liftable form.</p><p class="text-gray-600 leading-relaxed mb-4">Week three: rewrite the two highest-value pages so the key claim is a standalone sentence in the first two lines of its section. Change nothing else, so the effect is attributable.</p><p class="text-gray-600 leading-relaxed mb-4">Week four: re-run the ten prompts, record presence and absorption, and decide whether to continue with ten more pages or stop. Ten prompts will not prove an effect; it will tell you whether the rewrite direction is plausible enough to spend a quarter on.</p>
+        </section>
+
+        <section id="where-overviews-fit-in-the-panel" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where overviews fit in the panel</h2>
+<p class="text-gray-600 leading-relaxed mb-4">In the standard four-surface panel used here, overviews sit alongside ChatGPT, Perplexity and Gemini, and the weighting reflects that they serve a different stage of the journey. They are the surface most likely to be seen by someone who has not heard of you, and the least likely to produce a visit.</p><p class="text-gray-600 leading-relaxed mb-4">That combination makes them valuable for measuring awareness and poor for measuring influence. A brand that appears constantly in overviews and never in chat recommendations has an awareness footprint and no preference, which is a diagnosable state and a different workstream from absence.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do AI Overviews cite sources?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, inline, usually several per paragraph. The mapping between a sentence and its source is loose, so a citation in an overview is weaker evidence of influence than an explicit quote in a chat answer.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How do I get into AI Overviews?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">By being selectable and summarisable: answer the question in a standalone sentence near the top, carry one concrete fact, and describe your entity unambiguously. There is no submission or markup route.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do overviews reduce clicks?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">For queries they fully answer, usually yes. Pages that offer an artefact a summary cannot reproduce, such as a tool, dataset or procedure, retain a reason to visit.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should overviews be in my measurement panel?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, as a distinct surface with presence and absorption coded separately. Expect high presence and low absorption, and record whether an overview appeared at all.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Does FAQ markup help with overviews?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. It is not a route into them, and duplicated FAQ blocks across a site are a credibility cost with no offsetting benefit.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/platforms/ai-overviews/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">AI Overviews platform page</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Panel and coding notes.</span>
+            </a>
+            <a href="/guides/absorption-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Absorption playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">What makes a claim repeatable.</span>
+            </a>
+            <a href="/guides/geo-measurement-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The five-step protocol.</span>
+            </a>
+            <a href="/answers/ai-overviews/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">AI Overview answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Seven direct answers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/answer-compression/" class="text-blue-600 hover:text-blue-700">Answer Compression</a>
+            <a href="/glossary/answer-format/" class="text-blue-600 hover:text-blue-700">Answer Format</a>
+            <a href="/glossary/retrieval-window/" class="text-blue-600 hover:text-blue-700">Retrieval Window</a>
+            <a href="/glossary/absorption-rate/" class="text-blue-600 hover:text-blue-700">Absorption Rate</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

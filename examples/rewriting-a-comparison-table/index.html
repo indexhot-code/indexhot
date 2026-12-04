@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A worked example: turning a comparison argument into a citable table — IndexHot</title>
+  <meta name="description" content="Six rows, four columns, one unit per row and a date: why the table gets cited and the argument does not." />
+  <link rel="canonical" href="https://indexhot.com/examples/rewriting-a-comparison-table/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A worked example: turning a comparison argument into a citable table — IndexHot" />
+  <meta property="og:description" content="Six rows, four columns, one unit per row and a date: why the table gets cited and the argument does not." />
+  <meta property="og:url" content="https://indexhot.com/examples/rewriting-a-comparison-table/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A worked example: turning a comparison argument into a citable table — IndexHot" />
+  <meta name="twitter:description" content="Six rows, four columns, one unit per row and a date: why the table gets cited and the argument does not." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "A worked example: turning a comparison argument into a citable table",
+      "url": "https://indexhot.com/examples/rewriting-a-comparison-table/",
+      "description": "Six rows, four columns, one unit per row and a date: why the table gets cited and the argument does not.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "examples",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://indexhot.com/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A worked example",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do comparison tables need schema markup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A table in HTML is readable. Markup helps with entity and product facts, not with table extraction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many competitors should a table include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two to four. Beyond four, rows get sparse and the table stops being comparable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the table be above the prose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, or at least in the first screen. A table after four sections of argument is a table a summariser may never reach."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/examples/" class="hover:text-blue-600">Examples</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Worked example</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            A worked example: turning a comparison argument into a citable table
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-04">December 4, 2026</time> &middot; 5 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A comparison page that ranks and converts, and is cited in almost no comparison answers. The rewrite replaced argument with a dated table and kept the prose as explanation.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#the-page" class="hover:text-blue-600">The page</a></li>
+            <li><a href="#why-it-fails-in-answers" class="hover:text-blue-600">Why it fails in answers</a></li>
+            <li><a href="#the-rewrite" class="hover:text-blue-600">The rewrite</a></li>
+            <li><a href="#what-happened" class="hover:text-blue-600">What happened</a></li>
+            <li><a href="#what-to-take-from-it" class="hover:text-blue-600">What to take from it</a></li>
+          </ol>
+        </nav>
+
+        <section id="the-page" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The page</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A comparison page with three competitors, written as prose in five sections. It ranks, it converts at a reasonable rate, and it is cited in almost no comparison answers.</p><p class="text-gray-600 leading-relaxed mb-4">The page makes an argument rather than stating facts. Each section explains, in order, why the product is better on a dimension, with the competitor's position described in general terms.</p>
+        </section>
+
+        <section id="why-it-fails-in-answers" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why it fails in answers</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>No aligned units. One competitor is described as &ldquo;expensive&rdquo;, another as &ldquo;entry-level pricing&rdquo;, yours as &ldquo;predictable&rdquo;. A table cannot be built from three different vocabularies.</li><li>No dates. A comparison without a date cannot be trusted for a question about the present, and a summariser prefers a page that dates itself.</li><li>No shared dimensions. Each section introduces a new axis, so nothing is compared on the same line twice.</li></ul><p class="text-gray-600 leading-relaxed mb-4">A comparison question is answered with a table or a ranked list. A page that argues in prose supplies neither, so retrieval skips it in favour of pages that do, which in most categories means review sites.</p>
+        </section>
+
+        <section id="the-rewrite" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The rewrite</h2>
+<p class="text-gray-600 leading-relaxed mb-4">One table, six rows, four columns: dimension, your position, competitor A, competitor B, with a unit on every row and a date under the table. The prose sections stayed underneath, shortened, because they explain the table rather than replace it.</p><div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse min-w-[560px]">
+              <thead><tr class="border-b border-gray-200 text-left text-gray-500"><th class="py-2 pr-4 font-medium">Dimension</th><th class="py-2 pr-4 font-medium">Your product</th><th class="py-2 pr-4 font-medium">Competitor A</th><th class="py-2 pr-4 font-medium">Competitor B</th></tr></thead>
+              <tbody class="text-gray-700"><tr class="border-b border-gray-100"><td class="py-2 pr-4">Entry price (per seat, monthly)</td><td class="py-2 pr-4">$29</td><td class="py-2 pr-4">$49</td><td class="py-2 pr-4">$35</td></tr><tr class="border-b border-gray-100"><td class="py-2 pr-4">Free tier</td><td class="py-2 pr-4">Yes, 3 seats</td><td class="py-2 pr-4">No</td><td class="py-2 pr-4">Yes, 1 seat</td></tr><tr class="border-b border-gray-100"><td class="py-2 pr-4">Data retention</td><td class="py-2 pr-4">13 months</td><td class="py-2 pr-4">12 months</td><td class="py-2 pr-4">6 months</td></tr><tr class="border-b border-gray-100"><td class="py-2 pr-4">Export formats</td><td class="py-2 pr-4">CSV, JSON, Parquet</td><td class="py-2 pr-4">CSV</td><td class="py-2 pr-4">CSV, JSON</td></tr><tr class="border-b border-gray-100"><td class="py-2 pr-4">SSO</td><td class="py-2 pr-4">Included from tier 2</td><td class="py-2 pr-4">Enterprise only</td><td class="py-2 pr-4">Included</td></tr><tr class="border-b border-gray-100"><td class="py-2 pr-4">Setup time (median)</td><td class="py-2 pr-4">2 days</td><td class="py-2 pr-4">5 days</td><td class="py-2 pr-4">3 days</td></tr></tbody>
+            </table>
+          </div><p class="text-gray-600 leading-relaxed mb-4">Two rules made the table citable. Every row carries the same unit across columns, so a comparison can be computed. And every value is a number or a yes/no, not an adjective, so a summariser can lift a cell without interpreting it.</p>
+        </section>
+
+        <section id="what-happened" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What happened</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Within a quarter the page appeared in comparison answers for three of six prompts, usually as one of two or three sources, and the sentence most frequently reused was the setup-time row rather than any of the positioning language.</p><p class="text-gray-600 leading-relaxed mb-4">The prose that argued for the product was not what got used. The row that stated a duration got used, because it answered the question the prompt asked.</p>
+        </section>
+
+        <section id="what-to-take-from-it" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What to take from it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">If a category has review sites ranking for its comparison questions, the counter-move is not a better argument. It is a dated table with aligned units that a summariser can lift a cell from.</p><p class="text-gray-600 leading-relaxed mb-4">Keep the argument for the reader who arrives. Publish the table for the answer that arrives first.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do comparison tables need schema markup?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. A table in HTML is readable. Markup helps with entity and product facts, not with table extraction.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many competitors should a table include?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Two to four. Beyond four, rows get sparse and the table stops being comparable.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should the table be above the prose?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, or at least in the first screen. A table after four sections of argument is a table a summariser may never reach.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/citation-building-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Citation playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Getting into comparison pages.</span>
+            </a>
+            <a href="/examples/rewriting-a-definition-page/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Definition page rewrite</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The other worked example.</span>
+            </a>
+            <a href="/blog/share-of-answer/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Share of answer</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why comparison answers matter.</span>
+            </a>
+            <a href="/glossary/answer-format/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Answer Format</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Tables, lists and hedged prose.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/answer-format/" class="text-blue-600 hover:text-blue-700">Answer Format</a>
+            <a href="/glossary/claim-verifiability/" class="text-blue-600 hover:text-blue-700">Claim Verifiability</a>
+            <a href="/glossary/share-of-answer/" class="text-blue-600 hover:text-blue-700">Share of Answer</a>
+            <a href="/glossary/citation-target/" class="text-blue-600 hover:text-blue-700">Citation Target</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

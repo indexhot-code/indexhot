@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keep, Merge, Rewrite, Retire: A Content Inventory for AI Search — IndexHot</title>
+  <meta name="description" content="A four-bin decision for existing pages, how to find the ones that earn nothing, and a sequence for a two-hundred-page library." />
+  <link rel="canonical" href="https://indexhot.com/guides/content-inventory/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Keep, Merge, Rewrite, Retire: A Content Inventory for AI Search — IndexHot" />
+  <meta property="og:description" content="A four-bin decision for existing pages, how to find the ones that earn nothing, and a sequence for a two-hundred-page library." />
+  <meta property="og:url" content="https://indexhot.com/guides/content-inventory/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Keep, Merge, Rewrite, Retire: A Content Inventory for AI Search — IndexHot" />
+  <meta name="twitter:description" content="A four-bin decision for existing pages, how to find the ones that earn nothing, and a sequence for a two-hundred-page library." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Keep, Merge, Rewrite, Retire: A Content Inventory for AI Search",
+      "url": "https://indexhot.com/guides/content-inventory/",
+      "description": "A four-bin decision for existing pages, how to find the ones that earn nothing, and a sequence for a two-hundred-page library.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "practice",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Keep, Merge, Rewrite, Retire",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many pages should a content inventory cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All of them, but in stages. Start with the twenty that already appear in answers, then the clusters you measure, then merge candidates, then retirements. A full pass over a few hundred pages takes two people about a week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I delete pages that get no traffic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if they also have no links and nothing depends on them. Traffic is a poor proxy in AI search, where a page can be cited constantly and visited rarely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is merging pages bad for rankings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually neutral to positive, if the survivor is the better page and redirects are one hop. The risk is merging around a topic rather than a claim, which produces a long page that satisfies nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know a page is citable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Read the first hundred words and ask what a machine could quote as a standalone sentence with a fact in it. If nothing, rewrite the page rather than promoting it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about pages that are accurate but dull?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep them if they answer a real question. Dull and specific beats lively and vague, and summarisers do not reward style."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; practice</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Keep, Merge, Rewrite, Retire: A Content Inventory for AI Search
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-04">December 4, 2026</time> &middot; 10 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>On most sites the fastest visibility gain is in pages that already exist. This guide turns an inventory into a decision table: four verdicts, the tests behind each, and the order that avoids duplicated effort.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#why-inventory-before-writing" class="hover:text-blue-600">Why inventory comes before writing</a></li>
+            <li><a href="#the-four-bin-decision" class="hover:text-blue-600">The four-bin decision</a></li>
+            <li><a href="#what-makes-a-page-citable" class="hover:text-blue-600">What makes a page citable</a></li>
+            <li><a href="#finding-the-pages-that-earn-nothing" class="hover:text-blue-600">Finding the pages that earn nothing</a></li>
+            <li><a href="#merging-without-losing-the-claim" class="hover:text-blue-600">Merging without losing the claim</a></li>
+            <li><a href="#rewrite-in-place-vs-replace" class="hover:text-blue-600">Rewrite in place, or replace</a></li>
+            <li><a href="#retiring-pages-safely" class="hover:text-blue-600">Retiring pages safely</a></li>
+            <li><a href="#the-orphan-problem" class="hover:text-blue-600">The orphan problem</a></li>
+            <li><a href="#sequencing-a-200-page-inventory" class="hover:text-blue-600">Sequencing a 200-page inventory</a></li>
+            <li><a href="#what-to-measure-after" class="hover:text-blue-600">What to measure after</a></li>
+          </ol>
+        </nav>
+
+        <section id="why-inventory-before-writing" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why inventory comes before writing</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The instinct when visibility is low is to publish. On most sites with more than a hundred pages, the faster gain is in what already exists: pages that could be cited and are not, pages that duplicate each other, pages that describe an entity in a way that no longer matches the company.</p><p class="text-gray-600 leading-relaxed mb-4">An inventory is a decision table, not a report. Every URL gets one of four verdicts, and the verdict carries a reason and an owner. The value is not the spreadsheet; it is that the spreadsheet forces a decision on pages that have been undecided for years.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A useful prior: on a typical B2B site, roughly a fifth of pages can be merged or retired without loss, and a further fifth can be made citable with an hour each. That is a quarter of output available before a single new page is written.</p></div>
+        </section>
+
+        <section id="the-four-bin-decision" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The four-bin decision</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>Keep.</strong> The page answers a distinct question, states something checkable, and is linked from somewhere. It needs no work beyond the maintenance it already gets.</li><li><strong>Merge.</strong> Two or more pages answer the same question at different lengths. One becomes canonical, the others redirect into it, and the survivor absorbs the best sentence from each.</li><li><strong>Rewrite.</strong> The page answers a real question and states nothing checkable. Keep the URL, replace the prose, leave the internal links alone.</li><li><strong>Retire.</strong> The page answers a question nobody asks, or describes something that no longer exists. Remove it, or redirect it if it has links.</li></ul><p class="text-gray-600 leading-relaxed mb-4">The order matters. Merging before rewriting prevents duplicated effort; rewriting before retiring avoids deleting the one page in a cluster that was doing work.</p>
+        </section>
+
+        <section id="what-makes-a-page-citable" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What makes a page citable</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Four properties, and a page needs at least two. A standalone answer sentence near the top of its section. A concrete fact with a date attached. A named comparison, so the page can be used in a decision-shaped answer. A clear entity, so the page is not confused with someone else's.</p><p class="text-gray-600 leading-relaxed mb-4">Pages with none of the four are the rewrite candidates. They are not bad pages; they are pages written to be read in sequence by a human who already knows the context, which is the opposite of what retrieval needs.</p><p class="text-gray-600 leading-relaxed mb-4">The cheapest diagnostic is to read the first hundred words and ask what a machine could quote. If the answer is nothing, the page will be indexed and ignored, and no amount of promotion changes that.</p>
+        </section>
+
+        <section id="finding-the-pages-that-earn-nothing" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Finding the pages that earn nothing</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Three lists, built in an afternoon. Pages with impressions and no clicks, which are usually answering a question without being chosen. Pages with no internal links, which are the ones that were published and forgotten. Pages whose last substantive edit predates a product or pricing change, which are the ones most likely to be stating something false.</p><p class="text-gray-600 leading-relaxed mb-4">Cross those lists with the prompt clusters you measure. A page that appears in neither list and in no cluster answer is a candidate for retirement, not because it is bad but because nothing depends on it.</p><p class="text-gray-600 leading-relaxed mb-4">Do not skip the third list because it is uncomfortable. Stale facts are the single most common cause of a page being dropped from answers after being cited for a year.</p>
+        </section>
+
+        <section id="merging-without-losing-the-claim" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Merging without losing the claim</h2>
+<p class="text-gray-600 leading-relaxed mb-4">When two pages merge, the risk is that the survivor is the longer one rather than the better one. Length is a poor proxy for usefulness, and the longer page is usually the one with more context and fewer facts.</p><p class="text-gray-600 leading-relaxed mb-4">Merge around the claim, not the topic. Identify the one sentence the cluster exists to establish, put it at the top of the survivor, and keep only the material that supports or qualifies it. Everything else is either another page's job or nobody's.</p><p class="text-gray-600 leading-relaxed mb-4">Redirect the others with a 301 to the survivor, and update internal links rather than relying on the redirect. Redirect chains accumulate, and a crawler that follows three hops learns less than one that follows none.</p>
+        </section>
+
+        <section id="rewrite-in-place-vs-replace" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Rewrite in place, or replace</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Rewrite in place when the URL has links, history, or a ranking you would rather not lose. The page keeps its address and its internal links, and the change is content-level, which is also the cleanest experiment: same URL, new sentences, measurable before and after.</p><p class="text-gray-600 leading-relaxed mb-4">Replace when the page's premise is wrong: it describes a product that no longer exists, answers a question that has been reframed, or is one of six near-duplicates. In that case a new URL with a redirect is honest, and it stops the old framing from being retrieved.</p><p class="text-gray-600 leading-relaxed mb-4">What not to do is the middle path, where a page is rewritten beyond recognition but keeps its URL and its title, so the change is invisible in analytics and unexplainable in a review.</p>
+        </section>
+
+        <section id="retiring-pages-safely" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Retiring pages safely</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Retirement has three prerequisites. The page has no meaningful links. Nothing in the site answers a question by pointing at it. And the question it answered is either gone or covered elsewhere.</p><p class="text-gray-600 leading-relaxed mb-4">If the page has links, redirect it to the nearest equivalent rather than returning a 404. If it has none, a 410 or 404 is fine and is faster than a redirect that will never be followed. Either way, remove it from the sitemap in the same deploy, because a sitemap advertising dead URLs is a signal of neglect.</p><p class="text-gray-600 leading-relaxed mb-4">Retirement is reversible in principle and disruptive in practice: a URL that disappears for a quarter and returns starts from nothing. Which is why the verdict should be recorded with a reason, so a future team does not re-add the page and wonder why it was removed.</p>
+        </section>
+
+        <section id="the-orphan-problem" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The orphan problem</h2>
+<p class="text-gray-600 leading-relaxed mb-4">An orphan page has no internal links. It exists, it may be indexed, and nothing on the site suggests it matters. Retrieval favours pages that the site itself treats as important, which is expressed through links rather than through sitemap entries.</p><p class="text-gray-600 leading-relaxed mb-4">Orphans accumulate through redesigns, through pages published from a campaign template, and through navigation changes that quietly drop a section. They are cheap to find: compare the URL list against the set of internal links.</p><p class="text-gray-600 leading-relaxed mb-4">The fix is not to link everything from everywhere. It is to link each orphan from the one page that should own it, usually the section index or the guide that covers the same question.</p>
+        </section>
+
+        <section id="sequencing-a-200-page-inventory" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Sequencing a 200-page inventory</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Start with the twenty pages that already appear in answers, whatever their quality. They have demonstrated retrievability, so a rewrite there has the shortest path to effect. Then the twenty pages in the clusters you measure, because those are the ones the number depends on.</p><p class="text-gray-600 leading-relaxed mb-4">Then the merge candidates, in batches of five, because merges touch redirects and redirects touch everything. Retirements come last, in a single pass, once the survivors are stable.</p><p class="text-gray-600 leading-relaxed mb-4">New pages come after all of it. Not because new content is bad, but because publishing into an unmanaged library makes the next inventory harder and the next duplicate more likely.</p>
+        </section>
+
+        <section id="what-to-measure-after" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What to measure after</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Three things. The number of pages in the measured clusters that carry a checkable claim, which should rise. The citation rate for those clusters, which should follow within a quarter. And the count of URLs, which should fall or stay flat while the first number rises, which is the signature of a library getting better rather than bigger.</p><p class="text-gray-600 leading-relaxed mb-4">If page count rises and citable pages do not, the inventory became a publishing programme. That is worth knowing early, because it is the most common way this work turns back into volume.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many pages should a content inventory cover?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">All of them, but in stages. Start with the twenty that already appear in answers, then the clusters you measure, then merge candidates, then retirements. A full pass over a few hundred pages takes two people about a week.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should I delete pages that get no traffic?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Only if they also have no links and nothing depends on them. Traffic is a poor proxy in AI search, where a page can be cited constantly and visited rarely.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Is merging pages bad for rankings?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Usually neutral to positive, if the survivor is the better page and redirects are one hop. The risk is merging around a topic rather than a claim, which produces a long page that satisfies nothing.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How do I know a page is citable?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Read the first hundred words and ask what a machine could quote as a standalone sentence with a fact in it. If nothing, rewrite the page rather than promoting it.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What about pages that are accurate but dull?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Keep them if they answer a real question. Dull and specific beats lively and vague, and summarisers do not reward style.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/first-ninety-days/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">The First Ninety Days</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Where the inventory sits in a quarter.</span>
+            </a>
+            <a href="/templates/page-rewrite-brief/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Page rewrite brief</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The one-page brief for a rewrite.</span>
+            </a>
+            <a href="/blog/small-site-measurement/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Small-site measurement</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">A programme that fits in an hour.</span>
+            </a>
+            <a href="/answers/content/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Content answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Structure, length and freshness.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/content-inventory/" class="text-blue-600 hover:text-blue-700">Content Inventory</a>
+            <a href="/glossary/citation-decay/" class="text-blue-600 hover:text-blue-700">Citation Decay</a>
+            <a href="/glossary/passage-density/" class="text-blue-600 hover:text-blue-700">Passage Density</a>
+            <a href="/glossary/claim-verifiability/" class="text-blue-600 hover:text-blue-700">Claim Verifiability</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

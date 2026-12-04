@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A worked example: moving a definition to where it can be lifted — IndexHot</title>
+  <meta name="description" content="One definition page, rewritten in three sentences: subject first, bounded definition, and a test a summariser can keep." />
+  <link rel="canonical" href="https://indexhot.com/examples/rewriting-a-definition-page/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A worked example: moving a definition to where it can be lifted — IndexHot" />
+  <meta property="og:description" content="One definition page, rewritten in three sentences: subject first, bounded definition, and a test a summariser can keep." />
+  <meta property="og:url" content="https://indexhot.com/examples/rewriting-a-definition-page/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A worked example: moving a definition to where it can be lifted — IndexHot" />
+  <meta name="twitter:description" content="One definition page, rewritten in three sentences: subject first, bounded definition, and a test a summariser can keep." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "A worked example: moving a definition to where it can be lifted",
+      "url": "https://indexhot.com/examples/rewriting-a-definition-page/",
+      "description": "One definition page, rewritten in three sentences: subject first, bounded definition, and a test a summariser can keep.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "examples",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://indexhot.com/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A worked example",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is moving a definition to the top bad for readers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the opposite. A reader who wants the definition gets it, and a reader who wants context scrolls. The framing paragraph rarely earns its position."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long before answers change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weeks to a quarter, depending on crawl cadence and surface caching. The prompt set should be re-run on its normal schedule rather than daily."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/examples/" class="hover:text-blue-600">Examples</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Worked example</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            A worked example: moving a definition to where it can be lifted
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-04">December 4, 2026</time> &middot; 5 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A page with impressions, a top-five position and no citations. The fix was not length or keywords: the definition arrived third, and nothing in it could survive compression.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#the-page" class="hover:text-blue-600">The page</a></li>
+            <li><a href="#what-was-wrong" class="hover:text-blue-600">What was wrong</a></li>
+            <li><a href="#the-rewrite" class="hover:text-blue-600">The rewrite</a></li>
+            <li><a href="#what-happened" class="hover:text-blue-600">What happened</a></li>
+            <li><a href="#how-to-copy-it" class="hover:text-blue-600">How to copy it</a></li>
+          </ol>
+        </nav>
+
+        <section id="the-page" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The page</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A definition page for a technical term, ranking in the top five, receiving impressions, cited in no answers. The page opens with two paragraphs of framing and reaches the definition in the third.</p><div class="rounded-xl border border-gray-300 bg-gray-50 p-5 my-5"><p class="text-xs uppercase tracking-wide text-gray-400 mb-2">Before</p><p class="text-sm text-gray-700 leading-relaxed">In today&rsquo;s rapidly evolving landscape, observability has become more important than ever. Organisations of all sizes are recognising that understanding their systems is not a luxury but a necessity, and the teams that embrace this shift are the ones that will thrive.</p></div><p class="text-gray-600 leading-relaxed mb-4">The paragraph is not badly written. It is written to be read by someone who has already decided to read, and it delays the one sentence a retrieval system would want.</p>
+        </section>
+
+        <section id="what-was-wrong" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What was wrong</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>The definition arrives after the framing, so the retrievable sentence is buried.</li><li>The paragraph contains no fact: nothing measurable, no boundary, no example that distinguishes the term from its neighbours.</li><li>The subject of the first sentence is a decade, not the term, so a summariser has nothing to attach.</li></ul><p class="text-gray-600 leading-relaxed mb-4">Each of these is a compression failure rather than a quality failure. A reader tolerates the delay; a summariser does not, because its output budget is three sentences and it must choose the ones that carry information.</p>
+        </section>
+
+        <section id="the-rewrite" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The rewrite</h2>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-xs uppercase tracking-wide text-blue-500 mb-2">After</p><p class="text-sm text-gray-700 leading-relaxed">Observability is the practice of inferring a system&rsquo;s internal state from its outputs: logs, metrics and traces. A team is doing observability when it can answer &ldquo;why is checkout slow&rdquo; without deploying new code to find out.</p></div><p class="text-gray-600 leading-relaxed mb-4">Three changes, all structural. The term is the subject of the first sentence. The definition is bounded rather than praised, with the outputs named. And the second sentence gives a test a reader can apply, which is the part that survives compression into a one-line answer.</p><p class="text-gray-600 leading-relaxed mb-4">Nothing was added to the page beyond this. The existing sections, examples and links stayed, because the goal was to change what could be lifted, not to change the page's length.</p>
+        </section>
+
+        <section id="what-happened" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What happened</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Over the following six weeks the page began appearing in answers for two of the four definition prompts in its cluster, and in one comparison prompt where a model used the &ldquo;without deploying new code&rdquo; clause as a distinguishing test. Absorption moved from zero to one coded instance per run.</p><p class="text-gray-600 leading-relaxed mb-4">The page's ranking did not change measurably. This is the part worth internalising: the intervention was invisible to search position and visible in answers, because the two mechanisms read different properties of the page.</p>
+        </section>
+
+        <section id="how-to-copy-it" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How to copy it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Find a page with impressions and no citations. Read the first hundred words and locate the sentence that defines the thing. If it is not in the first two sentences, move it there and give it a boundary, a number or a test.</p><p class="text-gray-600 leading-relaxed mb-4">Do that to one page, re-run the prompts for its cluster, and wait a quarter before judging. The change is cheap enough that a null result costs an afternoon, and the effect, when it appears, is attributable because nothing else changed.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Is moving a definition to the top bad for readers?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Usually the opposite. A reader who wants the definition gets it, and a reader who wants context scrolls. The framing paragraph rarely earns its position.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How long before answers change?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Weeks to a quarter, depending on crawl cadence and surface caching. The prompt set should be re-run on its normal schedule rather than daily.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/absorption-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Absorption playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The general technique.</span>
+            </a>
+            <a href="/examples/product-page-extraction-rewrite/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Product page rewrite</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The other worked example.</span>
+            </a>
+            <a href="/templates/page-rewrite-brief/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Page rewrite brief</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The brief that produces this.</span>
+            </a>
+            <a href="/glossary/passage-density/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Passage Density</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why short paragraphs lift better.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/passage-density/" class="text-blue-600 hover:text-blue-700">Passage Density</a>
+            <a href="/glossary/content-extractability/" class="text-blue-600 hover:text-blue-700">Content Extractability</a>
+            <a href="/glossary/absorption-rate/" class="text-blue-600 hover:text-blue-700">Absorption Rate</a>
+            <a href="/glossary/claim-verifiability/" class="text-blue-600 hover:text-blue-700">Claim Verifiability</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

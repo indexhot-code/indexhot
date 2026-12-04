@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndexHot vs Search Console: What Each Instrument Can See — IndexHot</title>
+  <meta name="description" content="Search Console reports how search treated a page. IndexHot reports whether AI answers used it. The gap between them is where visibility questions live." />
+  <link rel="canonical" href="https://indexhot.com/vs/indexhot-vs-search-console/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="IndexHot vs Search Console: What Each Instrument Can See — IndexHot" />
+  <meta property="og:description" content="Search Console reports how search treated a page. IndexHot reports whether AI answers used it. The gap between them is where visibility questions live." />
+  <meta property="og:url" content="https://indexhot.com/vs/indexhot-vs-search-console/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="IndexHot vs Search Console: What Each Instrument Can See — IndexHot" />
+  <meta name="twitter:description" content="Search Console reports how search treated a page. IndexHot reports whether AI answers used it. The gap between them is where visibility questions live." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "IndexHot vs Search Console: What Each Instrument Can See",
+      "url": "https://indexhot.com/vs/indexhot-vs-search-console/",
+      "description": "Search Console reports how search treated a page. IndexHot reports whether AI answers used it. The gap between them is where visibility questions live.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Comparison",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Comparisons",
+          "item": "https://indexhot.com/vs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "IndexHot vs Search Console",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can Search Console show AI Overview traffic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can show impressions and clicks for queries that display an overview, but it does not isolate the overview as a surface or tell you which sources it cited. Reading the answer is still required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a high ranking enough for AI visibility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ranking is eligibility and demand; citation is whether an answer used the page. They correlate loosely and diverge exactly where content work matters."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I stop using Search Console for GEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is the best evidence available for eligibility and demand. It is simply not evidence about answers."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/vs/" class="hover:text-blue-600">Comparisons</a>
+        </nav>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            IndexHot vs Search Console: What Each Instrument Can See
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-04">December 4, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Search Console is the closest thing to ground truth about indexing, and it says nothing about answers. IndexHot measures the answer layer. Using one as evidence for the other is the most common measurement error in this field.</p>
+        </div>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Side by side</h2>
+          <div class="overflow-x-auto mt-4">
+            <table class="w-full text-sm border-collapse min-w-[560px]">
+              <thead>
+                <tr>
+                  <th class="py-3 pr-4 text-left text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-200">&nbsp;</th>
+                  <th class="py-3 pr-4 text-left text-xs font-semibold uppercase tracking-wide text-blue-600 border-b border-gray-200">IndexHot</th>
+                  <th class="py-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-400 border-b border-gray-200">Search Console</th>
+                </tr>
+              </thead>
+              <tbody class="text-gray-700">
+                <tr class="border-b border-gray-100"><td class="py-3 pr-4 font-medium text-gray-900">Primary question</td><td class="py-3 pr-4 text-gray-700">How did search treat this URL?</td><td class="py-3 text-gray-600">Did an answer use this URL, and for what?</td></tr>
+                <tr class="border-b border-gray-100"><td class="py-3 pr-4 font-medium text-gray-900">Coverage</td><td class="py-3 pr-4 text-gray-700">Impressions, clicks, position, index status</td><td class="py-3 text-gray-600">Mention, citation and absorption per prompt</td></tr>
+                <tr class="border-b border-gray-100"><td class="py-3 pr-4 font-medium text-gray-900">Unit</td><td class="py-3 pr-4 text-gray-700">URL and query</td><td class="py-3 text-gray-600">Answer and sentence</td></tr>
+                <tr class="border-b border-gray-100"><td class="py-3 pr-4 font-medium text-gray-900">Latency</td><td class="py-3 pr-4 text-gray-700">Days, with query data lagging further</td><td class="py-3 text-gray-600">Per run, same day</td></tr>
+                <tr class="border-b border-gray-100"><td class="py-3 pr-4 font-medium text-gray-900">Blind spot</td><td class="py-3 pr-4 text-gray-700">Does not read answers or attribute sentences</td><td class="py-3 text-gray-600">Does not report index coverage or crawl errors</td></tr>
+                <tr class="border-b border-gray-100"><td class="py-3 pr-4 font-medium text-gray-900">Best use</td><td class="py-3 pr-4 text-gray-700">Diagnosing eligibility and demand</td><td class="py-3 text-gray-600">Diagnosing influence and preference</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What Search Console proves, and what it cannot</h2>
+<p class="text-gray-600 leading-relaxed mb-4">It proves eligibility. A URL that is excluded, canonicalised elsewhere, or blocked by a robots rule cannot be retrieved, and no content work will change that until the exclusion is fixed. It also proves demand: impressions are the cheapest evidence that a question exists.</p><p class="text-gray-600 leading-relaxed mb-4">It cannot prove use. A page can accumulate impressions, rank well, and never be cited in an answer, because the answer is assembled from pages that state the point more directly. Position is a property of the results list; citation is a property of the answer, and they are computed differently.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The three-way join</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The useful analysis joins three datasets. Impressions and position from Search Console tell you which questions have demand and which pages are eligible. Prompt runs tell you whether answers name and cite you. Content audits tell you whether the cited page actually contains the sentence attributed to it.</p><p class="text-gray-600 leading-relaxed mb-4">Most teams run one or two of the three. The join is what produces a diagnosis rather than a dashboard: high impressions, low citation and a citable sentence missing from the page is a rewrite; high impressions, low citation and the sentence present is a retrieval or format problem; low impressions and low citation is a demand question, not a content one.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where the two instruments disagree</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The instructive cases are the disagreements. A page with strong position and no citations usually wins on domain or link signals and loses on answerability. A page with citations and no impressions usually answers a question phrased differently from the one it ranks for, which is an opportunity rather than an error.</p><p class="text-gray-600 leading-relaxed mb-4">Both cases argue against a single blended visibility score. The two numbers measure different mechanisms, and their divergence is the information.</p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">A practical setup</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Export the URL list with impressions quarterly, join it to the prompt clusters you measure, and keep one column for citation status. That three-column table replaces most reporting, and it fits on a page.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently Asked Questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can Search Console show AI Overview traffic?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">It can show impressions and clicks for queries that display an overview, but it does not isolate the overview as a surface or tell you which sources it cited. Reading the answer is still required.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Is a high ranking enough for AI visibility?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. Ranking is eligibility and demand; citation is whether an answer used the page. They correlate loosely and diverge exactly where content work matters.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should I stop using Search Console for GEO?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. It is the best evidence available for eligibility and demand. It is simply not evidence about answers.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/technical-readiness-for-ai-search/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical readiness</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Crawl, render and index.</span>
+            </a>
+            <a href="/guides/geo-measurement-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Baseline, coding and reporting.</span>
+            </a>
+            <a href="/answers/measurement/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Nine direct answers.</span>
+            </a>
+            <a href="/glossary/index-lag/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Index Lag</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why timing confuses comparisons.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/index-lag/" class="text-blue-600 hover:text-blue-700">Index Lag</a>
+            <a href="/glossary/retrieval-window/" class="text-blue-600 hover:text-blue-700">Retrieval Window</a>
+            <a href="/glossary/citation-decay/" class="text-blue-600 hover:text-blue-700">Citation Decay</a>
+            <a href="/glossary/zero-citation-answer/" class="text-blue-600 hover:text-blue-700">Zero-Citation Answer</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
