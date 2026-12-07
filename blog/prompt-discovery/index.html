@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Discovery: Where a Library Should Come From — IndexHot</title>
+  <meta name="description" content="Why invented prompts produce precise numbers about nobody, and the four inputs that produce a real sample of the question space." />
+  <link rel="canonical" href="https://indexhot.com/blog/prompt-discovery/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Prompt Discovery: Where a Library Should Come From — IndexHot" />
+  <meta property="og:description" content="Why invented prompts produce precise numbers about nobody, and the four inputs that produce a real sample of the question space." />
+  <meta property="og:url" content="https://indexhot.com/blog/prompt-discovery/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prompt Discovery: Where a Library Should Come From — IndexHot" />
+  <meta name="twitter:description" content="Why invented prompts produce precise numbers about nobody, and the four inputs that produce a real sample of the question space." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Prompt Discovery: Where a Library Should Come From",
+      "url": "https://indexhot.com/blog/prompt-discovery/",
+      "description": "Why invented prompts produce precise numbers about nobody, and the four inputs that produce a real sample of the question space.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Prompt Discovery",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many prompts should come from sales calls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least a third of a fifty-prompt library. Transcripts are the only source that carries the buyer's own phrasing and constraints together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use keyword tools for prompt discovery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For demand weighting, yes. For discovery, poorly: keyword data captures typed queries, which are a subset of what people ask an assistant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should the library be re-derived?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quarterly review of sources, with prompts retired and replaced rather than edited. Rebasing the whole library resets the series."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Prompt Discovery: Where a Library Should Come From
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-07">December 7, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>Every library starts as a guess. The cheapest fix in the whole programme is to stop guessing: transcripts, search demand, competitor structure and fanout.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">Every prompt library starts as a guess. Someone sits down, imagines what buyers ask, writes fifty questions, and the programme measures those fifty questions forever. The measurement is then precise about a sample that was never validated against anything.</p><p class="text-gray-600 leading-relaxed mb-4">Prompt discovery is the step that fixes this, and it is the cheapest step in the whole programme. It consists of finding questions that already exist rather than inventing them, and it takes an afternoon with the right four inputs.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Four inputs, in order of usefulness</h2><p class="text-gray-600 leading-relaxed mb-4">Sales and support transcripts are the best source and the least used. Buyers ask questions in their own words, with the constraints that actually bind, and the phrasing is usually different from anything a marketer would write. Twenty calls will produce more usable prompts than a month of keyword research.</p><p class="text-gray-600 leading-relaxed mb-4">Search data comes second, not because it is worse but because it is narrower: it captures questions people type, which is a subset of what they ask an assistant. Still, impression data is the only direct evidence of volume, which makes it the right tool for weighting rather than for discovery.</p><p class="text-gray-600 leading-relaxed mb-4">Third, competitor page titles and section headings. They are a map of what the category believes the questions are, and the gaps between their sections and yours are usually the gaps in your coverage.</p><p class="text-gray-600 leading-relaxed mb-4">Fourth, the answers themselves. A model's fanout reveals follow-ups nobody wrote down: the sub-questions it chases when a page is thin. Reading ten answers and writing down what the model went looking for is the fastest way to find prompts no one thought to include.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A test for a library: name a question a real buyer asked last month that the library cannot answer. If you can, the library is a guess. If you cannot after twenty minutes, the library is probably a sample.</p></div><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">How many prompts come from each source</h2><p class="text-gray-600 leading-relaxed mb-4">A workable mix for a fifty-prompt library: twenty from transcripts, fifteen from search demand weighted by impressions, ten from competitor structure, and five from fanout reading. The proportions matter less than the rule that at least a third came from something a human actually said.</p><p class="text-gray-600 leading-relaxed mb-4">Keep the source in a column of the library file. When a prompt produces nothing interesting for two quarters, the source tells you whether the prompt was wrong or the market is.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What discovery is not</h2><p class="text-gray-600 leading-relaxed mb-4">It is not brainstorming in a workshop. Workshops produce questions the company finds interesting, which correlates weakly with what buyers ask. It is not a list of keywords with question marks appended, which produces prompts that no one would ever say aloud.</p><p class="text-gray-600 leading-relaxed mb-4">And it is not a one-off. Vocabulary shifts, products get renamed, and a library written eighteen months ago measures an older market. A quarterly pass over transcripts is enough to keep it current without rebasing the series.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">A short procedure</h2><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Pull twenty recent sales or support transcripts. Highlight every question the buyer asked.</li><li>Group them into four clusters by intent, not by product feature.</li><li>Add fifteen search queries with meaningful impressions, chosen for intent rather than volume.</li><li>Read ten answers to your top cluster and note the sub-questions the model pursued.</li><li>Write the library file with a source column, hash it, and freeze it.</li></ul><p class="text-gray-600 leading-relaxed mb-4">The whole exercise takes an afternoon and it changes what the next four quarters measure. It is also the step most often skipped, because it does not look like work compared with running prompts.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">The failure it prevents</h2><p class="text-gray-600 leading-relaxed mb-4">A library of invented prompts produces a rate that is precise, stable, and about nobody. Teams then optimise the pages those prompts imply, which is a coherent programme aimed at a question space that may not exist.</p><p class="text-gray-600 leading-relaxed mb-4">The symptom is easy to spot in retrospect: the prompts read like marketing copy, the clusters map to product lines, and no prompt contains a constraint. Real questions carry constraints: budget, team size, existing stack, regulatory scope.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many prompts should come from sales calls?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">At least a third of a fifty-prompt library. Transcripts are the only source that carries the buyer's own phrasing and constraints together.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can I use keyword tools for prompt discovery?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">For demand weighting, yes. For discovery, poorly: keyword data captures typed queries, which are a subset of what people ask an assistant.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How often should the library be re-derived?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Quarterly review of sources, with prompts retired and replaced rather than edited. Rebasing the whole library resets the series.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/templates/prompt-library-starter/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt library starter</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">A frozen fifty across four clusters.</span>
+            </a>
+            <a href="/guides/measuring-with-imperfect-data/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measuring with imperfect data</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Small samples, stated error.</span>
+            </a>
+            <a href="/guides/geo-measurement-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The five-step protocol.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/prompt-discovery/" class="text-blue-600 hover:text-blue-700">Prompt Discovery</a>
+            <a href="/glossary/sampling-frame/" class="text-blue-600 hover:text-blue-700">Sampling Frame</a>
+            <a href="/glossary/prompt-cluster/" class="text-blue-600 hover:text-blue-700">Prompt Cluster</a>
+            <a href="/glossary/prompt-coverage/" class="text-blue-600 hover:text-blue-700">Prompt Coverage</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What an Answer Cannot Tell You — IndexHot</title>
+  <meta name="description" content="Five things AI answers are not evidence of, three inferences teams make anyway, and a report format that keeps the two apart." />
+  <link rel="canonical" href="https://indexhot.com/blog/what-answers-cannot-tell-you/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What an Answer Cannot Tell You — IndexHot" />
+  <meta property="og:description" content="Five things AI answers are not evidence of, three inferences teams make anyway, and a report format that keeps the two apart." />
+  <meta property="og:url" content="https://indexhot.com/blog/what-answers-cannot-tell-you/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What an Answer Cannot Tell You — IndexHot" />
+  <meta name="twitter:description" content="Five things AI answers are not evidence of, three inferences teams make anyway, and a report format that keeps the two apart." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What an Answer Cannot Tell You",
+      "url": "https://indexhot.com/blog/what-answers-cannot-tell-you/",
+      "description": "Five things AI answers are not evidence of, three inferences teams make anyway, and a report format that keeps the two apart.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What an Answer Cannot Tell You",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I infer demand from AI answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A mention rate is computed over your prompts. Demand requires weighting by what people actually ask, and even then it is a proxy."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are competitor comparisons in answers meaningful?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Within the same prompt set and run, yes as a relative measure. Across different libraries they are marketing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I establish causality?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Leave a cluster untouched as a comparison, or wait two quarters with a frozen instrument. Neither is perfect, and both are better than attributing a movement to the most recent change."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            What an Answer Cannot Tell You
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-07">December 7, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>An answer is evidence of what a system said on a day. Volume, consideration, preference, causality and counterfactuals are inferences.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">An answer is evidence of what a system said on a day. It is not evidence of demand, of consideration, of preference among buyers, or of what would happen if you changed a page. Those are inferences, and the gap between the evidence and the inference is where most reporting inflates.</p><p class="text-gray-600 leading-relaxed mb-4">This is not an argument against measurement. It is an argument for being specific about what a prompt run can and cannot support, because the alternative, a dashboard that implies more than it knows, produces confident decisions that later have to be unwound.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What an answer cannot tell you</h2><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>Volume.</strong> A mention rate is a rate over your prompts, not over the market. Without demand weighting it says nothing about how many people saw anything.</li><li><strong>Consideration.</strong> Being named in an answer is not being shortlisted. The step between the two happens in a conversation, a search, or a click you cannot observe.</li><li><strong>Preference among buyers.</strong> Answers are not buyers. A surface that names you may be serving an audience that will never purchase.</li><li><strong>Causality.</strong> A rate movement after a rewrite is a correlation within a sample, and small samples move for many reasons.</li><li><strong>Counterfactual.</strong> There is no control group. You cannot know what the rate would have been without the change, except by leaving a cluster untouched, which almost nobody does.</li></ul><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">The discipline: state what was observed, state the sample, and label the rest as an inference. &ldquo;The answer named us in 9 of 50 prompts&rdquo; is an observation. &ldquo;Our visibility is growing&rdquo; is an inference that needs a second quarter and a margin.</p></div><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">The three inferences teams make anyway</h2><p class="text-gray-600 leading-relaxed mb-4">First, that a rise in mention rate means more pipeline. It may, and the link runs through people who saw the answer, trusted it, and acted later, none of which is measured. The honest version is a directional hypothesis to be checked against inbound source data, not a claim.</p><p class="text-gray-600 leading-relaxed mb-4">Second, that a competitor's higher rate means they are winning. It means they are named more often across your prompts, which is worth knowing and is not the same as winning, since your prompts were chosen by you.</p><p class="text-gray-600 leading-relaxed mb-4">Third, that a rewrite caused a movement. Sometimes it did. Without an untouched cluster or a second quarter, it is a plausible story, and plausible stories are how programmes acquire beliefs that later collapse.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">How to write a report that survives</h2><p class="text-gray-600 leading-relaxed mb-4">Three columns per cluster: observed, sample, inference. Observed is a count. Sample is the denominator and the date. Inference is what you think it means, marked as such. A reader can then disagree with the inference without disputing the data, which is the whole point of separating them.</p><p class="text-gray-600 leading-relaxed mb-4">Add one line about what would change the conclusion. That line is what turns a report into a decision aid: it tells the reader what evidence to look for next, and it prevents the report from becoming an assertion of faith.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can I infer demand from AI answers?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. A mention rate is computed over your prompts. Demand requires weighting by what people actually ask, and even then it is a proxy.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Are competitor comparisons in answers meaningful?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Within the same prompt set and run, yes as a relative measure. Across different libraries they are marketing.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How do I establish causality?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Leave a cluster untouched as a comparison, or wait two quarters with a frozen instrument. Neither is perfect, and both are better than attributing a movement to the most recent change.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/measuring-with-imperfect-data/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measuring with imperfect data</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Honest small samples.</span>
+            </a>
+            <a href="/blog/share-of-answer/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Share of answer</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Preference, measured narrowly.</span>
+            </a>
+            <a href="/answers/measurement/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Nine direct answers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/share-of-answer/" class="text-blue-600 hover:text-blue-700">Share of Answer</a>
+            <a href="/glossary/prompt-coverage/" class="text-blue-600 hover:text-blue-700">Prompt Coverage</a>
+            <a href="/glossary/sampling-frame/" class="text-blue-600 hover:text-blue-700">Sampling Frame</a>
+            <a href="/glossary/answer-breadth/" class="text-blue-600 hover:text-blue-700">Answer Breadth</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

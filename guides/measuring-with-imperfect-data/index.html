@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Measuring With Imperfect Data: Small Samples, Stated Error — IndexHot</title>
+  <meta name="description" content="What twenty prompts can and cannot support, four defensible proxies, manual coding rules, and how to report a margin without losing the room." />
+  <link rel="canonical" href="https://indexhot.com/guides/measuring-with-imperfect-data/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Measuring With Imperfect Data: Small Samples, Stated Error — IndexHot" />
+  <meta property="og:description" content="What twenty prompts can and cannot support, four defensible proxies, manual coding rules, and how to report a margin without losing the room." />
+  <meta property="og:url" content="https://indexhot.com/guides/measuring-with-imperfect-data/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Measuring With Imperfect Data: Small Samples, Stated Error — IndexHot" />
+  <meta name="twitter:description" content="What twenty prompts can and cannot support, four defensible proxies, manual coding rules, and how to report a margin without losing the room." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Measuring With Imperfect Data: Small Samples, Stated Error",
+      "url": "https://indexhot.com/guides/measuring-with-imperfect-data/",
+      "description": "What twenty prompts can and cannot support, four defensible proxies, manual coding rules, and how to report a margin without losing the room.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "measurement",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Measuring With Imperfect Data",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many prompts do I need to detect a five-point change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Around two hundred at 95 percent confidence, at a rate near thirty percent. At fifty prompts the margin is roughly thirteen points, so a five-point movement cannot be distinguished from sampling noise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is manual coding reliable enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes for twenty to fifty prompts, if the rules are written before the run and two coders calibrate on ten answers. Disagreement above two in ten means the rules need another pass."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use search volume to weight prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can, and it makes the rate reflect what people ask. State the weighting method, because a weighted rate is not comparable with an unweighted one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the cheapest useful proxy for coverage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cited-domain overlap. It tells you whether you are in the retrieval set at all, which is the question most teams actually have, and it needs no coding of every answer."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; measurement</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Measuring With Imperfect Data: Small Samples, Stated Error
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-04">December 4, 2026</time> &middot; 10 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Most programmes start without tooling or a statistician. This guide is about being honest with what you have: which claims a small sample supports, which proxies are worth using, and how to state an error bar in a sentence a leader will act on.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#the-honest-starting-point" class="hover:text-blue-600">The honest starting point</a></li>
+            <li><a href="#what-you-can-measure-with-twenty-prompts" class="hover:text-blue-600">What you can measure with twenty prompts</a></li>
+            <li><a href="#proxies-worth-using" class="hover:text-blue-600">Proxies worth using</a></li>
+            <li><a href="#coding-without-a-tool" class="hover:text-blue-600">Coding without a tool</a></li>
+            <li><a href="#sampling-the-question-space" class="hover:text-blue-600">Sampling the question space</a></li>
+            <li><a href="#error-bars-for-people-who-hate-error-bars" class="hover:text-blue-600">Error bars for people who hate error bars</a></li>
+            <li><a href="#what-to-do-when-the-number-looks-wrong" class="hover:text-blue-600">What to do when the number looks wrong</a></li>
+            <li><a href="#reporting-constraints-upward" class="hover:text-blue-600">Reporting constraints upward</a></li>
+            <li><a href="#when-to-buy-instrumentation" class="hover:text-blue-600">When to buy instrumentation</a></li>
+            <li><a href="#a-worked-minimum-programme" class="hover:text-blue-600">A worked minimum programme</a></li>
+          </ol>
+        </nav>
+
+        <section id="the-honest-starting-point" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The honest starting point</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Most teams begin measuring AI visibility without tooling, without a statistician, and without permission to spend a quarter on instrumentation. They have a spreadsheet, an afternoon a week, and a question from leadership that needs an answer before the next board meeting.</p><p class="text-gray-600 leading-relaxed mb-4">That is a workable starting point, provided the measurement is honest about its own precision. The failure mode is not small samples; it is small samples reported as if they were large. A twenty-prompt programme that says &plusmn;18 points in its own report is more useful than a two-hundred-prompt programme that never states a margin and is quietly re-run whenever the number looks wrong.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">The rule this guide is built on: every number carries its denominator, and every claim of change carries a statement about whether the change clears the noise floor of that denominator.</p></div>
+        </section>
+
+        <section id="what-you-can-measure-with-twenty-prompts" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What you can measure with twenty prompts</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Twenty prompts can support three claims and no more. That a cluster is empty or occupied. That a competitor dominates a cluster. That a change is large enough to be obvious, which in practice means fifteen points or more.</p><p class="text-gray-600 leading-relaxed mb-4">It cannot support a five-point quarterly improvement, a ranking of four competitors separated by three points, or a per-surface comparison with two prompts per surface. Those are the claims teams most want to make, which is why the discipline has to be decided before the data arrives.</p><p class="text-gray-600 leading-relaxed mb-4">The practical translation: with twenty prompts, report direction and gaps; with fifty, report quarterly movement at roughly nine points; with two hundred, report five. Nothing about a model being expensive changes the arithmetic.</p>
+        </section>
+
+        <section id="proxies-worth-using" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Proxies worth using</h2>
+<p class="text-gray-600 leading-relaxed mb-4">When direct measurement is thin, proxies extend coverage at the cost of precision, and the cost has to be stated. Four are defensible.</p><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>Cited-domain overlap.</strong> Instead of coding every answer, note which domains appear in the source lists. Cheap, and it shows whether you are in the retrieval set at all.</li><li><strong>Citation presence in a single surface.</strong> One surface, all prompts. Precise about that surface, silent about the market.</li><li><strong>Search demand as a weight.</strong> Use impression volume to weight prompts, so a rate reflects what people ask rather than what you chose to ask.</li><li><strong>Sales-call language.</strong> The questions buyers actually ask in calls are the best available sample of the question space, and they cost nothing to collect.</li></ul><p class="text-gray-600 leading-relaxed mb-4">Each proxy answers one question well and others badly. The error to avoid is combining them into a composite score, which produces a number that is precise about nothing.</p>
+        </section>
+
+        <section id="coding-without-a-tool" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Coding without a tool</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Manual coding is viable at twenty to fifty prompts per run if the rules are written first and the codes are few. Three codes per answer: named, cited, absorbed. A fourth field for surface and a fifth for whether an overview or list or prose answered.</p><p class="text-gray-600 leading-relaxed mb-4">Two people coding the same ten answers is the calibration step, and it takes half an hour. If they disagree on more than two of ten, the rules are ambiguous and the run should not start. Disagreement is almost always about the boundary between cited and absorbed, which is why the absorption examples need to be written down, not remembered.</p><p class="text-gray-600 leading-relaxed mb-4">Store the raw answer text. It is the only thing that lets a later analyst re-code under improved rules without re-running, and re-running changes the sample.</p>
+        </section>
+
+        <section id="sampling-the-question-space" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Sampling the question space</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A prompt library is a sample, and samples need a frame: a definition of what they are drawn from. Four sources usually suffice. Search queries with impressions, which show what the market asks. Sales and support transcripts, which show what buyers actually need. Competitor page titles, which show what the category believes the questions are. And the answers themselves, because fanout reveals follow-ups nobody wrote down.</p><p class="text-gray-600 leading-relaxed mb-4">The frame should be written before the sample, and it should include what is deliberately excluded. A library that covers pricing and alternatives and not implementation is a legitimate choice; a library that claims to represent the category while covering two of five question shapes is a reporting error.</p><p class="text-gray-600 leading-relaxed mb-4">One useful test of the frame: can you name a question in your category that the library cannot answer? If not, the frame is too narrow to be described as a sample of the category.</p>
+        </section>
+
+        <section id="error-bars-for-people-who-hate-error-bars" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Error bars for people who hate error bars</h2>
+<p class="text-gray-600 leading-relaxed mb-4">One number is enough for most reporting: the margin. At a rate near thirty percent, the margin is roughly 90 divided by the square root of the prompt count. Twenty prompts gives about twenty points, fifty gives about thirteen, two hundred gives about six.</p><p class="text-gray-600 leading-relaxed mb-4">Use it as a filter rather than a decoration. A change smaller than the margin is not evidence; a change larger than twice the margin is worth acting on without further analysis. Everything between is a reason to increase the sample before drawing a conclusion.</p><p class="text-gray-600 leading-relaxed mb-4">For comparisons between brands measured in the same run, the margin on the difference is smaller than the margin on either rate, because the same prompts are used. That is the statistical argument for coding competitors in the same pass rather than in separate projects.</p>
+        </section>
+
+        <section id="what-to-do-when-the-number-looks-wrong" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What to do when the number looks wrong</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Check three things before believing it. Did the prompt set change; a hash comparison settles this in a minute. Did the surface change; version notes settle it. Did a cluster change size; the denominator settles it.</p><p class="text-gray-600 leading-relaxed mb-4">If none of those moved, the next check is the raw answers. A rate that fell eight points should be traceable to four answers changing outcome in a fifty-prompt set. If the raw answers look identical and the number moved, the coding did, which means a second coder should re-code a sample.</p><p class="text-gray-600 leading-relaxed mb-4">The worst response is to re-run until the number looks plausible. That converts a measurement into a search for a favourable sample, and it destroys the only property that made the series useful.</p>
+        </section>
+
+        <section id="reporting-constraints-upward" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Reporting constraints upward</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A one-page report with four lines: the question, the rate with its denominator and margin, the two changes made, and what would change the decision. The margin belongs in the same sentence as the rate, not in a footnote, because readers anchor on the number and skip the caveat.</p><p class="text-gray-600 leading-relaxed mb-4">The sentence to practise: &ldquo;On fifty prompts, unbranded mention is 31 percent, &plusmn;13 points, up from 26 last quarter, which is inside the noise floor; the cluster-level movement in alternatives, up eleven points, is the first signal worth acting on.&rdquo; That sentence is longer than a dashboard and it survives scrutiny.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A leader who understands the margin makes better decisions than one who is given a precise-looking number and no context. The margin is not an admission of weakness; it is the reason the number can be trusted at all.</p></div>
+        </section>
+
+        <section id="when-to-buy-instrumentation" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">When to buy instrumentation</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Buy when the marginal cost of another prompt run exceeds the value of the analyst's time, or when the panel needs to run more often than a person can sustain. For most teams that is around a hundred prompts across four surfaces, run monthly.</p><p class="text-gray-600 leading-relaxed mb-4">Buy for coverage, not for accuracy. A tool that runs two hundred prompts monthly gives a better series than a spreadsheet that runs fifty when someone remembers. The coding scheme still has to be yours, and the tool's default codes are usually a starting point rather than a standard.</p><p class="text-gray-600 leading-relaxed mb-4">Keep the manual baseline. When the tool's numbers drift from the hand-coded run on the same prompts, the difference is the first thing to investigate, and it is usually a coding rule rather than a platform change.</p>
+        </section>
+
+        <section id="a-worked-minimum-programme" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">A worked minimum programme</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Twenty prompts, four clusters of five, two surfaces, one hour a month. Coding rules on one page, with three examples per code. A run log with date, surface version, prompt hash and count. One margin calculated and printed. One page of narrative each quarter.</p><p class="text-gray-600 leading-relaxed mb-4">That programme costs about twelve hours a year and produces claims of the form: this cluster is empty, that competitor dominates, this change is larger than the noise. Those three claims are enough to direct a quarter's content work, which is more than most programmes with better tooling manage.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many prompts do I need to detect a five-point change?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Around two hundred at 95 percent confidence, at a rate near thirty percent. At fifty prompts the margin is roughly thirteen points, so a five-point movement cannot be distinguished from sampling noise.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Is manual coding reliable enough?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes for twenty to fifty prompts, if the rules are written before the run and two coders calibrate on ten answers. Disagreement above two in ten means the rules need another pass.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can I use search volume to weight prompts?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">You can, and it makes the rate reflect what people ask. State the weighting method, because a weighted rate is not comparable with an unweighted one.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What is the cheapest useful proxy for coverage?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Cited-domain overlap. It tells you whether you are in the retrieval set at all, which is the question most teams actually have, and it needs no coding of every answer.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/geo-measurement-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The five-step protocol.</span>
+            </a>
+            <a href="/tools/prompt-set-sizer/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt Set Sizer</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">How many prompts a rate needs.</span>
+            </a>
+            <a href="/templates/measurement-run-log/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement run log</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Version, date, hash, count.</span>
+            </a>
+            <a href="/answers/measurement/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Nine direct answers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/sampling-frame/" class="text-blue-600 hover:text-blue-700">Sampling Frame</a>
+            <a href="/glossary/manual-coding/" class="text-blue-600 hover:text-blue-700">Manual Coding</a>
+            <a href="/glossary/prompt-coverage/" class="text-blue-600 hover:text-blue-700">Prompt Coverage</a>
+            <a href="/glossary/audit-baseline/" class="text-blue-600 hover:text-blue-700">Audit Baseline</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
