@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screenshots Are Not Evidence: The Run Record That Replaces Them — IndexHot</title>
+  <meta name="description" content="What a screenshot loses, why a folder of them always overstates visibility, and the row-per-prompt record that can be re-run." />
+  <link rel="canonical" href="https://indexhot.com/blog/answer-screenshots/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Screenshots Are Not Evidence: The Run Record That Replaces Them — IndexHot" />
+  <meta property="og:description" content="What a screenshot loses, why a folder of them always overstates visibility, and the row-per-prompt record that can be re-run." />
+  <meta property="og:url" content="https://indexhot.com/blog/answer-screenshots/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Screenshots Are Not Evidence: The Run Record That Replaces Them — IndexHot" />
+  <meta name="twitter:description" content="What a screenshot loses, why a folder of them always overstates visibility, and the row-per-prompt record that can be re-run." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Screenshots Are Not Evidence: The Run Record That Replaces Them",
+      "url": "https://indexhot.com/blog/answer-screenshots/",
+      "description": "What a screenshot loses, why a folder of them always overstates visibility, and the row-per-prompt record that can be re-run.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Screenshots Are Not Evidence",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are screenshots acceptable as evidence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For illustration, yes. For measurement, no: they usually omit the prompt, the date, the version and the sources, so they cannot be re-run or compared."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should a run record contain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prompt text verbatim, surface, version if shown, date, full answer text, sources listed, and the codes. Text, not images."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do screenshot collections overstate visibility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because nobody captures the answers where the brand was absent. The archive is selected on the outcome, so it cannot estimate a rate."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Screenshots Are Not Evidence: The Run Record That Replaces Them
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-09">December 9, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>A screenshot shows something was said on an unknown day by an unknown version, from an unrecorded prompt. That is illustration, not measurement.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">A screenshot of an AI answer is the most common artefact in this field and the least useful. It shows that something was said on a day, at an unknown time, on an unknown version, with an unknown prompt. It is a picture of an observation, not the observation.</p><p class="text-gray-600 leading-relaxed mb-4">Screenshots are not worthless. They are good for illustrating a point to a sceptical executive and for capturing a phrasing that is hard to reproduce. They are bad as evidence, because nothing about them can be re-run, and a measurement you cannot re-run is an anecdote with good production values.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What a screenshot loses</h2><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>The prompt text.</strong> Often cropped. A paraphrased prompt measures a different question.</li><li><strong>The date and version.</strong> Surfaces change monthly; an undated screenshot may describe a product that no longer exists.</li><li><strong>The full answer.</strong> Cropped screenshots usually omit the source list, which is where citation evidence lives.</li><li><strong>The absence.</strong> Nobody screenshots the ten answers where the brand did not appear, so a folder of screenshots is structurally biased toward success.</li></ul><p class="text-gray-600 leading-relaxed mb-4">The fourth loss is the one that corrupts reporting. A collection assembled from memorable moments will always look better than the run it came from, and the gap is not dishonesty, it is selection.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">The artefact that replaces it</h2><p class="text-gray-600 leading-relaxed mb-4">A row per prompt: prompt text verbatim, surface, model version if shown, run date, full answer text, sources listed, and three codes. Stored as text, not as an image. That row is re-codable, comparable, and it can be shown to a sceptic without a caption.</p><p class="text-gray-600 leading-relaxed mb-4">If a screenshot is needed for a deck, take it from the stored row, and keep the row. The screenshot becomes a rendering of the evidence rather than a substitute for it.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A practical rule: any number that appears in a report must be reconstructible from stored rows. If a figure exists only as a screenshot, it does not exist.</p></div><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What to do with the archive you already have</h2><p class="text-gray-600 leading-relaxed mb-4">Do not throw it away; date what you can and use it to generate hypotheses. Then run the same prompts properly and let the stored rows replace the folder as the evidence base. The screenshots keep their illustrative value and lose their evidential claim, which is the right outcome.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Are screenshots acceptable as evidence?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">For illustration, yes. For measurement, no: they usually omit the prompt, the date, the version and the sources, so they cannot be re-run or compared.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What should a run record contain?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Prompt text verbatim, surface, version if shown, date, full answer text, sources listed, and the codes. Text, not images.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Why do screenshot collections overstate visibility?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Because nobody captures the answers where the brand was absent. The archive is selected on the outcome, so it cannot estimate a rate.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/templates/measurement-run-log/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement run log</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The five fields per batch.</span>
+            </a>
+            <a href="/guides/measuring-with-imperfect-data/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measuring with imperfect data</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Honest small samples.</span>
+            </a>
+            <a href="/answers/measurement/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Nine direct answers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/answer-snapshot/" class="text-blue-600 hover:text-blue-700">Answer Snapshot</a>
+            <a href="/glossary/baseline-freeze/" class="text-blue-600 hover:text-blue-700">Baseline Freeze</a>
+            <a href="/glossary/prompt-drift/" class="text-blue-600 hover:text-blue-700">Prompt Drift</a>
+            <a href="/glossary/manual-coding/" class="text-blue-600 hover:text-blue-700">Manual Coding</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

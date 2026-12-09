@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is Retrieval Depth? — IndexHot</title>
+  <meta name="description" content="Retrieval depth is how many passages a system pulls into context for a question, which bounds how many sources an answer can reflect." />
+  <link rel="canonical" href="https://indexhot.com/glossary/retrieval-depth/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="What is Retrieval Depth? — IndexHot" />
+  <meta property="og:description" content="Retrieval depth is how many passages a system pulls into context for a question, which bounds how many sources an answer can reflect." />
+  <meta property="og:url" content="https://indexhot.com/glossary/retrieval-depth/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What is Retrieval Depth? — IndexHot" />
+  <meta name="twitter:description" content="Retrieval depth is how many passages a system pulls into context for a question, which bounds how many sources an answer can reflect." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "name": "Retrieval Depth",
+      "url": "https://indexhot.com/glossary/retrieval-depth/",
+      "description": "Retrieval depth is the number of passages a system retrieves before composing an answer. It bounds how many sources can appear and how much of any one page survives.",
+      "inDefinedTermSet": {
+        "@type": "DefinedTermSet",
+        "name": "IndexHot AI Search Glossary",
+        "url": "https://indexhot.com/glossary/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Glossary",
+          "item": "https://indexhot.com/glossary/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Retrieval Depth",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "What is Retrieval Depth?",
+      "description": "Retrieval depth is how many passages a system pulls into context for a question, which bounds how many sources an answer can reflect.",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot"
+      },
+      "dateModified": "2026-12-04",
+      "datePublished": "2026-12-04",
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "mainEntity": {
+        "@type": "DefinedTerm",
+        "name": "Retrieval Depth",
+        "url": "https://indexhot.com/glossary/retrieval-depth/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <a href="/glossary/" class="hover:text-blue-600 transition-colors">Glossary</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <span class="text-gray-700">Retrieval Depth</span>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Glossary &middot; Technical foundations</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            What is Retrieval Depth?
+          </h1>
+        </header>
+
+        <p class="text-xs text-gray-400 mb-6">Last updated December 2026 &middot; Reviewed against the IndexHot GEO Measurement Standard v1.0</p>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>Retrieval depth is the number of passages a system retrieves before composing an answer. It bounds how many sources can appear and how much of any one page survives.</p>
+        </div>
+
+        <p class="text-gray-600 leading-relaxed mb-10">
+          In short: how many passages the system pulled in.
+        </p>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why it matters</h2>
+          <p class="text-gray-600 leading-relaxed">Depth varies by surface and by question shape. A shallow retrieval rewards a page that answers in one sentence; a deep retrieval rewards pages with several separable facts. The same content can be well-shaped for one and poorly shaped for the other.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How to work with it</h2>
+          <p class="text-gray-600 leading-relaxed">Record how many distinct sources appear per answer, which is a proxy for depth. Then match structure to the surface: single-fact answers for shallow retrieval, sectioned pages with several standalone claims for deeper retrieval.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">In practice</h2>
+          <p class="text-gray-600 leading-relaxed">A surface citing two sources per answer rewards the page with the clearest single sentence. The same page on a surface citing eight sources contributes nothing, because its other sections carry no separable facts.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Common mistakes</h2>
+          <ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+<li>Assuming one retrieval profile across surfaces.</li><li>Optimising for a single liftable sentence on a surface that cites eight sources.</li><li>Treating source count as a content metric rather than a surface property.</li>
+          </ul>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where it shows up in the data</h2>
+          <p class="text-gray-600 leading-relaxed">Mean distinct domains per answer, by surface, is the observable proxy; it moves when surfaces change more than when content does.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related terms</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/retrieval-window/" class="text-blue-600 hover:text-blue-700">Retrieval Window</a>            <a href="/glossary/source-diversity/" class="text-blue-600 hover:text-blue-700">Source Diversity</a>            <a href="/glossary/answer-compression/" class="text-blue-600 hover:text-blue-700">Answer Compression</a>            <a href="/glossary/passage-density/" class="text-blue-600 hover:text-blue-700">Passage Density</a>
+          </div>
+          <p class="mt-4 text-sm text-gray-500">Browse the <a href="/glossary/category/technical-foundations/" class="text-blue-600 hover:text-blue-700">Technical foundations</a> category, or the full <a href="/glossary/" class="text-blue-600 hover:text-blue-700">glossary</a>.</p>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

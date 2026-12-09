@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three Prompts, One Question: Designing for Phrasing Variance — IndexHot</title>
+  <meta name="description" content="The same question asked three ways returns three answers and three source sets. What that variance means, and how to build a library that surfaces it." />
+  <link rel="canonical" href="https://indexhot.com/blog/three-prompts-one-question/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Three Prompts, One Question: Designing for Phrasing Variance — IndexHot" />
+  <meta property="og:description" content="The same question asked three ways returns three answers and three source sets. What that variance means, and how to build a library that surfaces it." />
+  <meta property="og:url" content="https://indexhot.com/blog/three-prompts-one-question/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Three Prompts, One Question: Designing for Phrasing Variance — IndexHot" />
+  <meta name="twitter:description" content="The same question asked three ways returns three answers and three source sets. What that variance means, and how to build a library that surfaces it." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Three Prompts, One Question: Designing for Phrasing Variance",
+      "url": "https://indexhot.com/blog/three-prompts-one-question/",
+      "description": "The same question asked three ways returns three answers and three source sets. What that variance means, and how to build a library that surfaces it.",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Three Prompts, One Question",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many phrasings per cluster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three is a reasonable minimum: buyer language, category language, and a constrained version. More phrasings improve coverage but complicate comparison."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the same question give different answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Phrasing changes the answer shape a surface aims for, implied context changes which pages are retrieved, and surfaces differ from each other. Small nondeterministic differences also occur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I report the cluster rate or each phrasing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both. The aggregate for the trend, the spread for the diagnosis. A zero on one phrasing inside a healthy cluster usually indicates a missing page type."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Three Prompts, One Question: Designing for Phrasing Variance
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-09">December 9, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>A cluster with one phrasing measures a phrasing. Three phrasings, reported with their spread, measure a question.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">One question, asked three ways, produces three different answers and sometimes three different sets of sources. That is normal, and it is the reason a prompt library needs more than one phrasing per cluster.</p><p class="text-gray-600 leading-relaxed mb-4">Teams discover this after building a library of single phrasings and finding that a competitor appears in every answer for one wording and nowhere in another. The instinct is to pick the wording that looks better. The correct response is to understand what the variation means.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Where the variation comes from</h2><p class="text-gray-600 leading-relaxed mb-4">Four sources. The phrasing itself, since &ldquo;best tool for X&rdquo; and &ldquo;how do I choose a tool for X&rdquo; invite different answer shapes. The implied context, because a question that names a constraint selects different pages than one that does not. The surface, which retrieves differently. And nondeterminism, which at temperature above zero produces small run-to-run differences that should not be mistaken for signal.</p><p class="text-gray-600 leading-relaxed mb-4">The first two are the ones worth designing for. A library with one phrasing per cluster measures a phrasing, not a question.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Designing for variance rather than around it</h2><p class="text-gray-600 leading-relaxed mb-4">Three phrasings per cluster is a reasonable minimum: one that mirrors how buyers speak, one that mirrors how the category is described, and one that names the constraint. Code all three and report the cluster rate as an aggregate with the spread visible.</p><p class="text-gray-600 leading-relaxed mb-4">The spread is often more informative than the mean. A cluster at 30 percent with phrasings at 55, 30 and 5 is a different problem from a cluster at 30 percent with all three near 30. The first suggests a vocabulary or constraint gap; the second suggests a general visibility level.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">If one phrasing in a cluster is at zero while the others are healthy, do not average it away. That zero is usually a page you do not have: a comparison page, a constraint page, a budget page.</p></div><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What not to conclude</h2><p class="text-gray-600 leading-relaxed mb-4">Do not conclude that one phrasing is &ldquo;the real question&rdquo; because it produces a better number. Do not average across surfaces and phrasings into a single figure without keeping the components; the aggregate hides exactly the variance that would tell you what to fix.</p><p class="text-gray-600 leading-relaxed mb-4">And do not add phrasings mid-series. A cluster that grows from three to six phrasings has a new baseline, and the old series should be closed rather than extended.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many phrasings per cluster?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Three is a reasonable minimum: buyer language, category language, and a constrained version. More phrasings improve coverage but complicate comparison.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Why does the same question give different answers?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Phrasing changes the answer shape a surface aims for, implied context changes which pages are retrieved, and surfaces differ from each other. Small nondeterministic differences also occur.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should I report the cluster rate or each phrasing?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Both. The aggregate for the trend, the spread for the diagnosis. A zero on one phrasing inside a healthy cluster usually indicates a missing page type.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/templates/prompt-library-starter/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt library starter</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">A frozen fifty across four clusters.</span>
+            </a>
+            <a href="/blog/prompt-discovery/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt discovery</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Where prompts should come from.</span>
+            </a>
+            <a href="/glossary/prompt-cluster/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt Cluster</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The unit of analysis.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/prompt-variance/" class="text-blue-600 hover:text-blue-700">Prompt Variance</a>
+            <a href="/glossary/prompt-cluster/" class="text-blue-600 hover:text-blue-700">Prompt Cluster</a>
+            <a href="/glossary/question-shape/" class="text-blue-600 hover:text-blue-700">Question Shape</a>
+            <a href="/glossary/sampling-frame/" class="text-blue-600 hover:text-blue-700">Sampling Frame</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
