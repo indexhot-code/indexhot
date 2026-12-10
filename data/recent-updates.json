@@ -1,10 +1,82 @@
 [
   {
+    "date": "2026-12-10",
+    "kind": "Guide",
+    "title": "Community Sources: Why Answers Cite Forums, Reviews and Threads",
+    "path": "/guides/community-sources/",
+    "note": "what threads contribute, what is legitimate, how to measure it",
+    "order": 18
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Guide",
+    "title": "Prompt Library Governance: Versioning, Drift and Retirement",
+    "path": "/guides/prompt-library-governance/",
+    "note": "the version pair, the drift budget, retirement on a rule",
+    "order": 17
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Answers",
+    "title": "Community and Forums: 12 direct answers",
+    "path": "/answers/community-and-forums/",
+    "note": "threads, reviews and what brands may legitimately do",
+    "order": 16
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Template",
+    "title": "Community Source Audit: A Six-Column Worksheet",
+    "path": "/templates/community-source-audit/",
+    "note": "the claim, the accuracy flag, one action per row",
+    "order": 15
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Blog",
+    "title": "Retiring a Page: When a URL Has Done Its Job",
+    "path": "/blog/retiring-a-page/",
+    "note": "four conditions, redirect rather than delete",
+    "order": 14
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Glossary",
+    "title": "Community Source, Review Corpus, Drift Budget and five more",
+    "path": "/glossary/",
+    "note": "eight definitions added to the glossary",
+    "order": 13
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Blog",
+    "title": "Reddit Is Not a Channel: Reading Community Sources Correctly",
+    "path": "/blog/reddit-is-not-a-channel/",
+    "note": "why seeded threads fail on mechanism",
+    "order": 12
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Blog",
+    "title": "The Review Corpus Behind an Answer",
+    "path": "/blog/review-corpus-in-answers/",
+    "note": "coverage, not star averages, sets the ceiling",
+    "order": 11
+  },
+  {
+    "date": "2026-12-10",
+    "kind": "Blog",
+    "title": "Versioning a Prompt Library Without Freezing It",
+    "path": "/blog/versioning-a-prompt-library/",
+    "note": "cheap edits, expensive edits, one window a quarter",
+    "order": 10
+  },
+  {
     "date": "2026-12-09",
     "kind": "Guide",
     "title": "Traffic From AI Answers: What Arrives, and What Cannot Be Attributed",
     "path": "/guides/ai-referral-traffic/",
-    "note": "direct-traffic proxy, four signals, pages that hold the arrival",
+    "note": "direct-traffic proxy, four signals",
     "order": 9
   },
   {
@@ -12,63 +84,15 @@
     "kind": "Guide",
     "title": "Commissioning a Visibility Programme: Scope, Pilot, Exit",
     "path": "/guides/commissioning-a-visibility-programme/",
-    "note": "what is being sold, checkable scope, four pilot artefacts",
+    "note": "what is being sold, checkable scope",
     "order": 8
-  },
-  {
-    "date": "2026-12-09",
-    "kind": "Answers",
-    "title": "Traffic From AI Answers: 12 direct answers",
-    "path": "/answers/referral-traffic/",
-    "note": "why it lands in direct and what to measure instead",
-    "order": 7
-  },
-  {
-    "date": "2026-12-09",
-    "kind": "Blog",
-    "title": "Screenshots Are Not Evidence: The Run Record That Replaces Them",
-    "path": "/blog/answer-screenshots/",
-    "note": "what a screenshot loses, and the row that can be re-run",
-    "order": 6
-  },
-  {
-    "date": "2026-12-09",
-    "kind": "Blog",
-    "title": "Five Checks Before You Publish a Page",
-    "path": "/blog/pre-launch-checks/",
-    "note": "answer position, dated fact, entity, boundary, internal link",
-    "order": 5
-  },
-  {
-    "date": "2026-12-09",
-    "kind": "Glossary",
-    "title": "AI Referral, Prompt Variance, Scope Document and five more",
-    "path": "/glossary/",
-    "note": "eight definitions added to the glossary",
-    "order": 4
   },
   {
     "date": "2026-12-07",
     "kind": "Guide",
     "title": "Measuring With Imperfect Data: Small Samples, Stated Error",
     "path": "/guides/measuring-with-imperfect-data/",
-    "note": "what twenty prompts support, four proxies, reporting a margin",
+    "note": "what twenty prompts support, four proxies",
     "order": 3
-  },
-  {
-    "date": "2026-12-07",
-    "kind": "Guide",
-    "title": "AI Search in Regulated Markets: Winning the Criteria, Not the Slot",
-    "path": "/guides/ai-search-in-regulated-markets/",
-    "note": "why answers hedge, and what is winnable instead",
-    "order": 2
-  },
-  {
-    "date": "2026-12-07",
-    "kind": "Industry",
-    "title": "Agriculture and food, and media and entertainment",
-    "path": "/industries/",
-    "note": "two sector guides added",
-    "order": 1
   }
 ]

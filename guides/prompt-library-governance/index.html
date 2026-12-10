@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Library Governance: Versioning, Drift and Retirement — IndexHot</title>
+  <meta name="description" content="How to keep a prompt library comparable over years: the four objects to govern, the drift budget, what belongs in a change log, and when to retire a prompt." />
+  <link rel="canonical" href="https://indexhot.com/guides/prompt-library-governance/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Prompt Library Governance: Versioning, Drift and Retirement — IndexHot" />
+  <meta property="og:description" content="How to keep a prompt library comparable over years: the four objects to govern, the drift budget, what belongs in a change log, and when to retire a prompt." />
+  <meta property="og:url" content="https://indexhot.com/guides/prompt-library-governance/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prompt Library Governance: Versioning, Drift and Retirement — IndexHot" />
+  <meta name="twitter:description" content="How to keep a prompt library comparable over years: the four objects to govern, the drift budget, what belongs in a change log, and when to retire a prompt." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Prompt Library Governance: Versioning, Drift and Retirement",
+      "url": "https://indexhot.com/guides/prompt-library-governance/",
+      "description": "How to keep a prompt library comparable over years: the four objects to govern, the drift budget, what belongs in a change log, and when to retire a prompt.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Guide",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Prompt Library Governance",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many prompts should a library hold?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enough to cover the decisions your buyer makes, grouped into clusters of three phrasings. For most B2B categories that lands between twenty-four and forty prompts. Beyond that, governance cost rises faster than information."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should prompts be reviewed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twice a year as a formal audit, plus an ad hoc review whenever the product changes materially. Mid-window edits should be rare and logged, because each one spends drift budget."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need a tool for this?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A versioned spreadsheet with a run tab and a change-log tab is sufficient for a library under fifty prompts. A tool becomes worth it when several people run the same set concurrently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we inherited a library with no history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Freeze it, run it once under written coding rules, and treat that run as day one. State plainly that the series starts now. That is more credible than reconstructing a past nobody recorded."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who should own the instrument?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Someone who does the coding at least occasionally. An owner who never codes will approve rule changes that read well and cannot be applied consistently."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; governance</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Prompt Library Governance: Versioning, Drift and Retirement
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-10">December 10, 2026</time> &middot; 9 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A prompt library is written once and used for years, while the product, the vocabulary and the models keep moving. Governance is what keeps the number comparable: four objects, one version pair, a drift budget and a change log with reasons in it.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#why-decay" class="hover:text-blue-600">Why a prompt library decays</a></li>
+            <li><a href="#four-objects" class="hover:text-blue-600">The four objects you govern</a></li>
+            <li><a href="#versioning" class="hover:text-blue-600">Versioning: what gets a number</a></li>
+            <li><a href="#drift-budget" class="hover:text-blue-600">The drift budget</a></li>
+            <li><a href="#change-log" class="hover:text-blue-600">The change log is the instrument</a></li>
+            <li><a href="#ownership" class="hover:text-blue-600">Ownership: one name per object</a></li>
+            <li><a href="#retirement" class="hover:text-blue-600">Retirement, on a rule rather than a feeling</a></li>
+            <li><a href="#audit" class="hover:text-blue-600">Auditing the library twice a year</a></li>
+            <li><a href="#what-it-buys" class="hover:text-blue-600">What governance actually buys</a></li>
+          </ol>
+        </nav>
+
+        <section id="why-decay" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why a prompt library decays</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A library is written once and used for years. In between, the product changes, the category vocabulary shifts, models are updated and the person who wrote the prompts leaves. None of these events announce themselves, so the library keeps producing numbers that look comparable and are not.</p><p class="text-gray-600 leading-relaxed mb-4">Decay is not a content problem; it is an ownership problem. The prompts are fine. What is missing is a record of what changed, why, and who decided.</p>
+        </section>
+
+        <section id="four-objects" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The four objects you govern</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Everything in a governed library reduces to four objects. The prompt set: the questions, with their cluster and phrasing role. The run: one execution of the set against one surface on one date. The instrument: the coding rules that turn an answer into a number. The interpretation: the weights and thresholds that turn numbers into a claim.</p><p class="text-gray-600 leading-relaxed mb-4">Most teams govern the first and ignore the other three, which produces the familiar situation where a library is carefully versioned and the number it produces is not comparable to last quarter because the coding rules changed silently.</p>
+        </section>
+
+        <section id="versioning" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Versioning: what gets a number</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Version the instrument separately from the prompt set. A prompt set version tells you which questions were asked; an instrument version tells you whether the answers were scored the same way. Only the pair makes a comparison legitimate.</p><p class="text-gray-600 leading-relaxed mb-4">Use dates rather than labels. Version three of anything is meaningless six months later; 2026-10-01 is not. Record the version in every run row, and refuse to compute a trend that spans two instrument versions without saying so.</p><p class="text-gray-600 leading-relaxed mb-4">Two numbers are worth keeping alongside the version: the count of prompts, and the count that were scored by a second coder. The first detects quiet scope creep; the second tells you whether the instrument is being applied by more than one person and therefore needs a reconciliation step.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A trend line that spans an instrument change is not a trend. It is two measurements with a line drawn between them, and the line is the least defensible part of the chart.</p></div>
+        </section>
+
+        <section id="drift-budget" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The drift budget</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Drift budget is the amount of change a series can absorb before it stops being a series. Every prompt added, wording edited or coding rule tightened spends some of it. The practical rule: edits that do not change what counts as a good answer are cheap; edits that do are expensive and should be batched.</p><p class="text-gray-600 leading-relaxed mb-4">Two windows work. A rolling window where the library may change freely and the headline number is reported as provisional, and a frozen window where nothing changes and the number is reportable. Pick the length by how often the business needs a defensible figure: quarterly reporting usually needs a frozen window of at least six weeks.</p><p class="text-gray-600 leading-relaxed mb-4">Spend it deliberately. If a quarter has already absorbed two prompt additions and a rule change, the third addition is the one that makes the series unusable, and the honest move is to defer it to the next window rather than add it and quietly widen the error bars. Teams that do this end up with fewer prompts and better arguments.</p>
+        </section>
+
+        <section id="change-log" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The change log is the instrument</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A change log with four columns &mdash; date, object, change, reason &mdash; is enough. The reason column is what distinguishes a log from a diary. &ldquo;Removed two prompts&rdquo; is a diary entry; &ldquo;removed two prompts because the product they described was discontinued in August&rdquo; is an audit trail.</p><p class="text-gray-600 leading-relaxed mb-4">Keep the log next to the library, not in a meeting note. If a new analyst cannot reconstruct why the prompt count moved from forty to thirty-seven between two quarters, the log has failed regardless of how diligently it was maintained.</p><p class="text-gray-600 leading-relaxed mb-4">Log the removals more carefully than the additions. Additions explain themselves through the prompt text; removals leave a hole that only the reason column can fill, and the hole is what a successor spends a week wondering about.</p>
+        </section>
+
+        <section id="ownership" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Ownership: one name per object</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A library needs one owner for the prompt set and one for the instrument, and they can be the same person only if that person also runs the coding. When ownership is shared, the failure mode is drift that nobody notices because everybody assumes someone is watching.</p><p class="text-gray-600 leading-relaxed mb-4">The owner&rsquo;s job is not to write prompts. It is to say no: no new cluster mid-window, no coding rule change during a frozen period, no prompt added because a salesperson asked on a Thursday.</p><p class="text-gray-600 leading-relaxed mb-4">Write the refusal down. A short dated note explaining why a request was deferred does more for the library&rsquo;s credibility than a policy document, because the next person to make the same request finds an answer instead of an argument.</p>
+        </section>
+
+        <section id="retirement" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Retirement, on a rule rather than a feeling</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Retire a prompt when it no longer describes a decision your buyer makes, or when its answer has been stable at the top of the range for four consecutive runs and the question is settled. Keep it in an archive with the date and reason; do not delete it, because the historical series is the only evidence of what changed.</p><p class="text-gray-600 leading-relaxed mb-4">The same applies to pages. A page that has been absorbed at the ceiling for a year is not a problem to fix; it is a page whose job is finished, and leaving it in a priority queue distorts the queue.</p><p class="text-gray-600 leading-relaxed mb-4">Retirement should be visible in the reporting. A quarter that retires four prompts and adds two is doing maintenance, not shrinking, and the note explaining that is what stops a falling prompt count from reading as lost ambition.</p>
+        </section>
+
+        <section id="audit" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Auditing the library twice a year</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Two hours, twice a year, four questions. Does every prompt still correspond to a decision a buyer makes? Does every run row carry both versions? Does the change log explain every difference in prompt count since the last audit? Is the coding still being done by someone who has read the rules this year?</p><p class="text-gray-600 leading-relaxed mb-4">A library that passes those four is governable. A library that fails the third has no history, which means every number it has ever produced is a fresh claim.</p>
+        </section>
+
+        <section id="what-it-buys" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What governance actually buys</h2>
+<p class="text-gray-600 leading-relaxed mb-4">It buys the right to say a number out loud and have it survive scrutiny. That is worth more than the marginal prompt: a library with thirty governed prompts produces a defensible trend, and a library with eighty ungoverned ones produces a dashboard that nobody can defend in a budget meeting.</p><p class="text-gray-600 leading-relaxed mb-4">It also shortens the argument about results. When the instrument is versioned and frozen, a flat quarter is a finding rather than a mystery, and the conversation moves to what to change instead of whether the measurement can be trusted.</p><p class="text-gray-600 leading-relaxed mb-4">And it survives staff turnover, which is the failure nobody plans for. The person who understood why prompt nineteen exists will eventually leave; the log, the version pair and the archive are what replace them, and they cost an hour a month to maintain.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many prompts should a library hold?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Enough to cover the decisions your buyer makes, grouped into clusters of three phrasings. For most B2B categories that lands between twenty-four and forty prompts. Beyond that, governance cost rises faster than information.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How often should prompts be reviewed?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Twice a year as a formal audit, plus an ad hoc review whenever the product changes materially. Mid-window edits should be rare and logged, because each one spends drift budget.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do we need a tool for this?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. A versioned spreadsheet with a run tab and a change-log tab is sufficient for a library under fifty prompts. A tool becomes worth it when several people run the same set concurrently.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What if we inherited a library with no history?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Freeze it, run it once under written coding rules, and treat that run as day one. State plainly that the series starts now. That is more credible than reconstructing a past nobody recorded.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Who should own the instrument?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Someone who does the coding at least occasionally. An owner who never codes will approve rule changes that read well and cannot be applied consistently.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/geo-measurement-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measurement playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Rates, baselines and error.</span>
+            </a>
+            <a href="/guides/measuring-with-imperfect-data/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Measuring with imperfect data</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">What small samples support.</span>
+            </a>
+            <a href="/glossary/prompt-variance/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt variance</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why a cluster needs three phrasings.</span>
+            </a>
+            <a href="/blog/prompt-drift/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt drift</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">When the question moves under you.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/prompt-library-version/" class="text-blue-600 hover:text-blue-700">Prompt Library Version</a>
+            <a href="/glossary/drift-budget/" class="text-blue-600 hover:text-blue-700">Drift Budget</a>
+            <a href="/glossary/prompt-cluster/" class="text-blue-600 hover:text-blue-700">Prompt Cluster</a>
+            <a href="/glossary/baseline-freeze/" class="text-blue-600 hover:text-blue-700">Baseline Freeze</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

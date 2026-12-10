@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reddit Is Not a Channel: Reading Community Sources Correctly — IndexHot</title>
+  <meta name="description" content="Treating a forum as a distribution channel gets brands banned. Reading it as the corpus answers are built from is what actually changes citations." />
+  <link rel="canonical" href="https://indexhot.com/blog/reddit-is-not-a-channel/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Reddit Is Not a Channel: Reading Community Sources Correctly — IndexHot" />
+  <meta property="og:description" content="Treating a forum as a distribution channel gets brands banned. Reading it as the corpus answers are built from is what actually changes citations." />
+  <meta property="og:url" content="https://indexhot.com/blog/reddit-is-not-a-channel/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reddit Is Not a Channel: Reading Community Sources Correctly — IndexHot" />
+  <meta name="twitter:description" content="Treating a forum as a distribution channel gets brands banned. Reading it as the corpus answers are built from is what actually changes citations." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Reddit Is Not a Channel: Reading Community Sources Correctly",
+      "url": "https://indexhot.com/blog/reddit-is-not-a-channel/",
+      "description": "Treating a forum as a distribution channel gets brands banned. Reading it as the corpus answers are built from is what actually changes citations.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Reddit Is Not a Channel: Reading Community Sources Correctly",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should brands participate in forums at all?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as named people with disclosed affiliation, answering questions they can actually answer. The failure mode is pretending to be a customer, not participating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do forum posts really appear in AI answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Regularly, and often ahead of vendor pages, because they contain consequence language and third-party agreement. Check your own category by looking at the sources listed under answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to see an effect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Longer than on-site work. A page can be retrieved in weeks; a thread needs agreement and time. Judge over a quarter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we ask customers to post?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask them to describe their experience accurately if they want to, and never script it. A block of similar posts reads as a campaign and is discounted accordingly."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Reddit Is Not a Channel: Reading Community Sources Correctly
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-10">December 10, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>A forum is not a place to publish. It is a place a retrieval system reads, and the difference decides whether your presence there helps or gets removed.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">Every few weeks a marketing team asks how to &ldquo;get into Reddit&rdquo;. The question is reasonable and the framing is wrong. A forum is not a channel in the sense a blog or a newsletter is a channel, because the content is not yours and the audience is not browsing for vendors. It is a corpus: pages that answer questions in the words the questions used.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What the corpus is actually used for</h2>
+<p class="text-gray-600 leading-relaxed mb-4">When a model answers &ldquo;is this tool worth it for a five-person team&rdquo;, it needs sentences about consequences: what it cost, what broke, how long setup took, whether support replied. A vendor page can assert these things; a thread can report them. The report wins because it is answering the question that was asked, not the question the vendor wanted.</p>
+<p class="text-gray-600 leading-relaxed mb-4">That is the whole mechanism. You are not trying to reach readers who are on the forum. You are trying to be present, accurately, in the record that a model reads.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Three things that work</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Answer a real question under your own name, with your affiliation in the profile. A named engineer answering a compatibility question is evidence; a brand account doing it is an advertisement.</li><li>Publish the fact that the thread is guessing at. A compatibility table, a limit, a cost breakdown. Threads cite sources, and a good source ends the guessing.</li><li>Reply to criticism once, specifically, with what changed. A thread that ends in a resolution is a stronger passage than one that ends in silence.</li></ul>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Three things that fail</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Seeded threads fail on mechanism rather than ethics: a single enthusiastic account is not corroboration, and the passage that gets retrieved is usually the contradiction that arrives three weeks later. Paid placements in roundups fail differently &mdash; they are included, and then discounted, because the disclosure sits in the same passage. And removing negative detail in exchange for a discount produces a review corpus that reads exactly like marketing copy, which is to say it competes with your own site instead of adding to it.</p>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">The test for any post: would a moderator leave it up if they knew who wrote it and why? If not, it is inventory, not participation.</p></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">How to tell whether it worked</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Not by mentions. Take your ten priority prompts, look at the sources under each answer, and record which community pages appear. Repeat monthly. If the set of community pages supplying your category does not change, nothing you did mattered yet. If a page you contributed to starts appearing, you have moved a source rather than a sentiment.</p>
+<p class="text-gray-600 leading-relaxed mb-4">That is a slower and less satisfying measure than a mention count. It is also the only one that tracks the thing you are trying to affect.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should brands participate in forums at all?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, as named people with disclosed affiliation, answering questions they can actually answer. The failure mode is pretending to be a customer, not participating.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do forum posts really appear in AI answers?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Regularly, and often ahead of vendor pages, because they contain consequence language and third-party agreement. Check your own category by looking at the sources listed under answers.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How long does it take to see an effect?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Longer than on-site work. A page can be retrieved in weeks; a thread needs agreement and time. Judge over a quarter.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can we ask customers to post?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Ask them to describe their experience accurately if they want to, and never script it. A block of similar posts reads as a campaign and is discounted accordingly.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/community-sources/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Community sources</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The full guide: what they add, what to do, how to measure.</span>
+            </a>
+            <a href="/answers/community-and-forums/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Community answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve direct answers.</span>
+            </a>
+            <a href="/blog/off-site-mentions-vs-backlinks/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Mentions vs backlinks</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why links are the smaller half.</span>
+            </a>
+            <a href="/guides/citation-building-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Citation playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Earning sources on your own terms.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/community-source/" class="text-blue-600 hover:text-blue-700">Community Source</a>
+            <a href="/glossary/earned-mention/" class="text-blue-600 hover:text-blue-700">Earned Mention</a>
+            <a href="/glossary/review-corpus/" class="text-blue-600 hover:text-blue-700">Review Corpus</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

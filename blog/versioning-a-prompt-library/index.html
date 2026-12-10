@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Versioning a Prompt Library Without Freezing It — IndexHot</title>
+  <meta name="description" content="Freeze everything and the library stops describing the market. Change everything and no trend survives. The version pair is how you get both." />
+  <link rel="canonical" href="https://indexhot.com/blog/versioning-a-prompt-library/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Versioning a Prompt Library Without Freezing It — IndexHot" />
+  <meta property="og:description" content="Freeze everything and the library stops describing the market. Change everything and no trend survives. The version pair is how you get both." />
+  <meta property="og:url" content="https://indexhot.com/blog/versioning-a-prompt-library/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Versioning a Prompt Library Without Freezing It — IndexHot" />
+  <meta name="twitter:description" content="Freeze everything and the library stops describing the market. Change everything and no trend survives. The version pair is how you get both." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Versioning a Prompt Library Without Freezing It",
+      "url": "https://indexhot.com/blog/versioning-a-prompt-library/",
+      "description": "Freeze everything and the library stops describing the market. Change everything and no trend survives. The version pair is how you get both.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Versioning a Prompt Library Without Freezing It",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How often should a prompt library change?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One window a quarter for structural changes, continuous tolerance for typo-level fixes. Anything that changes the denominator waits for the window."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need special software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A spreadsheet with a prompts tab, a runs tab and a change-log tab is enough below fifty prompts, provided both versions are recorded in every run row."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the product changes completely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start a new series and say so. Keeping the old prompts to preserve the trend measures a product that no longer exists."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who approves changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One named owner. Shared ownership produces silent drift, which is the failure this whole discipline exists to prevent."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Versioning a Prompt Library Without Freezing It
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-10">December 10, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>A library that never changes drifts away from the questions buyers actually ask. One that changes freely cannot produce a trend. Versioning is the discipline that resolves the tension.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">The argument for freezing a prompt library is that a moving instrument cannot measure anything. The argument against is that a frozen library describes the market as it was when it was written, and the market keeps talking. Both are correct, which is why the useful question is not whether to change but which changes are cheap.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Version the pair, not the set</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Two versions matter. The prompt set version says which questions were asked. The instrument version says how answers were scored. A trend is only legitimate when both are constant, and most teams only version the first &mdash; which is how a library ends up carefully tracking prompt additions while its coding rules quietly changed twice.</p>
+<p class="text-gray-600 leading-relaxed mb-4">Date the versions. &ldquo;Version three&rdquo; means nothing six months later; 2026-10-01 does not. Put both in every run row, and make any report that spans two instrument versions say so on the slide.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Separate cheap edits from expensive ones</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A typo fix is free. Adding a fourth phrasing to a cluster that had three is expensive, because it changes the denominator. Replacing a prompt is expensive twice: the old series ends and the new one begins. Editing a coding rule is the most expensive of all, because it changes every historical number&rsquo;s meaning while leaving the text intact.</p>
+<p class="text-gray-600 leading-relaxed mb-4">Batch the expensive ones. One window a quarter where the library may change, and the rest of the time it does not. Report the changing quarter as provisional and the frozen ones as final.</p>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A flat quarter measured on a frozen instrument is a finding. A rising quarter measured across an instrument change is a coincidence with a chart around it.</p></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Keep the log in the repository</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A four-column log &mdash; date, object, change, reason &mdash; next to the library, in the same place the runs live. The reason column is the entire value: &ldquo;removed two prompts&rdquo; is a note, &ldquo;removed two prompts because the product they described was discontinued in August&rdquo; is provenance.</p>
+<p class="text-gray-600 leading-relaxed mb-4">Test it annually by handing the library to someone new and asking why the prompt count moved between two quarters. If they can answer without asking you, the governance works.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How often should a prompt library change?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">One window a quarter for structural changes, continuous tolerance for typo-level fixes. Anything that changes the denominator waits for the window.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do I need special software?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. A spreadsheet with a prompts tab, a runs tab and a change-log tab is enough below fifty prompts, provided both versions are recorded in every run row.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What if the product changes completely?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Start a new series and say so. Keeping the old prompts to preserve the trend measures a product that no longer exists.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Who approves changes?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">One named owner. Shared ownership produces silent drift, which is the failure this whole discipline exists to prevent.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/prompt-library-governance/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Library governance</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The full governance model.</span>
+            </a>
+            <a href="/glossary/prompt-library-version/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt library version</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The definition, and the pair.</span>
+            </a>
+            <a href="/blog/prompt-drift/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Prompt drift</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">When the question moves under you.</span>
+            </a>
+            <a href="/guides/measuring-with-imperfect-data/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Imperfect data</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">What a small sample supports.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/prompt-library-version/" class="text-blue-600 hover:text-blue-700">Prompt Library Version</a>
+            <a href="/glossary/drift-budget/" class="text-blue-600 hover:text-blue-700">Drift Budget</a>
+            <a href="/glossary/baseline-freeze/" class="text-blue-600 hover:text-blue-700">Baseline Freeze</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

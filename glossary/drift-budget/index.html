@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What is Drift Budget? — IndexHot</title>
+  <meta name="description" content="Drift budget is how much change a measurement series can absorb before it stops being comparable, spent by prompt edits and coding rule changes." />
+  <link rel="canonical" href="https://indexhot.com/glossary/drift-budget/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="What is Drift Budget? — IndexHot" />
+  <meta property="og:description" content="Drift budget is how much change a measurement series can absorb before it stops being comparable, spent by prompt edits and coding rule changes." />
+  <meta property="og:url" content="https://indexhot.com/glossary/drift-budget/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What is Drift Budget? — IndexHot" />
+  <meta name="twitter:description" content="Drift budget is how much change a measurement series can absorb before it stops being comparable, spent by prompt edits and coding rule changes." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "DefinedTerm",
+      "name": "Drift Budget",
+      "url": "https://indexhot.com/glossary/drift-budget/",
+      "description": "Drift budget is the tolerance for change inside a measurement series. Every prompt added, phrasing edited or rule tightened spends some of it, and the series ends when it runs out.",
+      "inDefinedTermSet": {
+        "@type": "DefinedTermSet",
+        "name": "IndexHot AI Search Glossary",
+        "url": "https://indexhot.com/glossary/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Glossary",
+          "item": "https://indexhot.com/glossary/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Drift Budget",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "What is Drift Budget?",
+      "description": "Drift budget is how much change a measurement series can absorb before it stops being comparable, spent by prompt edits and coding rule changes.",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot"
+      },
+      "dateModified": "2026-12-04",
+      "datePublished": "2026-12-04",
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "mainEntity": {
+        "@type": "DefinedTerm",
+        "name": "Drift Budget",
+        "url": "https://indexhot.com/glossary/drift-budget/"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav aria-label="Breadcrumb" class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600 transition-colors">Home</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <a href="/glossary/" class="hover:text-blue-600 transition-colors">Glossary</a>
+          <span class="mx-1.5 text-gray-300">/</span>
+          <span class="text-gray-700">Drift Budget</span>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Glossary &middot; Measurement</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            What is Drift Budget?
+          </h1>
+        </header>
+
+        <p class="text-xs text-gray-400 mb-6">Last updated December 2026 &middot; Reviewed against the IndexHot GEO Measurement Standard v1.0</p>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>Drift budget is the tolerance for change inside a measurement series. Every prompt added, phrasing edited or rule tightened spends some of it, and the series ends when it runs out.</p>
+        </div>
+
+        <p class="text-gray-600 leading-relaxed mb-10">
+          In short: how much change a series can absorb.
+        </p>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why it matters</h2>
+          <p class="text-gray-600 leading-relaxed">A library must change to stay relevant and must stay still to be comparable. Without an explicit budget, changes accumulate until the every-quarter comparison is meaningless and nobody can say which change did it.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">How to work with it</h2>
+          <p class="text-gray-600 leading-relaxed">Split the year into a changing window and a frozen window. Allow structural edits only in the first, report those months as provisional, and keep the frozen window long enough for at least one defensible quarter.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">In practice</h2>
+          <p class="text-gray-600 leading-relaxed">A team defers a third prompt addition in one quarter rather than widening its error bars. It ends the year with thirty governed prompts and a defensible trend instead of forty and a chart nobody cites.</p>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Common mistakes</h2>
+          <ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500">
+<li>Editing continuously and calling it maintenance.</li><li>Freezing forever and measuring last year&rsquo;s market.</li><li>Changing the instrument mid-window for a small improvement.</li>
+          </ul>
+        </section>
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where it shows up in the data</h2>
+          <p class="text-gray-600 leading-relaxed">Tracked as a count of structural changes per quarter; more than two is a signal that the window discipline has failed.</p>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related terms</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/prompt-library-version/" class="text-blue-600 hover:text-blue-700">Prompt Library Version</a>            <a href="/glossary/baseline-freeze/" class="text-blue-600 hover:text-blue-700">Baseline Freeze</a>            <a href="/glossary/prompt-drift/" class="text-blue-600 hover:text-blue-700">Prompt Drift</a>            <a href="/glossary/prompt-cluster/" class="text-blue-600 hover:text-blue-700">Prompt Cluster</a>
+          </div>
+          <p class="mt-4 text-sm text-gray-500">Browse the <a href="/glossary/category/measurement/" class="text-blue-600 hover:text-blue-700">Measurement</a> category, or the full <a href="/glossary/" class="text-blue-600 hover:text-blue-700">glossary</a>.</p>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

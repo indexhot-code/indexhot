@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Review Corpus Behind an Answer — IndexHot</title>
+  <meta name="description" content="Answers about whether a product is any good are assembled from review sites and threads: what they contribute, and why a thin corpus caps the ceiling." />
+  <link rel="canonical" href="https://indexhot.com/blog/review-corpus-in-answers/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Review Corpus Behind an Answer — IndexHot" />
+  <meta property="og:description" content="Answers about whether a product is any good are assembled from review sites and threads: what they contribute, and why a thin corpus caps the ceiling." />
+  <meta property="og:url" content="https://indexhot.com/blog/review-corpus-in-answers/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Review Corpus Behind an Answer — IndexHot" />
+  <meta name="twitter:description" content="Answers about whether a product is any good are assembled from review sites and threads: what they contribute, and why a thin corpus caps the ceiling." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "The Review Corpus Behind an Answer",
+      "url": "https://indexhot.com/blog/review-corpus-in-answers/",
+      "description": "Answers about whether a product is any good are assembled from review sites and threads: what they contribute, and why a thin corpus caps the ceiling.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "The Review Corpus Behind an Answer",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do review sites affect AI answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, substantially for recommendation-shaped questions, because they supply experience distribution and dated specifics that vendor pages cannot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many reviews are enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enough to cover the claims you want repeated. Four claims usually need reviews that discuss each of them several times, which is typically dozens rather than hundreds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are incentivised reviews a problem?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are usually against platform terms and they weaken the corpus: similar wording across reviewers is discounted, and the discount applies to the whole set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about negative reviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep them and respond specifically. A resolved complaint is a stronger passage than an absent one, and a corpus with no criticism reads as marketing copy."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            The Review Corpus Behind an Answer
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-10">December 10, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>Ask a model whether a product is any good and it will draw on review sites far more than on the product page. The corpus, not the copy, sets the ceiling.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">A recommendation question has a shape: what is it, who is it for, what do people say about it, what are the alternatives. Three of those four parts are answered from third-party pages. Your own site supplies the first and part of the second, which means the ceiling on a recommendation answer is set somewhere you do not control.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What a review corpus supplies</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Three things a product page structurally cannot. Distribution of experience: the same complaint from eleven customers is a pattern, and a pattern is what a summariser reports. Specificity about use: an accountant describing month-end close is more retrievable than a feature list. And recency: reviews carry dates, so the model can prefer the last eight months without you asserting anything.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Why a thin corpus caps the ceiling</h2>
+<p class="text-gray-600 leading-relaxed mb-4">With four reviews, there is nothing to summarise and nothing to weigh, so the answer hedges (&ldquo;some users report&rdquo;) or defers to whichever competitor has a denser corpus. Volume is not the point; coverage is. Twenty reviews that all describe onboarding give one fact. Twenty that describe onboarding, migration, support and pricing give four.</p>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">Ask which four claims you want repeated about you, then check whether the corpus contains evidence for each. Usually two are missing entirely.</p></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What a team can legitimately do</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Ask every customer at the same moment in the lifecycle, so the corpus has comparable experiences rather than a bias toward the delighted and the furious.</li><li>Respond to negative reviews with the specific fix. A resolved complaint is a better passage than an absent one.</li><li>Never script, incentivise or bulk-buy reviews. Homogeneous text is discounted, and the discount is applied to the whole corpus.</li><li>Make the review ask part of onboarding rather than a campaign, because campaigns produce clusters of dates that read as campaigns.</li></ul>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Measuring it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Take the prompts where you are mentioned but not recommended, and read the sources. If review pages dominate and yours are thin, the fix is the corpus, not the copy. If review pages dominate and yours are dense, the problem is elsewhere &mdash; probably that the reviews describe a different buyer than the one asking.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do review sites affect AI answers?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, substantially for recommendation-shaped questions, because they supply experience distribution and dated specifics that vendor pages cannot.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many reviews are enough?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Enough to cover the claims you want repeated. Four claims usually need reviews that discuss each of them several times, which is typically dozens rather than hundreds.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Are incentivised reviews a problem?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">They are usually against platform terms and they weaken the corpus: similar wording across reviewers is discounted, and the discount applies to the whole set.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What about negative reviews?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Keep them and respond specifically. A resolved complaint is a stronger passage than an absent one, and a corpus with no criticism reads as marketing copy.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/community-sources/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Community sources</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Forums, reviews and threads.</span>
+            </a>
+            <a href="/glossary/review-corpus/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Review corpus</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The definition.</span>
+            </a>
+            <a href="/blog/do-ai-answers-cite-reviews/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Do answers cite reviews?</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">What the evidence shows.</span>
+            </a>
+            <a href="/answers/community-and-forums/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Community answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve direct answers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/review-corpus/" class="text-blue-600 hover:text-blue-700">Review Corpus</a>
+            <a href="/glossary/third-party-corpus/" class="text-blue-600 hover:text-blue-700">Third-Party Corpus</a>
+            <a href="/glossary/absorption-rate/" class="text-blue-600 hover:text-blue-700">Absorption Rate</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
