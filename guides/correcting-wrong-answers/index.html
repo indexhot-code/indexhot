@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When Answers Are Wrong: A Correction Protocol — IndexHot</title>
+  <meta name="description" content="Four error types, one diagnosis step, and where each correction has to live. A protocol for fixing what AI answers say about you, with a realistic window." />
+  <link rel="canonical" href="https://indexhot.com/guides/correcting-wrong-answers/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="When Answers Are Wrong: A Correction Protocol — IndexHot" />
+  <meta property="og:description" content="Four error types, one diagnosis step, and where each correction has to live. A protocol for fixing what AI answers say about you, with a realistic window." />
+  <meta property="og:url" content="https://indexhot.com/guides/correcting-wrong-answers/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When Answers Are Wrong: A Correction Protocol — IndexHot" />
+  <meta name="twitter:description" content="Four error types, one diagnosis step, and where each correction has to live. A protocol for fixing what AI answers say about you, with a realistic window." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "When Answers Are Wrong: A Correction Protocol",
+      "url": "https://indexhot.com/guides/correcting-wrong-answers/",
+      "description": "Four error types, one diagnosis step, and where each correction has to live. A protocol for fixing what AI answers say about you, with a realistic window.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Guide",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "When Answers Are Wrong",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does the AI answer say something wrong about my company?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually because a page somewhere states it, and that page was retrieved. Find the earliest page carrying the wrong sentence before changing anything on your own site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long until a correction shows up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weeks rather than days, and longer where the wrong fact has many copies. Retrieval caches and recrawl schedules are outside your control, so recheck monthly rather than daily."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I publish a page correcting the AI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It adds another source discussing the wrong claim. Publish the right fact clearly, with provenance, and correct the sources that carry the wrong one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the answer invents a detail nobody published?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is a coverage problem. Supply the fact, or state explicitly that it is undisclosed and why. A vacuum gets filled either way."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do corrections work on review sites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often, if the request is factual and specific and goes through the platform&rsquo;s dispute route. Commercial disagreements are usually declined, and should not be filed as factual errors."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; correction</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            When Answers Are Wrong: A Correction Protocol
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-11">December 11, 2026</time> &middot; 10 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A wrong answer is not one problem but four: a stale fact, a confused entity, a misattributed claim or an invented detail. Each has a different fix, and most teams start with the wrong one.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#four-types" class="hover:text-blue-600">The four error types</a></li>
+            <li><a href="#diagnose" class="hover:text-blue-600">Diagnose before fixing</a></li>
+            <li><a href="#stale" class="hover:text-blue-600">Stale facts: correct the copies, not the original</a></li>
+            <li><a href="#confusion" class="hover:text-blue-600">Entity confusion: disambiguate, do not argue</a></li>
+            <li><a href="#attribution" class="hover:text-blue-600">Attribution errors: publish the origin</a></li>
+            <li><a href="#invented" class="hover:text-blue-600">Invented detail: fill the gap before it is filled for you</a></li>
+            <li><a href="#where" class="hover:text-blue-600">Where a correction has to live</a></li>
+            <li><a href="#window" class="hover:text-blue-600">The correction window</a></li>
+            <li><a href="#not-to-do" class="hover:text-blue-600">What not to do</a></li>
+            <li><a href="#log" class="hover:text-blue-600">The log that makes it a programme</a></li>
+          </ol>
+        </nav>
+
+        <section id="four-types" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The four error types</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Almost every wrong statement in an answer falls into one of four buckets. A stale fact: true once, superseded since. Entity confusion: the statement is about a company with a similar name. Attribution error: a real fact about your category, credited to a competitor or to nobody. Invented detail: a specific number or feature that nobody published.</p><p class="text-gray-600 leading-relaxed mb-4">The type decides the fix, and the fixes are not interchangeable. Teams that skip classification end up rewriting a page to solve what was actually a wrong address in a directory.</p>
+        </section>
+
+        <section id="diagnose" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Diagnose before fixing</h2>
+<p class="text-gray-600 leading-relaxed mb-4">For each wrong answer, record four things: the prompt, the sentence, the source the answer cited if any, and the earliest page that states the same wrong thing. The fourth is the one that matters. Models repeat what they retrieve, so the wrong sentence almost always exists somewhere, and it is usually not on your site.</p><p class="text-gray-600 leading-relaxed mb-4">A quick test separates invention from repetition: search the exact wrong phrasing. If it appears on a page, the task is correction. If it appears nowhere, the model composed it, and the task is to publish the correct fact in a form that is easy to repeat.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">An error with a source is a data problem. An error without a source is a coverage problem. They need different owners and different timelines.</p></div>
+        </section>
+
+        <section id="stale" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Stale facts: correct the copies, not the original</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Price changes, discontinued products, renamed tiers, closed offices. The original page is usually already right; the copies are wrong. Directories, review sites, partner pages, old press releases and forum threads all carry the previous version, and any of them can be the one that gets retrieved.</p><p class="text-gray-600 leading-relaxed mb-4">Work from a list of the pages that state the fact, not from your own site. Correct your page last, because it is the one most likely to be accurate already, and because a correction campaign that starts at home produces no visible change.</p>
+        </section>
+
+        <section id="confusion" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Entity confusion: disambiguate, do not argue</h2>
+<p class="text-gray-600 leading-relaxed mb-4">If the answer describes a similarly named company, no amount of content about your own strengths will fix it. The problem is that two entities share a label, and the fix is to make the distinction machine-readable: legal name, founding year, headquarters, category and a one-sentence differentiator, stated identically everywhere.</p><p class="text-gray-600 leading-relaxed mb-4">Add the disambiguation to your own about page as a plain sentence, not a disclaimer, and make sure the same distinguishing facts appear on the pages that already discuss both companies. Statements like &ldquo;not affiliated with&rdquo; on your site do less than a consistent factual difference repeated in the places the confusion is being drawn from.</p>
+        </section>
+
+        <section id="attribution" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Attribution errors: publish the origin</h2>
+<p class="text-gray-600 leading-relaxed mb-4">When a fact you established is credited to someone else, the reason is usually that your page states the fact without owning it: no date, no method, no name attached. A benchmark described as &ldquo;industry data shows&rdquo; has no author to credit, so the summariser credits whoever repeats it most clearly.</p><p class="text-gray-600 leading-relaxed mb-4">Fix by attaching provenance: the method, the sample, the period, the organisation. This is the one error type where improving your own page is the whole answer, because the missing element is ownership rather than accuracy.</p>
+        </section>
+
+        <section id="invented" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Invented detail: fill the gap before it is filled for you</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A model that is asked for a specific number and cannot find one will sometimes produce a plausible one. The remedy is not denial; it is supply. Publishing the number &mdash; or explicitly stating that it is not disclosed and why &mdash; removes the vacuum the invention filled.</p><p class="text-gray-600 leading-relaxed mb-4">This is also why &ldquo;contact us for pricing&rdquo; produces confident wrong prices. An answer that needs a range will use the range it can find, and the one it can find belongs to a competitor.</p>
+        </section>
+
+        <section id="where" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where a correction has to live</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A correction published only on your site fixes the copy you control and nothing else. If the retrieved source is a directory, a review site or a thread, the correction has to be requested there, in the form that platform accepts, or it will not enter the corpus at all.</p><p class="text-gray-600 leading-relaxed mb-4">The practical rule: one correction per source, each with a date, and a note of what was requested. Most platforms respond; some do not. The log is what stops the same request being sent three times by three people.</p>
+        </section>
+
+        <section id="window" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The correction window</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Corrections do not appear in answers on the day they are made. Retrieval caches, models are versioned, and pages are recrawled on schedules you do not control. A window of several weeks is normal for a source fix to show up, and longer for a fact that has accumulated many copies.</p><p class="text-gray-600 leading-relaxed mb-4">Set expectations accordingly and re-run the same prompts on a fixed date rather than checking daily. Daily checking produces anxiety; monthly checking produces a trend.</p><p class="text-gray-600 leading-relaxed mb-4">Track the window itself as a number: days between correction and first clean answer, per error type. Over a year that figure tells you which sources are worth the effort, and it is far more useful in a budget conversation than an assurance that these things take time.</p>
+        </section>
+
+        <section id="not-to-do" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What not to do</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Do not publish a page arguing that an answer is wrong. It adds a source that discusses the wrong claim, which is the opposite of what you need. Do not spam correction requests to the same platform. Do not delete and republish the page that carries the right fact &mdash; you reset whatever authority it had.</p><p class="text-gray-600 leading-relaxed mb-4">And do not treat a single wrong answer as a crisis. Answers vary by phrasing and by run; the question is whether the error is systematic. Test three phrasings before concluding anything.</p>
+        </section>
+
+        <section id="log" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The log that makes it a programme</h2>
+<p class="text-gray-600 leading-relaxed mb-4">One row per error: date, prompt, wrong sentence, type, source, action, owner, recheck date. Six months of that table tells you which sources actually respond, which error types recur, and whether the same stale fact keeps coming back through a channel you have not fixed.</p><p class="text-gray-600 leading-relaxed mb-4">It also gives you the only credible report on this work: errors closed, not pages written.</p><p class="text-gray-600 leading-relaxed mb-4">Keep the table in the same place as the prompt runs. When someone asks whether the programme is working, the answer is a count of open errors falling and a count of new ones appearing &mdash; and if new ones keep appearing faster than old ones close, the problem is upstream in the records, not in the correction process.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Why does the AI answer say something wrong about my company?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Usually because a page somewhere states it, and that page was retrieved. Find the earliest page carrying the wrong sentence before changing anything on your own site.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How long until a correction shows up?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Weeks rather than days, and longer where the wrong fact has many copies. Retrieval caches and recrawl schedules are outside your control, so recheck monthly rather than daily.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should I publish a page correcting the AI?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. It adds another source discussing the wrong claim. Publish the right fact clearly, with provenance, and correct the sources that carry the wrong one.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What if the answer invents a detail nobody published?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">That is a coverage problem. Supply the fact, or state explicitly that it is undisclosed and why. A vacuum gets filled either way.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do corrections work on review sites?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Often, if the request is factual and specific and goes through the platform&rsquo;s dispute route. Commercial disagreements are usually declined, and should not be filed as factual errors.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/examples/correcting-a-wrong-answer/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">A worked correction</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Four weeks, one stale price.</span>
+            </a>
+            <a href="/blog/fix-it-once/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Fix it once</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why site-only corrections fail.</span>
+            </a>
+            <a href="/guides/entity-building-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Entity playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Consistency as prevention.</span>
+            </a>
+            <a href="/answers/community-and-forums/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Community answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Threads and reviews.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/answer-error-type/" class="text-blue-600 hover:text-blue-700">Answer Error Type</a>
+            <a href="/glossary/correction-window/" class="text-blue-600 hover:text-blue-700">Correction Window</a>
+            <a href="/glossary/stale-fact/" class="text-blue-600 hover:text-blue-700">Stale Fact</a>
+            <a href="/glossary/attribution-error/" class="text-blue-600 hover:text-blue-700">Attribution Error</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

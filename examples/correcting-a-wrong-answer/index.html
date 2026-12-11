@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worked example: correcting a stale price that answers kept quoting — IndexHot</title>
+  <meta name="description" content="One discontinued price, four copies, and a four-week correction. What was fixed in which order, and why the site changed last." />
+  <link rel="canonical" href="https://indexhot.com/examples/correcting-a-wrong-answer/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Worked example: correcting a stale price that answers kept quoting — IndexHot" />
+  <meta property="og:description" content="One discontinued price, four copies, and a four-week correction. What was fixed in which order, and why the site changed last." />
+  <meta property="og:url" content="https://indexhot.com/examples/correcting-a-wrong-answer/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Worked example: correcting a stale price that answers kept quoting — IndexHot" />
+  <meta name="twitter:description" content="One discontinued price, four copies, and a four-week correction. What was fixed in which order, and why the site changed last." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Worked example: correcting a stale price that answers kept quoting",
+      "url": "https://indexhot.com/examples/correcting-a-wrong-answer/",
+      "description": "One discontinued price, four copies, and a four-week correction. What was fixed in which order, and why the site changed last.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "examples",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://indexhot.com/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Correcting a wrong answer",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should I fix first when an AI answer quotes an old price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Find every page that states the old price and fix them in order of which the answer cites. Your own page is usually already correct and is the last thing to touch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long did this correction take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four weeks for most prompts to return the current range, and about three hours of work. The two prompts citing an unresponsive partner page took longer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should the old price be deleted from the site entirely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Keep the history internally, remove or redirect the public copy, and put an effective date on the current figure so the next copy carries a date too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a partner refuses to update?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Publish the correct figure prominently and with provenance, and accept that their page will keep supplying the old one. Track it as an open source rather than declaring the job done."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/examples/" class="hover:text-blue-600">Examples</a>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Worked example</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Correcting a stale price that answers kept quoting
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-11">December 11, 2026</time> &middot; 5 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>Seven of ten pricing prompts returned a range that had been wrong for ten months. The pricing page was already correct. Here is the order that actually worked.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#the-answer" class="hover:text-blue-600">The answer, and what was wrong with it</a></li>
+            <li><a href="#diagnosis" class="hover:text-blue-600">Diagnosis before repair</a></li>
+            <li><a href="#order" class="hover:text-blue-600">The order of work</a></li>
+            <li><a href="#weeks" class="hover:text-blue-600">What happened over four weeks</a></li>
+            <li><a href="#take" class="hover:text-blue-600">What to take from it</a></li>
+          </ol>
+        </nav>
+
+        <section id="the-answer" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The answer, and what was wrong with it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A services business tested ten pricing prompts. In seven of them the answer gave a range that was roughly half its current price, and in two it named a tier that had been withdrawn the previous year. Both statements were true in 2024. Neither was true in December 2026.</p><p class="text-gray-600 leading-relaxed mb-4">The instinct was to check the pricing page. The pricing page was correct, and had been for ten months. That single observation reframed the job: the site was not the source, so editing it would change nothing.</p>
+        </section>
+
+        <section id="diagnosis" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Diagnosis before repair</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Searching the exact quoted range in quotation marks returned five pages. Two were directories with a stale &ldquo;pricing&rdquo; field, one was a partner page that had replicated an old table, one was an aggregator that had scraped the partner page, and one was a 2024 conference slide deck still hosted on the company&rsquo;s own domain.</p><p class="text-gray-600 leading-relaxed mb-4">The classification was clear and it was not &ldquo;our content is bad&rdquo;. It was a stale fact with five copies, four of which the company did not control, and one of which it did &mdash; a slide deck nobody had thought of as a source.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">The site was the fifth copy, not the first. Correcting it first would have produced a clean page and no change in the answers, which is how most correction programmes lose their first month.</p></div>
+        </section>
+
+        <section id="order" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The order of work</h2>
+<p class="text-gray-600 leading-relaxed mb-4"><strong>Day one:</strong> correct the two directory fields, each through the platform&rsquo;s factual dispute route, with the field name, the current value, the correct value and a link to the pricing page. Two short forms, ten minutes each.</p><p class="text-gray-600 leading-relaxed mb-4"><strong>Day two:</strong> email the partner, quoting the paragraph, the correct range and the date it changed. No argument, no request for a favour &mdash; the partner was publishing a number that had been right when they copied it.</p><p class="text-gray-600 leading-relaxed mb-4"><strong>Day three:</strong> remove the 2024 deck from the public server and redirect the URL to the current pricing page, keeping the file in an archive.</p><p class="text-gray-600 leading-relaxed mb-4"><strong>Day four:</strong> add a dated line to the pricing page &mdash; the effective date of the current range &mdash; so that any future copy carries a date with the number and a reader can see whether it is current.</p><p class="text-gray-600 leading-relaxed mb-4">The aggregator was left alone. It had scraped the partner page and would re-scrape once the partner changed; filing a request there would have been a fourth queue for the same fact.</p>
+        </section>
+
+        <section id="weeks" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What happened over four weeks</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Week one: nothing. Week two: the directory fields were updated and the partner replied asking for the correct table. Week three: two of the ten prompts returned the current range. Week four: six did, and the withdrawn tier had disappeared from all ten.</p><p class="text-gray-600 leading-relaxed mb-4">Two prompts still returned the old range. Both cited the partner page, which had not yet republished. That is the normal shape of a correction: it arrives source by source, and the count of clean prompts is a better progress measure than any single answer.</p><p class="text-gray-600 leading-relaxed mb-4">Total effort: about three hours across four days, plus a monthly recheck for the next quarter.</p>
+        </section>
+
+        <section id="take" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What to take from it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Classify before repairing. A price is rarely wrong on the page that owns the price; it is wrong in the copies, and the copies are what get retrieved.</p><p class="text-gray-600 leading-relaxed mb-4">Count sources, not pages. Four of the five copies were outside the company, and one of them was a file the company had published and forgotten.</p><p class="text-gray-600 leading-relaxed mb-4">Give the number a date. A range with an effective date is harder to quote as though it were timeless, and it makes the next correction easier to argue for.</p><p class="text-gray-600 leading-relaxed mb-4">Expect weeks, and recheck on a schedule. Daily checking would have produced a conclusion in week one that the whole thing had failed.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What should I fix first when an AI answer quotes an old price?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Find every page that states the old price and fix them in order of which the answer cites. Your own page is usually already correct and is the last thing to touch.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How long did this correction take?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Four weeks for most prompts to return the current range, and about three hours of work. The two prompts citing an unresponsive partner page took longer.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should the old price be deleted from the site entirely?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. Keep the history internally, remove or redirect the public copy, and put an effective date on the current figure so the next copy carries a date too.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What if a partner refuses to update?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Publish the correct figure prominently and with provenance, and accept that their page will keep supplying the old one. Track it as an open source rather than declaring the job done.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/correcting-wrong-answers/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Correction protocol</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The four error types and their fixes.</span>
+            </a>
+            <a href="/blog/fix-it-once/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Fix it once</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why site-only corrections fail.</span>
+            </a>
+            <a href="/glossary/correction-window/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Correction window</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Weeks, not days.</span>
+            </a>
+            <a href="/answers/community-and-forums/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Community answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Threads and reviews.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/stale-fact/" class="text-blue-600 hover:text-blue-700">Stale Fact</a>
+            <a href="/glossary/answer-error-type/" class="text-blue-600 hover:text-blue-700">Answer Error Type</a>
+            <a href="/glossary/correction-window/" class="text-blue-600 hover:text-blue-700">Correction Window</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

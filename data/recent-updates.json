@@ -1,10 +1,74 @@
 [
   {
+    "date": "2026-12-11",
+    "kind": "Guide",
+    "title": "Local Answers: Why \u201cNear Me\u201d Questions Are Won Differently",
+    "path": "/guides/local-answers/",
+    "note": "three records, hours, service areas, per-locality measurement",
+    "order": 26
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "Guide",
+    "title": "When Answers Are Wrong: A Correction Protocol",
+    "path": "/guides/correcting-wrong-answers/",
+    "note": "four error types, diagnosis first, where corrections live",
+    "order": 25
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "Answers",
+    "title": "Local Answers: 12 direct answers",
+    "path": "/answers/local-answers/",
+    "note": "near-me visibility, hours and service areas",
+    "order": 24
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "Example",
+    "title": "Correcting a stale price that answers kept quoting",
+    "path": "/examples/correcting-a-wrong-answer/",
+    "note": "five copies, four off-site, four weeks",
+    "order": 23
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "Blog",
+    "title": "Opening Hours Are a Retrieval Problem",
+    "path": "/blog/hours-are-a-retrieval-problem/",
+    "note": "the fact that changes weekly and gets quoted verbatim",
+    "order": 22
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "Glossary",
+    "title": "Local Entity, Stale Fact, Correction Window and five more",
+    "path": "/glossary/",
+    "note": "eight definitions added to the glossary",
+    "order": 21
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "Blog",
+    "title": "Near Me Is a Prompt, Not a Page",
+    "path": "/blog/near-me-prompts/",
+    "note": "three shapes of local question, three candidate sets",
+    "order": 20
+  },
+  {
+    "date": "2026-12-11",
+    "kind": "Blog",
+    "title": "Fix It Once: Why Site-Only Corrections Fail",
+    "path": "/blog/fix-it-once/",
+    "note": "the wrong sentence usually lives elsewhere",
+    "order": 19
+  },
+  {
     "date": "2026-12-10",
     "kind": "Guide",
     "title": "Community Sources: Why Answers Cite Forums, Reviews and Threads",
     "path": "/guides/community-sources/",
-    "note": "what threads contribute, what is legitimate, how to measure it",
+    "note": "what threads contribute, and how to measure it",
     "order": 18
   },
   {
@@ -12,64 +76,8 @@
     "kind": "Guide",
     "title": "Prompt Library Governance: Versioning, Drift and Retirement",
     "path": "/guides/prompt-library-governance/",
-    "note": "the version pair, the drift budget, retirement on a rule",
+    "note": "the version pair and the drift budget",
     "order": 17
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Answers",
-    "title": "Community and Forums: 12 direct answers",
-    "path": "/answers/community-and-forums/",
-    "note": "threads, reviews and what brands may legitimately do",
-    "order": 16
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Template",
-    "title": "Community Source Audit: A Six-Column Worksheet",
-    "path": "/templates/community-source-audit/",
-    "note": "the claim, the accuracy flag, one action per row",
-    "order": 15
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Blog",
-    "title": "Retiring a Page: When a URL Has Done Its Job",
-    "path": "/blog/retiring-a-page/",
-    "note": "four conditions, redirect rather than delete",
-    "order": 14
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Glossary",
-    "title": "Community Source, Review Corpus, Drift Budget and five more",
-    "path": "/glossary/",
-    "note": "eight definitions added to the glossary",
-    "order": 13
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Blog",
-    "title": "Reddit Is Not a Channel: Reading Community Sources Correctly",
-    "path": "/blog/reddit-is-not-a-channel/",
-    "note": "why seeded threads fail on mechanism",
-    "order": 12
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Blog",
-    "title": "The Review Corpus Behind an Answer",
-    "path": "/blog/review-corpus-in-answers/",
-    "note": "coverage, not star averages, sets the ceiling",
-    "order": 11
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Blog",
-    "title": "Versioning a Prompt Library Without Freezing It",
-    "path": "/blog/versioning-a-prompt-library/",
-    "note": "cheap edits, expensive edits, one window a quarter",
-    "order": 10
   },
   {
     "date": "2026-12-09",
@@ -78,21 +86,5 @@
     "path": "/guides/ai-referral-traffic/",
     "note": "direct-traffic proxy, four signals",
     "order": 9
-  },
-  {
-    "date": "2026-12-09",
-    "kind": "Guide",
-    "title": "Commissioning a Visibility Programme: Scope, Pilot, Exit",
-    "path": "/guides/commissioning-a-visibility-programme/",
-    "note": "what is being sold, checkable scope",
-    "order": 8
-  },
-  {
-    "date": "2026-12-07",
-    "kind": "Guide",
-    "title": "Measuring With Imperfect Data: Small Samples, Stated Error",
-    "path": "/guides/measuring-with-imperfect-data/",
-    "note": "what twenty prompts support, four proxies",
-    "order": 3
   }
 ]

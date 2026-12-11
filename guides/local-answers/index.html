@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Answers: Why &amp;ldquo;Near Me&amp;rdquo; Questions Are Won Differently — IndexHot</title>
+  <meta name="description" content="Local AI answers are built from three records, not one page: the entity record, reviews and a location page. What to fix first and how to measure it." />
+  <link rel="canonical" href="https://indexhot.com/guides/local-answers/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Local Answers: Why &amp;ldquo;Near Me&amp;rdquo; Questions Are Won Differently — IndexHot" />
+  <meta property="og:description" content="Local AI answers are built from three records, not one page: the entity record, reviews and a location page. What to fix first and how to measure it." />
+  <meta property="og:url" content="https://indexhot.com/guides/local-answers/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Local Answers: Why &amp;ldquo;Near Me&amp;rdquo; Questions Are Won Differently — IndexHot" />
+  <meta name="twitter:description" content="Local AI answers are built from three records, not one page: the entity record, reviews and a location page. What to fix first and how to measure it." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Local Answers: Why &ldquo;Near Me&rdquo; Questions Are Won Differently",
+      "url": "https://indexhot.com/guides/local-answers/",
+      "description": "Local AI answers are built from three records, not one page: the entity record, reviews and a location page. What to fix first and how to measure it.",
+      "datePublished": "2026-12-11",
+      "dateModified": "2026-12-11",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Guide",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Local Answers",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do location pages still work for AI answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One page per real location, with facts that differ, does. Forty pages with swapped town names do not: they give a summariser nothing to distinguish and read as one page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my business missing from &ldquo;near me&rdquo; answers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most often a category or address mismatch in the entity record, not a content problem. Check the category, the hours and whether the location is listed at all before rewriting anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do reviews have to mention the location?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It helps. A review describing a specific job, response time or visit is a local fact a summariser can use; a hundred generic five-star lines are not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many localities can I track?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three is enough to start and ten is a practical ceiling for manual work. Beyond that the prompt set grows faster than anyone can code it consistently."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does local work help national visibility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Marginally, through the entity record and reviews. The candidate set for a national question is different, and the two programmes should be measured separately."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; local</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Local Answers: Why &ldquo;Near Me&rdquo; Questions Are Won Differently
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-11">December 11, 2026</time> &middot; 10 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A &ldquo;near me&rdquo; answer draws its candidates from a geographic universe and decides between them on operational facts: hours, distance, category, service area. That makes local visibility a records problem before it is a content problem.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#what-it-is" class="hover:text-blue-600">What a local answer actually is</a></li>
+            <li><a href="#where-location" class="hover:text-blue-600">Where the location comes from</a></li>
+            <li><a href="#three-records" class="hover:text-blue-600">The three records that decide it</a></li>
+            <li><a href="#hours" class="hover:text-blue-600">Hours and holidays are a retrieval problem</a></li>
+            <li><a href="#service-area" class="hover:text-blue-600">Service area versus address</a></li>
+            <li><a href="#reviews" class="hover:text-blue-600">Reviews carry location, and answers read it</a></li>
+            <li><a href="#not-transfer" class="hover:text-blue-600">What does not transfer from national work</a></li>
+            <li><a href="#measuring" class="hover:text-blue-600">Measuring local visibility</a></li>
+            <li><a href="#multi-location" class="hover:text-blue-600">Multi-location governance</a></li>
+            <li><a href="#first-month" class="hover:text-blue-600">A first month, in order</a></li>
+          </ol>
+        </nav>
+
+        <section id="what-it-is" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What a local answer actually is</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A local answer is a response where the question implies a place: &ldquo;best accountant near me&rdquo;, &ldquo;who fixes commercial ovens in Leeds&rdquo;, &ldquo;is there a late-night pharmacy open&rdquo;. The answer names a small number of businesses and usually states one distinguishing fact about each &mdash; hours, distance, a service, a price band.</p><p class="text-gray-600 leading-relaxed mb-4">Two things make these answers different from every other kind. The candidate set is drawn from a geographic universe rather than the open web, and the deciding facts are operational rather than editorial. Nobody wins a &ldquo;near me&rdquo; answer with a better essay.</p>
+        </section>
+
+        <section id="where-location" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where the location comes from</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Location arrives from three places, and they are not interchangeable. The device or account, which is the most common and the most granular. The phrasing itself, when a town or district is named. And the inference from context, such as a question about council permits in a city mentioned two turns earlier.</p><p class="text-gray-600 leading-relaxed mb-4">This matters because your visibility is not one number. It is a number per locality, and the locality you tested from may not be the one your customer asks from. A brand that looks invisible in a national test can be the default answer in the two districts where it actually operates.</p>
+        </section>
+
+        <section id="three-records" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The three records that decide it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A local answer is assembled from three records: the entity record (name, address, hours, category, phone), the review record (volume, recency, and what reviewers describe), and the site record (does a page exist that states the service, the area and the constraint). When any of the three disagrees with the others, the answer hedges or drops the business.</p><p class="text-gray-600 leading-relaxed mb-4">The entity record is the one most often neglected, because it lives outside the marketing site and nobody owns it. It is also the one that fails loudest: a wrong closing time is quoted verbatim, and a category that says &ldquo;consultant&rdquo; when you are an &ldquo;accountancy practice&rdquo; removes you from the candidate set entirely.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">Before writing a single page, check the three records for one location. In most multi-location businesses at least one is wrong, and it is usually the hours.</p></div>
+        </section>
+
+        <section id="hours" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Hours and holidays are a retrieval problem</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Opening hours are the highest-frequency operational fact in local answers and the most volatile. They change at holidays, they differ by location, and they are stored in several places that update at different speeds: the entity record, the site footer, a location page, and any directory that mirrors them.</p><p class="text-gray-600 leading-relaxed mb-4">The practical fix is one authoritative page per location that states regular hours, exceptions with dates, and the timezone, followed by corrections everywhere that mirrors it. A single &ldquo;hours may vary on public holidays&rdquo; sentence is worse than nothing, because it gives a summariser permission to guess.</p>
+        </section>
+
+        <section id="service-area" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Service area versus address</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A business with a shopfront and a business with a van have different problems. The shopfront is competing for proximity: how close, how open, how busy. The service business is competing for coverage: which areas are stated, whether travel is included, and what the minimum job is.</p><p class="text-gray-600 leading-relaxed mb-4">For service businesses, the answer usually needs a sentence that resolves a boundary &mdash; &ldquo;covers within thirty miles of the depot, call-out included&rdquo;. Pages that list forty suburb names without stating a radius or a minimum tend to be skipped, because they answer the geography question without answering the feasibility question.</p>
+        </section>
+
+        <section id="reviews" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Reviews carry location, and answers read it</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A review that says &ldquo;came out same day to fix the boiler&rdquo; is a local fact. A hundred reviews that say &ldquo;great service&rdquo; are not. Answer engines assembling a local recommendation look for exactly the specifics that make one business describable: response time, punctuality, whether the quoted price held.</p><p class="text-gray-600 leading-relaxed mb-4">That produces an unusual instruction: ask for the specific, not the positive. A review corpus that describes jobs is more useful than one that describes satisfaction, and it is also more resistant to the homogeneity that gets discounted.</p>
+        </section>
+
+        <section id="not-transfer" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What does not transfer from national work</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Three habits fail. National prompt sets: a cluster written for the whole country will miss the local phrasings entirely. On-site optimisation alone: the entity record is not on your site. And city landing pages: forty pages with swapped town names give a retrieval system no distinguishing fact and read, correctly, as one page.</p><p class="text-gray-600 leading-relaxed mb-4">What does transfer is the measurement discipline. A fixed prompt set, a fixed locality, coded the same way each month, is the only way to know whether the local work moved anything.</p><p class="text-gray-600 leading-relaxed mb-4">There is a second-order effect worth noting: the record fixes that make local answers better also make national answers less hedged, because they remove contradictions elsewhere in the corpus. It is not a strategy, but it is a free side effect.</p>
+        </section>
+
+        <section id="measuring" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Measuring local visibility</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Pick three localities that matter commercially, and for each one write ten prompts that a resident would actually type. Run them with location set explicitly, code presence and position, and record which sources the answer used. Do this from the same localities every month; a changing test location produces a changing baseline.</p><p class="text-gray-600 leading-relaxed mb-4">Report per locality rather than in aggregate. The interesting finding is almost always the spread: strong in two districts, absent in the third, which points at a record problem in one place rather than a content problem everywhere.</p>
+        </section>
+
+        <section id="multi-location" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Multi-location governance</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Above a handful of locations, the failure stops being content and becomes bookkeeping: hours that differ, services that exist in some branches, phone numbers that route to a call centre. One owner, one table, one update date per location, and a monthly check that the table matches the entity records.</p><p class="text-gray-600 leading-relaxed mb-4">The table is also the source for the location pages, which is the point. Generated from one governed table, forty pages differ in facts. Written by hand, forty pages differ in tone and agree on nothing.</p>
+        </section>
+
+        <section id="first-month" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">A first month, in order</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Week one: choose three localities and write ten prompts each, then run them to see the baseline. Week two: audit the three records for every location and fix the hours and categories first. Week three: write one page per location that states service, area, boundaries and hours, and link it from the main navigation rather than a footer. Week four: re-run the same prompts and note what changed.</p><p class="text-gray-600 leading-relaxed mb-4">Then stop and wait. Local answers move slowly, and most of the early movement comes from the record fixes rather than the pages. Measuring again in week four is not to prove success; it is to confirm the baseline is stable enough to compare against next quarter.</p><p class="text-gray-600 leading-relaxed mb-4">If nothing has moved by week four, check whether the test locality is the one the business actually serves. A surprisingly common finding is that the prompts were run from an office address that no customer has ever searched from.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do location pages still work for AI answers?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">One page per real location, with facts that differ, does. Forty pages with swapped town names do not: they give a summariser nothing to distinguish and read as one page.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Why is my business missing from &ldquo;near me&rdquo; answers?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Most often a category or address mismatch in the entity record, not a content problem. Check the category, the hours and whether the location is listed at all before rewriting anything.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do reviews have to mention the location?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">It helps. A review describing a specific job, response time or visit is a local fact a summariser can use; a hundred generic five-star lines are not.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many localities can I track?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Three is enough to start and ten is a practical ceiling for manual work. Beyond that the prompt set grows faster than anyone can code it consistently.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Does local work help national visibility?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Marginally, through the entity record and reviews. The candidate set for a national question is different, and the two programmes should be measured separately.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/answers/local-answers/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Local answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve direct answers on near-me visibility.</span>
+            </a>
+            <a href="/guides/entity-building-playbook/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Entity playbook</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The record behind the answer.</span>
+            </a>
+            <a href="/guides/technical-readiness-for-ai-search/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Technical readiness</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Access before content.</span>
+            </a>
+            <a href="/blog/hours-are-a-retrieval-problem/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Hours are a retrieval problem</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The fact that changes weekly.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/local-answer/" class="text-blue-600 hover:text-blue-700">Local Answer</a>
+            <a href="/glossary/local-entity/" class="text-blue-600 hover:text-blue-700">Local Entity</a>
+            <a href="/glossary/proximity-bias/" class="text-blue-600 hover:text-blue-700">Proximity Bias</a>
+            <a href="/glossary/location-context/" class="text-blue-600 hover:text-blue-700">Location Context</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
