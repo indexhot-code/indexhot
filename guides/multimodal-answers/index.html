@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Images, Video and Files in AI Answers: What Actually Gets Read — IndexHot</title>
+  <meta name="description" content="Models read text around images: captions, alt text, transcripts and schema. What that means for diagrams, tables, video and PDFs, and an hour of audit." />
+  <link rel="canonical" href="https://indexhot.com/guides/multimodal-answers/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Images, Video and Files in AI Answers: What Actually Gets Read — IndexHot" />
+  <meta property="og:description" content="Models read text around images: captions, alt text, transcripts and schema. What that means for diagrams, tables, video and PDFs, and an hour of audit." />
+  <meta property="og:url" content="https://indexhot.com/guides/multimodal-answers/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Images, Video and Files in AI Answers: What Actually Gets Read — IndexHot" />
+  <meta name="twitter:description" content="Models read text around images: captions, alt text, transcripts and schema. What that means for diagrams, tables, video and PDFs, and an hour of audit." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Images, Video and Files in AI Answers: What Actually Gets Read",
+      "url": "https://indexhot.com/guides/multimodal-answers/",
+      "description": "Models read text around images: captions, alt text, transcripts and schema. What that means for diagrams, tables, video and PDFs, and an hour of audit.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Guide",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Images, Video and Files in AI Answers",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does AI search read images?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It reads the text around them: captions, alt text, filenames, schema and the paragraphs the image explains. Vision models can also describe images, so the picture must match the description."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do video transcripts help visibility?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, substantially. The transcript and chapter text are the retrievable layer of a video; a video whose transcript never says the relevant word is invisible for that question."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should a table be an image or HTML?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HTML. A table image can be viewed but the text cannot be chunked, quoted or dated like a table; put the HTML table on the page and use the image only as illustration if at all."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the single highest-value asset fix?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A description sentence per major diagram or table image, naming the entities and the comparison, so the surrounding passage matches the questions the image answers."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; assets</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Images, Video and Files in AI Answers: What Actually Gets Read
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-16">December 16, 2026</time> &middot; 10 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A model does not see your diagram; it reads the sentence beside it. The retrievable layer of any visual asset is text &mdash; captions, alt text, transcripts, chapter titles and table markup &mdash; and that is where the work is.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#what-read" class="hover:text-blue-600">What a model reads from an image</a></li>
+            <li><a href="#why-text" class="hover:text-blue-600">Why text still decides</a></li>
+            <li><a href="#transcripts" class="hover:text-blue-600">Transcripts are the retrievable part of a video</a></li>
+            <li><a href="#images-alt" class="hover:text-blue-600">Alt text and captions: what actually helps</a></li>
+            <li><a href="#diagrams" class="hover:text-blue-600">Diagrams: describe, do not only draw</a></li>
+            <li><a href="#files" class="hover:text-blue-600">PDFs and reports</a></li>
+            <li><a href="#schema-video" class="hover:text-blue-600">Structured data for video and images</a></li>
+            <li><a href="#where-used" class="hover:text-blue-600">Where visual assets show up in answers</a></li>
+            <li><a href="#audit" class="hover:text-blue-600">An hour of asset audit</a></li>
+            <li><a href="#limits" class="hover:text-blue-600">What not to do</a></li>
+          </ol>
+        </nav>
+
+        <section id="what-read" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What a model reads from an image</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Not the image. Almost always something a person wrote about it: the filename, the alt text, the caption, surrounding paragraphs, and any structured data that names or describes it. A diagram with an accurate caption is visible to a text-only retrieval system; the same diagram without one does not exist.</p><p class="text-gray-600 leading-relaxed mb-4">Videos are similar but richer. The retrievable layer is the transcript, the title, the description and the chapter text. A twelve-minute video whose transcript never says the word &ldquo;pricing&rdquo; is invisible to a question about pricing, however thoroughly the presenter covered it.</p>
+        </section>
+
+        <section id="why-text" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why text still decides</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Retrieval is largely lexical and passage-based. It pulls chunks of text, scores how directly they answer, and returns them to be written into the answer. An image or video enters the answer as a citation only when a text passage beside it or inside it describes what it shows.</p><p class="text-gray-600 leading-relaxed mb-4">That is why the most-cited visual assets are the ones that have been textually described. The description is not metadata to be written for machines; it is the content that gets retrieved, and the image is the illustration.</p><p class="text-gray-600 leading-relaxed mb-4">A useful test: delete the image from the page and read what remains. If the page still states what the image showed &mdash; the comparison, the number, the direction of the arrow &mdash; the asset is retrievable. If the page says only &ldquo;see figure below&rdquo;, the asset is decoration.</p>
+        </section>
+
+        <section id="transcripts" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Transcripts are the retrievable part of a video</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Publish a full transcript on the page or in the description, with sentence punctuation and without the speaker labels that make it unquotable. Keep it current: a transcript from a 2023 demo that quotes a withdrawn price is a stale fact with a timestamp.</p><p class="text-gray-600 leading-relaxed mb-4">Chapters are the Q&amp;A from the video itself, and they appear in answers more often than the full video page does, because a chapter title plus paragraphs is exactly one self-contained section.</p><p class="text-gray-600 leading-relaxed mb-4">Timestamps matter less than people expect. A summariser rarely needs to say &ldquo;at 4:12&rdquo;; it needs a passage it can attribute to the page. Short paragraphs under clear chapter headings, each one complete, do more for citation than a precise time index.</p>
+        </section>
+
+        <section id="images-alt" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Alt text and captions: what actually helps</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Alt text exists for accessibility first, and it should describe the image the way a competent colleague would. As retrieval content it does something specific: it names the entities in the image, so the surrounding passage can be matched to questions about those entities.</p><p class="text-gray-600 leading-relaxed mb-4">The most common failure is a caption that says &ldquo;Figure 1&rdquo;, and the second most common is alt text full of keywords nobody would speak. Describe the chart, name the comparison, state the number on the axis. If there is a table, put the table in HTML &mdash; a table image can be read by vision models, but not chunked or quoted by the rest of the stack.</p>
+        </section>
+
+        <section id="diagrams" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Diagrams: describe, do not only draw</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A diagram can be an excellent asset and a complete retrieval void. A pipeline drawn as an image should appear also as a numbered list using the same nouns as the diagram; a comparison drawn as a graphic should exist as an HTML table beside it.</p><p class="text-gray-600 leading-relaxed mb-4">The same content twice is not duplication. One is a picture and one is a quotable structure; the second is what the answer uses, and the first is what the reader shares.</p>
+        </section>
+
+        <section id="files" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">PDFs and reports</h2>
+<p class="text-gray-600 leading-relaxed mb-4">PDFs are retrieved, quoted and cited &mdash; a well-titled report with a clear abstract is fine at being a source. They are poor at being the only copy, because a PDF cannot provide an internal anchor, often lacks a text-friendly structure, and its numbers are hard to date unless the date is in the text.</p><p class="text-gray-600 leading-relaxed mb-4">Publish a web version of the summary with the key numbers and a link to the PDF. The web version is retrievable and quotable; the PDF is the artefact people keep, and the citation usually goes to the web page because the passage is there.</p>
+        </section>
+
+        <section id="schema-video" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Structured data for video and images</h2>
+<p class="text-gray-600 leading-relaxed mb-4">VideoObject with name, description, thumbnailUrl, uploadDate and duration (and transcript or caption URLs if available) makes a video eligible for richer surface treatments and gives the description a structured home. ImageObject and the relevant schema.org types do something similar for images.</p><p class="text-gray-600 leading-relaxed mb-4">The rule is that structured data cannot say something the page does not say. It is an annotation, not a second copy of the content, and mismatches are a trust signal in the wrong direction.</p>
+        </section>
+
+        <section id="where-used" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Where visual assets show up in answers</h2>
+<p class="text-gray-600 leading-relaxed mb-4">AI Overviews with images, multimodal assistants where images are part of the input, and product-type answers are where image citations are most visible. Perplexity-style citation lists generally cite a page rather than a specific figure.</p><p class="text-gray-600 leading-relaxed mb-4">The practical implication: do not optimise the image itself. Optimise the page the image sits on, and make sure the page states what the image means. That page is what gets cited whether the answer shows the image or not.</p><p class="text-gray-600 leading-relaxed mb-4">Product answers are a partial exception. Where a question concerns a physical object, image classification and product-structured data can put a specific image in front of the reader, so filenames, alt text and product schema should agree about what the object is. Even there, the text names the thing and the image shows it.</p>
+        </section>
+
+        <section id="audit" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">An hour of asset audit</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Take the ten pages that answers cite or should. For each: does it contain an image or video; does that asset have a caption that names what is shown; is there a transcript if it is video; is any table rendered as an image rather than markup; is the chart described in the text?</p><p class="text-gray-600 leading-relaxed mb-4">Fix in one pass &mdash; captions, transcripts, table markup, a sentence of description &mdash; and note what was missing. In most programmes the same three gaps recur on every page.</p>
+        </section>
+
+        <section id="limits" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What not to do</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Do not fill alt text with keywords: screen-reader users hear it and models trend toward gibberish. Do not publish image-only pages &mdash; the text is what answers can quote. Do not upload videos as unlisted and call them assets. And do not assume a vision-capable model changes the fundamentals: it still writes an answer from passages.</p><p class="text-gray-600 leading-relaxed mb-4">What vision does change is the penalty for contradiction. A picture that shows four steps beside a caption that describes three is now a conflict that a model can notice, so the text and the asset have to agree. That is the one new obligation, and it is cheap to meet.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Does AI search read images?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">It reads the text around them: captions, alt text, filenames, schema and the paragraphs the image explains. Vision models can also describe images, so the picture must match the description.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do video transcripts help visibility?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, substantially. The transcript and chapter text are the retrievable layer of a video; a video whose transcript never says the relevant word is invisible for that question.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should a table be an image or HTML?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">HTML. A table image can be viewed but the text cannot be chunked, quoted or dated like a table; put the HTML table on the page and use the image only as illustration if at all.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What is the single highest-value asset fix?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">A description sentence per major diagram or table image, naming the entities and the comparison, so the surrounding passage matches the questions the image answers.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/blog/multimodal-answers/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Images and video in answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">A shorter note.</span>
+            </a>
+            <a href="/glossary/visual-citation/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Visual citation</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The definition.</span>
+            </a>
+            <a href="/blog/image-only-pages/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Image-only pages</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why the text is the content.</span>
+            </a>
+            <a href="/guides/query-fan-out/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Query fan-out</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">What an answer asks first.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/multimodal-retrieval/" class="text-blue-600 hover:text-blue-700">Multimodal Retrieval</a>
+            <a href="/glossary/visual-citation/" class="text-blue-600 hover:text-blue-700">Visual Citation</a>
+            <a href="/glossary/video-transcript/" class="text-blue-600 hover:text-blue-700">Video Transcript</a>
+            <a href="/glossary/image-only-content/" class="text-blue-600 hover:text-blue-700">Image-Only Content</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

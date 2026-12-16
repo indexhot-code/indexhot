@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Every Prompt Is Four Sub-Questions — IndexHot</title>
+  <meta name="description" content="Teams assign one page to one prompt and wonder why the answer is vague. A prompt is a bundle of sub-questions, and each one needs its own passage." />
+  <link rel="canonical" href="https://indexhot.com/blog/subquestion-coverage/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Every Prompt Is Four Sub-Questions — IndexHot" />
+  <meta property="og:description" content="Teams assign one page to one prompt and wonder why the answer is vague. A prompt is a bundle of sub-questions, and each one needs its own passage." />
+  <meta property="og:url" content="https://indexhot.com/blog/subquestion-coverage/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Every Prompt Is Four Sub-Questions — IndexHot" />
+  <meta name="twitter:description" content="Teams assign one page to one prompt and wonder why the answer is vague. A prompt is a bundle of sub-questions, and each one needs its own passage." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Every Prompt Is Four Sub-Questions",
+      "url": "https://indexhot.com/blog/subquestion-coverage/",
+      "description": "Teams assign one page to one prompt and wonder why the answer is vague. A prompt is a bundle of sub-questions, and each one needs its own passage.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Every Prompt Is Four Sub-Questions",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many sub-questions does a prompt have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four or five: definition, comparison, constraint, verification and experience. The constraint is usually the one specific to your buyer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I create a page per sub-question?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. One page can hold one passage per shape. Split only when a sub-question has its own search demand and its own decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I find which shape is missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run each sub-question as a standalone prompt and see which returns a page of yours. The shape that returns nothing is the gap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my page not appear even though it covers everything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If it covers everything but the bare prompt still misses you, the association is weak rather than coverage. Tighten headings and lead each section with the answer."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Every Prompt Is Four Sub-Questions
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-16">December 16, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>The reason a page that answers the question perfectly still fails to be cited is usually that the prompt is not one question. It is four or five, and the page answers only one of them.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">Take any commercial prompt &mdash; &ldquo;is this software good for an agency of fifteen people&rdquo; &mdash; and write down what must be known to answer it. What it does. Who it suits. What it costs. What people who use it say. Whether it works at that size. Four or five separate queries, each of which someone could ask on its own.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">The shapes, again</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The shapes recur because the questions recur. A definition. A comparison. A constraint (&ldquo;for fifteen people&rdquo; is the constraint here). A verification of a claim, usually price or capability. Experience: whether anyone actually uses it. Each shape is retrieved separately, so a page that only defines the category answers the first and is absent from the other four.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Why one page still works</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Not because it holds everything, but because it can hold one clean passage per shape. A page with an opening definition, a comparison table, a stated price range and a boundary sentence covers four of five in one read. That is why the best answer to fan-out is usually a rewritten page, not four new ones.</p>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">If a sub-question returns no passage of yours, the fix is one section, not one page. If it returns someone else&rsquo;s page, look first at whether yours has that section and lost the passage.</p></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">How to check</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Run each sub-question as its own prompt. If the standalone sub-question returns your page but the compound prompt does not, the coverage exists and the association is weak: repeat the sub-answer closer to the opening or tighten the heading. If neither returns you, the passage is missing. Two different results, two different fixes.</p>
+<p class="text-gray-600 leading-relaxed mb-4">Do this for three clusters. Most teams find the same shape missing every time, which makes the next quarter&rsquo;s plan very easy to write.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many sub-questions does a prompt have?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Four or five: definition, comparison, constraint, verification and experience. The constraint is usually the one specific to your buyer.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should I create a page per sub-question?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Usually not. One page can hold one passage per shape. Split only when a sub-question has its own search demand and its own decision.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How do I find which shape is missing?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Run each sub-question as a standalone prompt and see which returns a page of yours. The shape that returns nothing is the gap.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Why does my page not appear even though it covers everything?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">If it covers everything but the bare prompt still misses you, the association is weak rather than coverage. Tighten headings and lead each section with the answer.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/query-fan-out/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Query fan-out</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The five shapes and the grid.</span>
+            </a>
+            <a href="/templates/fan-out-map/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Fan-out map</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The worksheet.</span>
+            </a>
+            <a href="/blog/coverage-saturation/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Coverage saturation</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">When to stop.</span>
+            </a>
+            <a href="/answers/query-fan-out/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Fan-out answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve direct answers.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/sub-question/" class="text-blue-600 hover:text-blue-700">Sub-Question</a>
+            <a href="/glossary/query-fanout/" class="text-blue-600 hover:text-blue-700">Query Fanout</a>
+            <a href="/glossary/fan-out-map/" class="text-blue-600 hover:text-blue-700">Fan-Out Map</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

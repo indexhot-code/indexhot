@@ -1,10 +1,82 @@
 [
   {
+    "date": "2026-12-16",
+    "kind": "Guide",
+    "title": "Query Fan-Out: What an Answer Asks Before It Answers",
+    "path": "/guides/query-fan-out/",
+    "note": "five sub-query shapes, the grid, and how to test without a log",
+    "order": 34
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Guide",
+    "title": "Images, Video and Files in AI Answers: What Actually Gets Read",
+    "path": "/guides/multimodal-answers/",
+    "note": "captions, transcripts, HTML tables and an hour of audit",
+    "order": 33
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Answers",
+    "title": "Query Fan-Out: 12 direct answers",
+    "path": "/answers/query-fan-out/",
+    "note": "sub-queries, the five shapes and how to test them",
+    "order": 32
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Template",
+    "title": "Fan-Out Map: A One-Page Worksheet Per Cluster",
+    "path": "/templates/fan-out-map/",
+    "note": "sub-question, shape, answered by, owner, gap fix",
+    "order": 31
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Blog",
+    "title": "When a Topic Is Covered: The Saturation Test",
+    "path": "/blog/coverage-saturation/",
+    "note": "three signs a cluster has saturated, and what to fund instead",
+    "order": 30
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Glossary",
+    "title": "Sub-Question, Fan-Out Map, Coverage Saturation and five more",
+    "path": "/glossary/",
+    "note": "eight definitions added to the glossary",
+    "order": 29
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Blog",
+    "title": "Every Prompt Is Four Sub-Questions",
+    "path": "/blog/subquestion-coverage/",
+    "note": "why one page per prompt stays vague",
+    "order": 28
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Blog",
+    "title": "What Images and Video Actually Do in Answers",
+    "path": "/blog/multimodal-answers/",
+    "note": "the retrievable layer is text a person wrote",
+    "order": 27
+  },
+  {
+    "date": "2026-12-16",
+    "kind": "Blog",
+    "title": "Why Pricing Pages Get Skipped",
+    "path": "/blog/pricing-pages-in-answers/",
+    "note": "a dated range replaces the vacuum",
+    "order": 26
+  },
+  {
     "date": "2026-12-11",
     "kind": "Guide",
     "title": "Local Answers: Why \u201cNear Me\u201d Questions Are Won Differently",
     "path": "/guides/local-answers/",
-    "note": "three records, hours, service areas, per-locality measurement",
+    "note": "three records, hours, service areas",
     "order": 26
   },
   {
@@ -12,79 +84,7 @@
     "kind": "Guide",
     "title": "When Answers Are Wrong: A Correction Protocol",
     "path": "/guides/correcting-wrong-answers/",
-    "note": "four error types, diagnosis first, where corrections live",
+    "note": "four error types, diagnosis first",
     "order": 25
-  },
-  {
-    "date": "2026-12-11",
-    "kind": "Answers",
-    "title": "Local Answers: 12 direct answers",
-    "path": "/answers/local-answers/",
-    "note": "near-me visibility, hours and service areas",
-    "order": 24
-  },
-  {
-    "date": "2026-12-11",
-    "kind": "Example",
-    "title": "Correcting a stale price that answers kept quoting",
-    "path": "/examples/correcting-a-wrong-answer/",
-    "note": "five copies, four off-site, four weeks",
-    "order": 23
-  },
-  {
-    "date": "2026-12-11",
-    "kind": "Blog",
-    "title": "Opening Hours Are a Retrieval Problem",
-    "path": "/blog/hours-are-a-retrieval-problem/",
-    "note": "the fact that changes weekly and gets quoted verbatim",
-    "order": 22
-  },
-  {
-    "date": "2026-12-11",
-    "kind": "Glossary",
-    "title": "Local Entity, Stale Fact, Correction Window and five more",
-    "path": "/glossary/",
-    "note": "eight definitions added to the glossary",
-    "order": 21
-  },
-  {
-    "date": "2026-12-11",
-    "kind": "Blog",
-    "title": "Near Me Is a Prompt, Not a Page",
-    "path": "/blog/near-me-prompts/",
-    "note": "three shapes of local question, three candidate sets",
-    "order": 20
-  },
-  {
-    "date": "2026-12-11",
-    "kind": "Blog",
-    "title": "Fix It Once: Why Site-Only Corrections Fail",
-    "path": "/blog/fix-it-once/",
-    "note": "the wrong sentence usually lives elsewhere",
-    "order": 19
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Guide",
-    "title": "Community Sources: Why Answers Cite Forums, Reviews and Threads",
-    "path": "/guides/community-sources/",
-    "note": "what threads contribute, and how to measure it",
-    "order": 18
-  },
-  {
-    "date": "2026-12-10",
-    "kind": "Guide",
-    "title": "Prompt Library Governance: Versioning, Drift and Retirement",
-    "path": "/guides/prompt-library-governance/",
-    "note": "the version pair and the drift budget",
-    "order": 17
-  },
-  {
-    "date": "2026-12-09",
-    "kind": "Guide",
-    "title": "Traffic From AI Answers: What Arrives, and What Cannot Be Attributed",
-    "path": "/guides/ai-referral-traffic/",
-    "note": "direct-traffic proxy, four signals",
-    "order": 9
   }
 ]

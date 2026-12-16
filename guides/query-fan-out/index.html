@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Query Fan-Out: What an Answer Asks Before It Answers — IndexHot</title>
+  <meta name="description" content="One prompt becomes several retrieval queries, each with its own sources. How to map the five shapes, find the missing one, and test it without a search log." />
+  <link rel="canonical" href="https://indexhot.com/guides/query-fan-out/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Query Fan-Out: What an Answer Asks Before It Answers — IndexHot" />
+  <meta property="og:description" content="One prompt becomes several retrieval queries, each with its own sources. How to map the five shapes, find the missing one, and test it without a search log." />
+  <meta property="og:url" content="https://indexhot.com/guides/query-fan-out/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Query Fan-Out: What an Answer Asks Before It Answers — IndexHot" />
+  <meta name="twitter:description" content="One prompt becomes several retrieval queries, each with its own sources. How to map the five shapes, find the missing one, and test it without a search log." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Query Fan-Out: What an Answer Asks Before It Answers",
+      "url": "https://indexhot.com/guides/query-fan-out/",
+      "description": "One prompt becomes several retrieval queries, each with its own sources. How to map the five shapes, find the missing one, and test it without a search log.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "Guide",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://indexhot.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Query Fan-Out",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is query fan-out in one sentence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One question expanded into several retrieval queries, each returning its own sources, with the answer synthesised from all of them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my page missing from an answer when it answers the question?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because the prompt was not one query. It was several, and your page answers one shape. Find which shape returns nothing of yours and add that answer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I see the sub-queries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You cannot. Infer the shapes from the sources under the answer, then confirm by running each sub-question as a standalone prompt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should each sub-question get its own page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Keep sub-answers that share a buyer and vocabulary on one page. Split only when a sub-question has its own search demand and its own decision."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a fan-out review take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About an hour per cluster for the grid, a second hour to probe the sub-questions, and an afternoon to fill the gaps it names."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-blue-600">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-blue-600">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/guides/" class="hover:text-blue-600">Guides</a>
+        </nav>
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Guide &middot; retrieval</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Query Fan-Out: What an Answer Asks Before It Answers
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-16">December 16, 2026</time> &middot; 11 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A question is rarely one query. Before answering, a system decomposes it into definition, comparison, constraint, verification and experience &mdash; each searched separately. The sources under an answer are the footprint of that decomposition, and the gaps between them are the work.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#what-it-is" class="hover:text-blue-600">What fan-out actually is</a></li>
+            <li><a href="#five-shapes" class="hover:text-blue-600">The five shapes a sub-query usually takes</a></li>
+            <li><a href="#why-it-breaks" class="hover:text-blue-600">Why this breaks the one-prompt-one-page habit</a></li>
+            <li><a href="#mapping" class="hover:text-blue-600">Mapping a cluster to its sub-questions</a></li>
+            <li><a href="#gap" class="hover:text-blue-600">The gap is usually a shape, not a topic</a></li>
+            <li><a href="#same-page" class="hover:text-blue-600">One page or several?</a></li>
+            <li><a href="#testing" class="hover:text-blue-600">Testing fan-out without a log</a></li>
+            <li><a href="#reporting" class="hover:text-blue-600">Report sub-question coverage, not page count</a></li>
+            <li><a href="#misreadings" class="hover:text-blue-600">Four ways teams misread fan-out</a></li>
+            <li><a href="#limits" class="hover:text-blue-600">What you cannot know, and what to do anyway</a></li>
+            <li><a href="#week" class="hover:text-blue-600">A week of work, in order</a></li>
+          </ol>
+        </nav>
+
+        <section id="what-it-is" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What fan-out actually is</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Query fan-out is the step between the question a person asks and the searches a system runs. A prompt arrives that cannot be answered by one lookup, so it is decomposed into several retrieval queries, each of which pulls its own passages, and the answer is written from the combined set.</p><p class="text-gray-600 leading-relaxed mb-4">This is why a page that answers &ldquo;what is X&rdquo; perfectly can still be absent from an answer about X. The question was never one query. It was a definition, a comparison, a price, a constraint and an experience, each searched separately, each able to surface a different page.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">You cannot see the sub-queries. You can see what they returned: the sources under an answer are a footprint of what the system went looking for.</p></div>
+        </section>
+
+        <section id="five-shapes" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The five shapes a sub-query usually takes</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Across categories, the same five shapes recur. Definitional: what the thing is and what it is not. Comparative: who else does it and how do they differ. Constraint: does it work for a team like mine, in my market, at my budget. Verification: is the claim still true, when was it last confirmed. Experience: what happened when someone actually used it.</p><p class="text-gray-600 leading-relaxed mb-4">Each shape is best served by a different page type. Definition by a definition page, comparison by a comparison table, constraint by a boundary statement, verification by a dated fact, experience by third-party or community sources. A site that only has the first shape is present for the first sub-query and invisible for the other four.</p>
+        </section>
+
+        <section id="why-it-breaks" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Why this breaks the one-prompt-one-page habit</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The habit of assigning a page to a prompt feels orderly and is wrong in a specific way: it produces pages shaped like questions instead of pages shaped like answers to sub-questions. The comparison is buried in a paragraph of the guide; the price is behind a form; the boundary is never stated because it feels negative.</p><p class="text-gray-600 leading-relaxed mb-4">The alternative is not more pages. It is the right page for each shape: a table for the comparison, a dated range for the price, one sentence of exclusion for the constraint. Most fan-out gaps are filled by editing existing pages rather than by publishing new ones.</p>
+        </section>
+
+        <section id="mapping" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Mapping a cluster to its sub-questions</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Take one priority prompt and write out the five or six sub-questions it implies, in the order a buyer would ask them. Then, for each, note the URL that currently answers it &mdash; and the answer is often a competitor page or a forum thread.</p><p class="text-gray-600 leading-relaxed mb-4">The grid is the deliverable: prompt, sub-question, shape, the page that answers it today, whether that page is yours, and what would close the gap. It takes an hour per cluster and it turns the vague instruction &ldquo;we need more content&rdquo; into two named edits and one named page.</p>
+        </section>
+
+        <section id="gap" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The gap is usually a shape, not a topic</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Once the grid exists, the missing pieces cluster by shape. Most teams have definitions and case stories. Most lack a comparison table with aligned units, a published range with a date, a stated boundary, and any community evidence at all.</p><p class="text-gray-600 leading-relaxed mb-4">That means the fix list is often the same four items for every cluster. Writing them once per cluster, properly, covers the fan-out for the whole topic without adding a single new URL.</p>
+        </section>
+
+        <section id="same-page" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">One page or several?</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Keep the sub-answers for one cluster on one page when they share a buyer and a vocabulary &mdash; a definition followed by a comparison and a boundary is one coherent page. Split when the sub-question has its own search demand and its own decision: pricing usually deserves its own page, a constraint usually does not.</p><p class="text-gray-600 leading-relaxed mb-4">The failure in either direction looks the same. Splitting creates thin duplicates that compete with each other; merging hides a specific answer inside a long page that a retrieval system reads one passage at a time.</p>
+        </section>
+
+        <section id="testing" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Testing fan-out without a log</h2>
+<p class="text-gray-600 leading-relaxed mb-4">You cannot observe sub-queries, but you can probe them. For a prompt, run its sub-questions as standalone prompts, and separately run the bare prompt. If a sub-question prompt returns your page but the bare prompt does not, the gap is synthesis rather than coverage: your answer exists but is not being associated with the main question.</p><p class="text-gray-600 leading-relaxed mb-4">The reverse result is just as informative. If the bare prompt includes you but the specific sub-question does not, the association exists and the detail is missing. One hour of probing tells you which of the two you are facing, and the two need opposite remedies.</p>
+        </section>
+
+        <section id="reporting" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Report sub-question coverage, not page count</h2>
+<p class="text-gray-600 leading-relaxed mb-4">A useful report has three numbers per cluster: of the five shapes, how many return a source you own; of those, how many returned the correct specific fact; and how many sub-question prompts name you at all.</p><p class="text-gray-600 leading-relaxed mb-4">Page count is not among them. A cluster can be fully covered with four URLs and badly covered with twenty, and page count rewards the second.</p>
+        </section>
+
+        <section id="misreadings" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Four ways teams misread fan-out</h2>
+<p class="text-gray-600 leading-relaxed mb-4">First, treating the five shapes as five pages. Second, re-running the same prompt until the sources stop changing and calling the stable set the fan-out. Third, assuming the order is fixed: constraints can be searched first and definitions last. Fourth, writing the sub-question into the heading of a new page rather than improving the page that should own it.</p><p class="text-gray-600 leading-relaxed mb-4">All four come from the same error: reading a hidden query expansion as if it were a published search log. It is inference from sources, and it should be treated as a hypothesis to test rather than a treemap to fill.</p>
+        </section>
+
+        <section id="limits" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">What you cannot know, and what to do anyway</h2>
+<p class="text-gray-600 leading-relaxed mb-4">The exact sub-queries differ by surface, by phrasing and by day. No amount of testing recovers them. But the shapes are stable, the sources are visible, and the gaps can be confirmed by running the sub-question on its own.</p><p class="text-gray-600 leading-relaxed mb-4">That is enough to act on. A team that maps five shapes per cluster, fills the missing ones with the right page type, and checks the result on the next run is doing all that fan-out allows anyone to do.</p>
+        </section>
+
+        <section id="week" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">A week of work, in order</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Day one: pick the three clusters that matter most and write the sub-question grid for each. Day two: run the sub-question prompts standalone and record which source answers each. Days three and four: fill the gaps &mdash; usually a table, a dated range and a boundary sentence. Day five: run the bare prompts again and note which sources changed.</p><p class="text-gray-600 leading-relaxed mb-4">The output of the week is not a report. It is two edited pages and perhaps one new one, each carrying a different shape of answer.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What is query fan-out in one sentence?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">One question expanded into several retrieval queries, each returning its own sources, with the answer synthesised from all of them.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Why is my page missing from an answer when it answers the question?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Because the prompt was not one query. It was several, and your page answers one shape. Find which shape returns nothing of yours and add that answer.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How can I see the sub-queries?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">You cannot. Infer the shapes from the sources under the answer, then confirm by running each sub-question as a standalone prompt.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should each sub-question get its own page?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. Keep sub-answers that share a buyer and vocabulary on one page. Split only when a sub-question has its own search demand and its own decision.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How long does a fan-out review take?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">About an hour per cluster for the grid, a second hour to probe the sub-questions, and an afternoon to fill the gaps it names.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/glossary/query-fanout/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Query fanout</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The definition, and the footprint it leaves.</span>
+            </a>
+            <a href="/guides/content-inventory/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Content inventory</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">What you already have, by shape.</span>
+            </a>
+            <a href="/guides/ai-overviews/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">AI Overviews</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Where fan-out is most visible.</span>
+            </a>
+            <a href="/answers/query-fan-out/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Fan-out answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve direct answers on sub-queries.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/query-fanout/" class="text-blue-600 hover:text-blue-700">Query Fanout</a>
+            <a href="/glossary/sub-question/" class="text-blue-600 hover:text-blue-700">Sub-Question</a>
+            <a href="/glossary/fan-out-map/" class="text-blue-600 hover:text-blue-700">Fan-Out Map</a>
+            <a href="/glossary/multi-hop-question/" class="text-blue-600 hover:text-blue-700">Multi-Hop Question</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

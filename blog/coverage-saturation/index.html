@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When a Topic Is Covered: The Saturation Test — IndexHot</title>
+  <meta name="description" content="Pages keep being published long after a topic is answered. Three checks tell you a cluster has saturated, and what to do with the budget instead." />
+  <link rel="canonical" href="https://indexhot.com/blog/coverage-saturation/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="When a Topic Is Covered: The Saturation Test — IndexHot" />
+  <meta property="og:description" content="Pages keep being published long after a topic is answered. Three checks tell you a cluster has saturated, and what to do with the budget instead." />
+  <meta property="og:url" content="https://indexhot.com/blog/coverage-saturation/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When a Topic Is Covered: The Saturation Test — IndexHot" />
+  <meta name="twitter:description" content="Pages keep being published long after a topic is answered. Three checks tell you a cluster has saturated, and what to do with the budget instead." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "When a Topic Is Covered: The Saturation Test",
+      "url": "https://indexhot.com/blog/coverage-saturation/",
+      "description": "Pages keep being published long after a topic is answered. Three checks tell you a cluster has saturated, and what to do with the budget instead.",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "When a Topic Is Covered: The Saturation Test",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I know a topic is saturated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All five sub-query shapes return passages you own, the cited set has been stable for three runs, and absorption on the main prompt is at the ceiling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I stop publishing entirely?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Stop publishing on that cluster. The budget moves to a cluster where at least one shape returns nothing of yours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a saturated cluster reopen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when a competitor fills a shape you did not own or a model change alters what is retrieved. Review closed clusters twice a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this apply to small sites?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Especially. A small site has fewer clusters than pages, so saturation is the main reason publishing stops moving the number."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            When a Topic Is Covered: The Saturation Test
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-16">December 16, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>Most content programmes stop expanding a topic when the budget runs out, not when the topic is answered. Saturation is measurable, and it arrives earlier than most teams expect.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">A team publishes its ninth article on the same cluster and the number does not move. The usual conclusion is that the latest article was not good enough, and the usual response is a tenth. The more likely explanation is that the cluster is saturated: every sub-question already has a passage that wins, and further pages compete with each other for the same citations.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Three signs of saturation</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Every source cited for the cluster is a URL you own, and the set has been stable for three runs. The answer is not looking elsewhere, and it is not looking for more.</li><li>A new page on the cluster is retrieved within the same two or three sources that already win. It is not adding a source; it is splitting one.</li><li>Absorption is at the ceiling on the main prompt and stays there after a rewrite. The model is repeating your claim without hedging; there is nothing left to win.</li></ul>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">The sub-question test</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Write the five shapes for the cluster &mdash; definition, comparison, constraint, verification, experience &mdash; and check which of them return a passage you own. If all five do, the cluster is covered. If one does not, the gap is a shape, and the fix is an edit to the page that should own it, not a new page. This is the same grid used for query fan-out, applied as a stopping rule rather than a starting one.</p>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A saturated cluster is a success you can spend. Retire the pages that have finished, and move the budget to a cluster where a sub-question returns nothing of yours.</p></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Why teams keep writing anyway</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Because publishing is visible and coverage is not. A new page appears on the calendar and in the sitemap; a sub-question that has been answered for six months does not. The only defence is a written stop condition agreed before the cluster starts: all five shapes owned, stable for three runs, then the cluster is closed and the next one opens.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What to do with a saturated cluster</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Keep the strongest page, retire the rest into redirects, and leave the cluster alone for two quarters. Check again when a competitor publishes or a model version changes; a saturated cluster can reopen, usually because someone else filled a shape you never needed before.</p>
+<p class="text-gray-600 leading-relaxed mb-4">And count the win. Nine pages that answer five shapes is coverage; twelve is churn. The number worth reporting is clusters closed, not pages published.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How do I know a topic is saturated?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">All five sub-query shapes return passages you own, the cited set has been stable for three runs, and absorption on the main prompt is at the ceiling.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Should I stop publishing entirely?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. Stop publishing on that cluster. The budget moves to a cluster where at least one shape returns nothing of yours.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can a saturated cluster reopen?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, when a competitor fills a shape you did not own or a model change alters what is retrieved. Review closed clusters twice a year.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Does this apply to small sites?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Especially. A small site has fewer clusters than pages, so saturation is the main reason publishing stops moving the number.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/query-fan-out/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Query fan-out</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The five shapes, and the grid.</span>
+            </a>
+            <a href="/templates/fan-out-map/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Fan-out map</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The worksheet per cluster.</span>
+            </a>
+            <a href="/blog/retiring-a-page/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Retiring a page</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">When a URL has done its job.</span>
+            </a>
+            <a href="/guides/content-inventory/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Content inventory</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">What you already have.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/coverage-saturation/" class="text-blue-600 hover:text-blue-700">Coverage Saturation</a>
+            <a href="/glossary/marginal-page/" class="text-blue-600 hover:text-blue-700">Marginal Page</a>
+            <a href="/glossary/page-retirement/" class="text-blue-600 hover:text-blue-700">Page Retirement</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

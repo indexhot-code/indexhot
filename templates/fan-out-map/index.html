@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fan-Out Map: A One-Page Worksheet Per Cluster — IndexHot</title>
+  <meta name="description" content="A six-column worksheet for mapping a priority prompt to the sub-questions an answer engine runs, and naming the page that answers each one." />
+  <link rel="canonical" href="https://indexhot.com/templates/fan-out-map/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Fan-Out Map: A One-Page Worksheet Per Cluster — IndexHot" />
+  <meta property="og:description" content="A six-column worksheet for mapping a priority prompt to the sub-questions an answer engine runs, and naming the page that answers each one." />
+  <meta property="og:url" content="https://indexhot.com/templates/fan-out-map/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fan-Out Map: A One-Page Worksheet Per Cluster — IndexHot" />
+  <meta name="twitter:description" content="A six-column worksheet for mapping a priority prompt to the sub-questions an answer engine runs, and naming the page that answers each one." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Fan-Out Map: A One-Page Worksheet Per Cluster",
+      "url": "https://indexhot.com/templates/fan-out-map/",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "description": "A six-column worksheet for mapping a priority prompt to the sub-questions an answer engine runs, and naming the page that answers each one.",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "templates",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Templates",
+          "item": "https://indexhot.com/templates/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fan-Out Map",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many clusters should one fan-out map cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One. A cluster has three phrasings and five or six sub-questions; two clusters on one sheet turns it into a wall of text nobody updates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What goes in &ldquo;answered by&rdquo; when the answer is nobody?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Write &ldquo;none&rdquo;. That cell is the finding. A row with no owner is a gap, and gaps are what the next edit is for."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the shape column necessary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It keeps the map honest. Without it, every gap looks like &ldquo;we need a page&rdquo;; with it, the gap is a comparison table or a dated range, which is an edit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should the map be redone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quarterly, or when the cluster stops moving. The shapes rarely change; which page answers them changes whenever a competitor publishes."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <nav class="mb-6 text-xs text-gray-500">
+          <a href="/" class="hover:text-blue-600">Home</a><span class="mx-1.5 text-gray-300">/</span><a href="/templates/" class="hover:text-blue-600">Templates</a>
+        </nav>
+
+        <header class="mb-8">
+          <p class="text-sm font-semibold text-blue-600 mb-3">Template &middot; 6 columns</p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Fan-Out Map: A One-Page Worksheet Per Cluster
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-16">December 16, 2026</time> &middot; 3 sections
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-10">
+          <p>A prompt is not a page, and a page is not an answer. This worksheet writes down what an answer has to consist of, and which page currently supplies each part.</p>
+        </div>
+
+        <nav class="rounded-xl border border-gray-200 bg-gray-50 p-5 mb-10">
+          <h2 class="text-sm font-semibold text-gray-900">On this page</h2>
+          <ol class="mt-3 space-y-1 text-sm text-gray-600 list-decimal pl-5 marker:text-blue-500">
+            <li><a href="#the-sheet" class="hover:text-blue-600">The sheet</a></li>
+            <li><a href="#reading-it" class="hover:text-blue-600">Reading it</a></li>
+            <li><a href="#rules" class="hover:text-blue-600">Rules for using it</a></li>
+          </ol>
+        </nav>
+
+        <section id="the-sheet" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">The sheet</h2>
+
+<p class="text-gray-600 leading-relaxed mb-4">Six columns, one row per sub-question. A cluster of five shapes plus one qualifier is six rows and fits on a screen.</p>
+<div class="overflow-x-auto">
+            <table class="w-full text-sm border-collapse min-w-[560px]">
+              <thead><tr class="border-b border-gray-200 text-left text-gray-500"><th class="py-2 pr-4 font-medium">Column</th><th class="py-2 pr-4 font-medium">Example</th><th class="py-2 pr-4 font-medium">Why it is required</th></tr></thead>
+              <tbody class="text-gray-700">
+<tr class="border-b border-gray-100"><td class="py-2 pr-4">Prompt</td><td class="py-2 pr-4">&ldquo;best way to get a compliance audit as a small fund&rdquo;</td><td class="py-2 pr-4">The priority prompt being decomposed. One cluster per tab.</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 pr-4">Sub-question</td><td class="py-2 pr-4">&ldquo;how much does a compliance audit cost&rdquo;</td><td class="py-2 pr-4">Written the way a buyer would ask it, not the way a page might be titled.</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 pr-4">Shape</td><td class="py-2 pr-4">definition / comparison / constraint / verification / experience</td><td class="py-2 pr-4">The type decides which page should own the answer.</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 pr-4">Answered by</td><td class="py-2 pr-4">URL, or &ldquo;none&rdquo;, or &ldquo;competitor URL&rdquo;</td><td class="py-2 pr-4">The page whose passage currently supplies the answer. Be specific.</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 pr-4">Owner</td><td class="py-2 pr-4">ours / third-party / none</td><td class="py-2 pr-4">A gap that is third-party is a citation or correction task, not a content task.</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 pr-4">Gap fix</td><td class="py-2 pr-4">add dated range / comparison table / boundary sentence / nothing</td><td class="py-2 pr-4">One action per row, with the page it edits named.</td></tr>
+</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="reading-it" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Reading it</h2>
+
+<p class="text-gray-600 leading-relaxed mb-4">When the sheet is filled, three patterns usually appear. Rows marked &ldquo;none&rdquo; cluster in one or two shapes, which tells you what to write. Rows marked with a competitor URL but ours in the owner column mean we have the page and lost the passage &mdash; a rewrite, not a new page. Rows owned by a third party are a correction task, not a content task.</p>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">The most common finding is that the cost sub-question is answered by a competitor because our pricing page gives a range for only the top tier. The fix is a dated range for every tier, not a new page about compliance.</p></div>
+        </section>
+
+        <section id="rules" class="mb-10">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-3">Rules for using it</h2>
+
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><strong>One cluster per sheet.</strong> Two clusters on one tab becomes a wall of rows nobody updates.</li><li><strong>Write sub-questions the way a buyer asks them.</strong> Not the way the page is titled. If the phrasing sounds like a heading, it is.</li><li><strong>Name the URL, not the section.</strong> &ldquo;Our guide page&rdquo; tells you nothing; the anchor tells you whether the passage is retrievable on its own.</li><li><strong>One action per gap.</strong> Usually an edit to an existing page. If a row needs &ldquo;write a new page&rdquo;, check first whether a page already owns the topic and lost.</li></ul>
+<p class="text-gray-600 leading-relaxed mb-4">Repeat the sheet after the next run rather than before. The point of the exercise is to see which &ldquo;answered by&rdquo; cells changed.</p>
+        </section>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many clusters should one fan-out map cover?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">One. A cluster has three phrasings and five or six sub-questions; two clusters on one sheet turns it into a wall of text nobody updates.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What goes in &ldquo;answered by&rdquo; when the answer is nobody?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Write &ldquo;none&rdquo;. That cell is the finding. A row with no owner is a gap, and gaps are what the next edit is for.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Is the shape column necessary?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">It keeps the map honest. Without it every gap looks like &ldquo;we need a page&rdquo;; with it the gap is a comparison table or a dated range, which is an edit.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How often should the map be redone?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Quarterly, or when the cluster stops moving. The shapes rarely change; which page answers them changes whenever a competitor publishes.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/query-fan-out/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Query fan-out guide</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The shapes, the grid and how to probe them.</span>
+            </a>
+            <a href="/answers/query-fan-out/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Fan-out answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve direct answers.</span>
+            </a>
+            <a href="/templates/answer-gap-matrix/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Answer gap matrix</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The cluster-level companion.</span>
+            </a>
+            <a href="/blog/subquestion-coverage/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Sub-question coverage</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Every prompt is four sub-questions.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/query-fanout/" class="text-blue-600 hover:text-blue-700">Query Fanout</a>
+            <a href="/glossary/sub-question/" class="text-blue-600 hover:text-blue-700">Sub-Question</a>
+            <a href="/glossary/fan-out-map/" class="text-blue-600 hover:text-blue-700">Fan-Out Map</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
