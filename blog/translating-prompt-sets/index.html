@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why a Translated Prompt Set Measures the Wrong Thing — IndexHot</title>
+  <meta name="description" content="Fifty English prompts run through a translator produces fifty sentences nobody types. What it measures is your translator, not the market." />
+  <link rel="canonical" href="https://indexhot.com/blog/translating-prompt-sets/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why a Translated Prompt Set Measures the Wrong Thing — IndexHot" />
+  <meta property="og:description" content="Fifty English prompts run through a translator produces fifty sentences nobody types. What it measures is your translator, not the market." />
+  <meta property="og:url" content="https://indexhot.com/blog/translating-prompt-sets/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Why a Translated Prompt Set Measures the Wrong Thing — IndexHot" />
+  <meta name="twitter:description" content="Fifty English prompts run through a translator produces fifty sentences nobody types. What it measures is your translator, not the market." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Why a Translated Prompt Set Measures the Wrong Thing",
+      "url": "https://indexhot.com/blog/translating-prompt-sets/",
+      "description": "Fifty English prompts run through a translator produces fifty sentences nobody types. What it measures is your translator, not the market.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why a Translated Prompt Set Measures the Wrong Thing",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I reuse my English prompts abroad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As a group-level constant, yes. As the market&rsquo;s prompt set, no &mdash; write native ones from local sources and run both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many native prompts do I need per market?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twenty is enough to start and forty is the practical ceiling for manual coding. Native relevance matters more than count."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if nobody on the team speaks the language?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Get the prompts written and coded by someone native to the market who works in the category. Machine translation as a substitute will not produce a usable baseline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this apply to UK vs US English?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, at smaller scale. Vocabulary and price framing differ, and a handful of prompts should be localised even within English."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+  <main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            Why a Translated Prompt Set Measures the Wrong Thing
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-18">December 18, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>A translated prompt set looks like a shortcut to another market. It measures the distance between a page and a translated sentence &mdash; a number with no business meaning.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">The appeal is obvious: you already have fifty good prompts in English, a translator is cheap, and now you have a second market in an afternoon. The run completes, the numbers come back, and they describe how well your German pages match your translator&rsquo;s German.</p>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Three things translation breaks</h2>
+<ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li>Vocabulary. Categories have different words in different markets, and those words are rarely the dictionary equivalents. A prompt that uses the translator&rsquo;s choice of term asks about a category nobody local says out loud.</li><li>Question shape. Buyers in different markets frame the same need differently: more formal, more conditional, with or without a price in the sentence. Translation preserves the English framing.</li><li>Length and register. A prompt written in English for an English assistant gets clipped or padded in a way that changes what the answer looks for.</li></ul>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What to do instead</h2>
+<p class="text-gray-600 leading-relaxed mb-4">Write the set natively, from local inputs: the words used on the category&rsquo;s local vendor sites, questions in local forums, the queries showing up in your own site search for that language, and a native-speaking colleague who works in the category. Twenty of those beat two hundred translated ones.</p>
+<p class="text-gray-600 leading-relaxed mb-4">Keep the English set separate. If the group wants comparability, report both: the English set as a constant across markets, the native set as the market truth. Never splice one into the other and call the trend continuous.</p>
+<div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">A useful sanity check: ask a native buyer if they would type the prompt. If the answer is &ldquo;maybe, but I would say it differently&rdquo;, rewrite it the way they would say it.</p></div>
+<h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What a native set costs</h2>
+<p class="text-gray-600 leading-relaxed mb-4">About a day per market for the first twenty prompts, and two hours per quarter afterwards. That is less than the time spent arguing about why the translated numbers do not match the market manager&rsquo;s intuition.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Can I reuse my English prompts abroad?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">As a group-level constant, yes. As the market&rsquo;s prompt set, no &mdash; write native ones from local sources and run both.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How many native prompts do I need per market?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Twenty is enough to start and forty is the practical ceiling for manual coding. Native relevance matters more than count.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What if nobody on the team speaks the language?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Get the prompts written and coded by someone native to the market who works in the category. Machine translation as a substitute will not produce a usable baseline.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Does this apply to UK vs US English?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Yes, at smaller scale. Vocabulary and price framing differ, and a handful of prompts should be localised even within English.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/multilingual-visibility/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Multilingual visibility</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The full guide to per-market answers.</span>
+            </a>
+            <a href="/answers/multilingual/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Multilingual answers</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Twelve direct answers on locale.</span>
+            </a>
+            <a href="/glossary/multilingual-prompt-set/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Multilingual prompt set</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The definition.</span>
+            </a>
+            <a href="/glossary/cross-language-retrieval/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Cross-language retrieval</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Why answers are language-matched.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/multilingual-prompt-set/" class="text-blue-600 hover:text-blue-700">Multilingual Prompt Set</a>
+            <a href="/glossary/cross-language-retrieval/" class="text-blue-600 hover:text-blue-700">Cross-Language Retrieval</a>
+            <a href="/glossary/market-default/" class="text-blue-600 hover:text-blue-700">Market Default</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
