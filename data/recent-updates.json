@@ -1,5 +1,77 @@
 [
   {
+    "date": "2026-12-19",
+    "kind": "Guide",
+    "title": "Comparison and Alternative Answers: Being Named in the Table",
+    "path": "/guides/comparison-answers/",
+    "note": "X vs Y, alternatives, best-for: the criteria table is the answer",
+    "order": 55
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Guide",
+    "title": "When AI Agents Visit Your Site: Pages Built for Task-Completing Bots",
+    "path": "/guides/agentic-visitors/",
+    "note": "what agents need, where they give up, reading agent traffic in logs",
+    "order": 54
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Answers",
+    "title": "Comparison Answers: 12 direct answers",
+    "path": "/answers/comparison-answers/",
+    "note": "who gets named in a comparison, and what gets quoted",
+    "order": 53
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Template",
+    "title": "Comparison Page Brief: Eight Fields Before You Build the Table",
+    "path": "/templates/comparison-page-brief/",
+    "note": "comparison set, segment, criteria, verdicts, evidence, units, date, trigger",
+    "order": 52
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Blog",
+    "title": "The Alternatives Question Is the Easiest Row to Win",
+    "path": "/blog/alternatives-question/",
+    "note": "alternatives answers are built from lists, and lists have room",
+    "order": 51
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Glossary",
+    "title": "Agentic Visit, Criteria Table, Head-to-Head Answer and five more",
+    "path": "/glossary/",
+    "note": "eight definitions added to the glossary",
+    "order": 50
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Blog",
+    "title": "Concede a Row, Get Quoted: Why One-Sided Tables Fail",
+    "path": "/blog/concede-the-row/",
+    "note": "a table that wins every row reads as advertising",
+    "order": 49
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Blog",
+    "title": "The Comparison Table Is Read Before Your Copy",
+    "path": "/blog/table-is-read-first/",
+    "note": "caption, units and no blank cells",
+    "order": 48
+  },
+  {
+    "date": "2026-12-19",
+    "kind": "Blog",
+    "title": "What Agent Traffic Looks Like in Your Server Logs",
+    "path": "/blog/agent-traffic-in-server-logs/",
+    "note": "depth first, then a path to a form",
+    "order": 47
+  },
+  {
     "date": "2026-12-18",
     "kind": "Guide",
     "title": "Original Data as a Citation Asset: Numbers Nobody Else Can Quote",
@@ -14,77 +86,5 @@
     "path": "/guides/multilingual-visibility/",
     "note": "native prompts, the local name, local sources, hreflang",
     "order": 42
-  },
-  {
-    "date": "2026-12-18",
-    "kind": "Answers",
-    "title": "Original Data: 12 direct answers",
-    "path": "/answers/original-data/",
-    "note": "what counts as a datum and how to publish it",
-    "order": 41
-  },
-  {
-    "date": "2026-12-18",
-    "kind": "Template",
-    "title": "Data Page Brief: Eight Fields Before You Write a Number",
-    "path": "/templates/data-page-brief/",
-    "note": "claim, measure, base, source, exclusions, limit, table, citation line",
-    "order": 40
-  },
-  {
-    "date": "2026-12-18",
-    "kind": "Blog",
-    "title": "Five Datasets You Already Have (and Do Not Publish)",
-    "path": "/blog/datasets-you-already-have/",
-    "note": "tickets, billing, logs, objections, site search",
-    "order": 39
-  },
-  {
-    "date": "2026-12-18",
-    "kind": "Glossary",
-    "title": "Original Datum, Method Note, Market Default and five more",
-    "path": "/glossary/",
-    "note": "eight definitions added to the glossary",
-    "order": 38
-  },
-  {
-    "date": "2026-12-18",
-    "kind": "Blog",
-    "title": "Why a Translated Prompt Set Measures the Wrong Thing",
-    "path": "/blog/translating-prompt-sets/",
-    "note": "write the set natively, one day per market",
-    "order": 37
-  },
-  {
-    "date": "2026-12-18",
-    "kind": "Blog",
-    "title": "Anatomy of a Benchmark Page That Gets Cited",
-    "path": "/blog/anatomy-of-a-benchmark-page/",
-    "note": "five blocks in a fixed order",
-    "order": 36
-  },
-  {
-    "date": "2026-12-18",
-    "kind": "Blog",
-    "title": "Entering a Market Where Answers Already Have a Default",
-    "path": "/blog/entering-a-market-with-a-default/",
-    "note": "win the sub-question the default answers badly",
-    "order": 35
-  },
-  {
-    "date": "2026-12-16",
-    "kind": "Guide",
-    "title": "Query Fan-Out: What an Answer Asks Before It Answers",
-    "path": "/guides/query-fan-out/",
-    "note": "five sub-query shapes, the grid, how to test",
-    "order": 34
-  },
-  {
-    "date": "2026-12-16",
-    "kind": "Guide",
-    "title": "Images, Video and Files in AI Answers: What Actually Gets Read",
-    "path": "/guides/multimodal-answers/",
-    "note": "captions, transcripts, HTML tables",
-    "order": 33
   }
 ]

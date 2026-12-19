@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Agent Traffic Looks Like in Your Server Logs — IndexHot</title>
+  <meta name="description" content="AI agents show up in the logs as short task-shaped sessions: a deep page, a form endpoint, a confirmation. Here is how to separate them from crawlers." />
+  <link rel="canonical" href="https://indexhot.com/blog/agent-traffic-in-server-logs/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What Agent Traffic Looks Like in Your Server Logs — IndexHot" />
+  <meta property="og:description" content="AI agents show up in the logs as short task-shaped sessions: a deep page, a form endpoint, a confirmation. Here is how to separate them from crawlers." />
+  <meta property="og:url" content="https://indexhot.com/blog/agent-traffic-in-server-logs/" />
+  <meta property="og:site_name" content="IndexHot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What Agent Traffic Looks Like in Your Server Logs — IndexHot" />
+  <meta name="twitter:description" content="AI agents show up in the logs as short task-shaped sessions: a deep page, a form endpoint, a confirmation. Here is how to separate them from crawlers." />
+  <link rel="stylesheet" href="../../tailwind.min.css" />
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What Agent Traffic Looks Like in Your Server Logs",
+      "url": "https://indexhot.com/blog/agent-traffic-in-server-logs/",
+      "description": "AI agents show up in the logs as short task-shaped sessions: a deep page, a form endpoint, a confirmation. Here is how to separate them from crawlers.",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "IndexHot",
+        "url": "https://indexhot.com/"
+      },
+      "articleSection": "blog",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://indexhot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://indexhot.com/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What Agent Traffic Looks Like in Your Server Logs",
+          "item": "https://indexhot.com/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are AI agent visits worth measuring yet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As a small line in the report, yes. The volume is modest but the failures point straight at pages that are hard to use for people too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know a POST came from an agent and not a form spammer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Spam mostly targets comment and contact forms in bulk. An agent follows a plausible path from a specific page to the form and stops after one attempt; spam blasts the same endpoint repeatedly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do user-agent strings identify agents reliably?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They change often and some agents do not announce themselves. Use names as hints and the request pattern as the evidence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if our site is fully server-rendered with no forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then agent visits are reads, not tasks. Look instead at whether the pages they land on state price, hours and next step in plain text."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body class="bg-white text-gray-800 antialiased">
+  <header class="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-gray-100">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="text-xl font-bold tracking-tight text-gray-900">
+        Index<span class="text-blue-600">Hot</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6">
+        <a href="/blog/" class="text-sm font-medium text-blue-600">Blog</a>
+        <a href="/guides/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+        <a href="/answers/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+        <a href="/tools/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+        <a href="/methodology/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+        <a href="/data/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+        <a href="/about/" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+      </nav>
+      <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+        class="md:hidden flex items-center justify-center w-10 h-10 -mr-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-gray-100 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden px-5 pb-4 pt-2 border-t border-gray-100 bg-white">
+      <a href="/blog/" class="block py-2.5 text-sm font-medium text-blue-600">Blog</a>
+      <a href="/guides/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Guides</a>
+      <a href="/answers/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Answers</a>
+      <a href="/tools/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Tools</a>
+      <a href="/methodology/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Methodology</a>
+      <a href="/data/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Data</a>
+      <a href="/about/" class="block py-2.5 text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+    </nav>
+  </header>
+<main>
+    <article class="px-5 sm:px-6 pt-10 pb-10">
+      <div class="max-w-3xl mx-auto">
+
+        <a href="/blog/" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-blue-600 transition-colors mb-6">
+          &larr; Back to Blog
+        </a>
+
+        <header class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900 leading-tight">
+            What Agent Traffic Looks Like in Your Server Logs
+          </h1>
+          <p class="mt-4 text-sm text-gray-400">
+            By <span class="font-medium text-gray-600">IndexHot Team</span> &middot; <time datetime="2026-12-19">December 19, 2026</time>
+          </p>
+        </header>
+
+        <div class="text-lg text-gray-700 leading-relaxed border-l-4 border-blue-600 pl-4 mb-8">
+          <p>Index crawlers walk a site. Agents run an errand. In server logs the two look nothing alike, and once you can tell them apart you can see where the errand failed.</p>
+        </div>
+
+<p class="text-gray-600 leading-relaxed mb-4">Most teams reading logs for bots look for one thing: how often a known search crawler fetched a page. That number says when a page was last seen, not whether a machine could use it. Agent traffic answers a different question &mdash; did someone&rsquo;s assistant try to do something on this site, and did it work?</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">The signature: depth first, then a path</h2><p class="text-gray-600 leading-relaxed mb-4">An index crawler enters at the homepage or the sitemap and fans out through lists, pagination and archives. An agent usually lands directly on a deep task page &mdash; a booking page, a specific product, a price table &mdash; usually from a search or from an earlier step in its own plan. What follows is the tell.</p><p class="text-gray-600 leading-relaxed mb-4">Within the same short session you will see the task page, then a form or API endpoint, then either a confirmation URL or a sequence of retries that ends on an error. A crawler does not post to a form. A retry of the same page followed by an exit is the shape of an agent that could not finish.</p><div class="rounded-xl border border-blue-200 bg-blue-50 p-5 my-5"><p class="text-sm text-gray-700 leading-relaxed">Search your log for POST requests from non-browser user agents followed by a 2xx (confirmation) or a 4xx/5xx (failure) within sixty seconds. That count is your agent success rate, before you have any special tooling.</p></div><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">A small classification rule</h2><p class="text-gray-600 leading-relaxed mb-4">User-agent strings for agents change often, so use the name as a hint and behaviour as evidence.</p><ul class="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed marker:text-blue-500 mb-4"><li><b>Known names list.</b> Keep a short list of agent user agents and review it every month. Unknown names go in a &ldquo;probable&rdquo; bucket rather than being ignored.</li><li><b>Method and path.</b> A GET on one deep page, then POSTs to form endpoints, then a confirmation page, is an agent or a bot script; a crawl through linked pages is an indexer.</li><li><b>Referrer.</b> Empty or an assistant domain. Agents rarely arrive with a search referrer.</li><li><b>Outcome.</b> Record a completed action as a success and the last error page as a failure with its status code.</li></ul><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">What the numbers can tell you</h2><p class="text-gray-600 leading-relaxed mb-4">Three readings are useful even on a small site. First, the number of task attempts per week &mdash; it is almost always lower than people expect and still worth watching for direction. Second, the completion share: of the attempts that reached the form, how many reached a confirmation. Third, the top stop page: where the failures cluster.</p><p class="text-gray-600 leading-relaxed mb-4">Two readings are not available from logs. You cannot tell which assistant sent the visitor unless the user agent says so, and you cannot assume every agent announces itself. Treat the numbers as a lower bound and do not put them in a dashboard beside human conversion as though they were comparable.</p><h2 class="text-2xl font-bold tracking-tight text-gray-900 mt-10 mb-3">Keep it separate</h2><p class="text-gray-600 leading-relaxed mb-4">Put agent sessions in their own line in the weekly report: attempts, completions, top stop page. When a page change moves completion from a fifth of attempts to half, that is a site fix you can point to. When the line moves for no visible reason, it is probably a user agent rename &mdash; check the names list before drawing any conclusion.</p>
+
+        <section class="mt-12">
+          <h2 class="text-2xl font-bold tracking-tight text-gray-900 mb-6">Frequently asked questions</h2>
+          <div class="space-y-5">
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Are AI agent visits worth measuring yet?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">As a small line in the report, yes. The volume is modest but the failures point straight at pages that are hard to use for people too.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">How do I know a POST came from an agent and not a form spammer?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Spam mostly targets comment and contact forms in bulk. An agent follows a plausible path from a specific page to the form and stops after one attempt; spam blasts the same endpoint repeatedly.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">Do user-agent strings identify agents reliably?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">No. They change often and some agents do not announce themselves. Use names as hints and the request pattern as the evidence.</p>
+            </div>
+            <div class="rounded-xl border border-gray-200 p-5">
+              <h3 class="font-semibold text-gray-900">What if our site is fully server-rendered with no forms?</h3>
+              <p class="text-gray-600 leading-relaxed mt-2">Then agent visits are reads, not tasks. Look instead at whether the pages they land on state price, hours and next step in plain text.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Related reading</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <a href="/guides/agentic-visitors/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">When AI agents visit your site</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The full guide to task-ready pages.</span>
+            </a>
+            <a href="/glossary/agent-traffic/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Agent traffic</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The definition.</span>
+            </a>
+            <a href="/glossary/crawl-log/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">Crawl log</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">Reading crawler behaviour from logs.</span>
+            </a>
+            <a href="/guides/ai-referral-traffic/" class="block p-4 rounded-xl border border-gray-200 hover:border-blue-300 hover:shadow-sm transition">
+              <span class="block text-sm font-semibold text-gray-900">AI referral traffic</span>
+              <span class="block mt-1 text-xs text-gray-500 leading-relaxed">The visits that follow an answer.</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="mt-12 pt-8 border-t border-gray-100">
+          <h2 class="text-lg font-semibold text-gray-900 mb-4">Glossary terms behind this</h2>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <a href="/glossary/agent-traffic/" class="text-blue-600 hover:text-blue-700">Agent Traffic</a>
+            <a href="/glossary/agentic-visit/" class="text-blue-600 hover:text-blue-700">Agentic Visit</a>
+            <a href="/glossary/log-file-analysis/" class="text-blue-600 hover:text-blue-700">Log File Analysis</a>
+          </div>
+        </section>
+
+        <section class="mt-10 rounded-xl border border-blue-200 bg-blue-50 p-6">
+          <h2 class="text-lg font-semibold text-gray-900">Check your own brand for free</h2>
+          <p class="mt-2 text-sm text-gray-600 leading-relaxed">Fifty prompts, the same coding rules, a report you can compare against next quarter.</p>
+          <a href="/" class="mt-4 inline-block px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold text-sm hover:bg-blue-700 transition-colors">Run the free check</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  </main>
+
+  <footer class="border-t border-gray-100 px-5 sm:px-6 py-8">
+    <div class="max-w-3xl mx-auto text-center text-sm text-gray-400">
+      &copy; 2026 IndexHot. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuBtn = document.getElementById('menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', function () {
+        var isHidden = mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      mobileMenu.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') {
+          mobileMenu.classList.add('hidden');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
